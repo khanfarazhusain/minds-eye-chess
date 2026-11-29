@@ -44,9 +44,13 @@ jobs:
         env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           pip install -q -r requirements.txt
-          gh release download -R official-stockfish/Stockfish --pattern "stockfish-windows-x86-64-avx2.zip" -O sf.zip
-          unzip -q sf.zip -d sf
-          cp "$(find sf -name 'stockfish*.exe' | head -1)" engines/stockfish.exe
+          gh release view -R official-stockfish/Stockfish --json tagName,assets --jq '.tagName, .assets[].name' | grep -i windows || true
+          A=$(gh release view -R official-stockfish/Stockfish --json assets --jq '.assets[].name' | grep -i 'windows' | grep -i 'x86-64-avx2' | head -1)
+          [ -z "$A" ] && A=$(gh release view -R official-stockfish/Stockfish --json assets --jq '.assets[].name' | grep -i 'windows' | grep -i 'x86-64' | head -1)
+          echo "asset: $A"
+          gh release download -R official-stockfish/Stockfish --pattern "$A" -O "sfpkg_$A"
+          mkdir -p sf && (unzip -q "sfpkg_$A" -d sf 2>/dev/null || tar -xf "sfpkg_$A" -C sf)
+          cp "$(find sf -iname 'stockfish*.exe' | head -1)" engines/stockfish.exe
           ls -la engines
           gcc -O3 -mavx2 -mfma -shared -o human_nn.dll human_nn.c -lm
       - name: Self-play, 4 games at once, ~2 h, labels from Stockfish + FHK
