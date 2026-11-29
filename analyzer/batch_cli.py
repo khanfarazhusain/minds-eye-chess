@@ -108,7 +108,7 @@ class FhkReference:
 
     def label(self, board: chess.Board) -> dict:
         t0 = time.time()
-        infos = self.eng.analyse(board, chess.engine.Limit(depth=self.depth, nodes=self.nodes or None),
+        infos = self.eng.analyse(board, chess.engine.Limit(depth=self.depth, nodes=self.nodes or None, time=3.0),
                                  multipv=self.multipv, game=object())
         self.last_ms = int((time.time() - t0) * 1000)
         lines = []
