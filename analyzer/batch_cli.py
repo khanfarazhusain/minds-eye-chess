@@ -108,7 +108,7 @@ class FhkReference:
 
     def label(self, board: chess.Board) -> dict:
         t0 = time.time()
-        infos = self.eng.analyse(board, chess.engine.Limit(depth=self.depth, nodes=self.nodes or None, time=3.0),
+        infos = self.eng.analyse(board, chess.engine.Limit(depth=self.depth, time=3.0),
                                  multipv=self.multipv, game=object())
         self.last_ms = int((time.time() - t0) * 1000)
         lines = []
@@ -322,7 +322,7 @@ def main():
     p.add_argument("--ref-nodes", type=int, default=250000)
     p.add_argument("--max-plies", type=int, default=180)
     p.add_argument("--fhk", default="", help="fhk-tuned.exe path: also label every position with FHK")
-    p.add_argument("--fhk-depth", type=int, default=9)
+    p.add_argument("--fhk-depth", type=int, default=8)
     p.add_argument("--fhk-nodes", type=int, default=300000)
     p.add_argument("--tag", default="", help="prefix for game ids (e.g. run id)")
     p.add_argument("--hours", type=float, default=0, help="stop starting new games after this many hours")
