@@ -91,6 +91,19 @@ jobs:
           pattern: sp-*
           path: raw
           merge-multiple: true
+      - name: Collect helper accounts' games (analyzer-data branches)
+        run: |
+          mkdir -p raw
+          touch analyzer/results/helper_seen.txt 2>/dev/null || { mkdir -p analyzer/results; touch analyzer/results/helper_seen.txt; }
+          while read -r h; do
+            [ -z "$h" ] && continue
+            rm -rf hd && git clone -q --depth 1 -b analyzer-data "https://github.com/$h" hd 2>/dev/null || { echo "$h: no analyzer-data yet"; continue; }
+            for d in hd/r*; do
+              key="$h/$(basename "$d")"
+              grep -qxF "$key" analyzer/results/helper_seen.txt && continue
+              cp "$d"/*.jsonl raw/ 2>/dev/null && echo "$key" >> analyzer/results/helper_seen.txt && echo "collected $key"
+            done
+          done < analyzer/helpers.txt
       - name: Summary + compact
         run: |
           mkdir -p analyzer/results

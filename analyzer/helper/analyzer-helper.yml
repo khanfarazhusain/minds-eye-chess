@@ -1,0 +1,82 @@
+name: analyzer-helper
+# Copy this file into a helper repo at .github/workflows/analyzer-helper.yml (on its default branch).
+# It plays analyzer self-play games with the newest rules from khanfarazhusain/minds-eye-chess (branch analyzer-ci)
+# on this account's own 20 free machines, and publishes the positions on this repo's analyzer-data branch.
+# The main repo's self-play round collects every helper's analyzer-data branch.
+on:
+  schedule:
+    - cron: "15 */3 * * *"
+  workflow_dispatch:
+concurrency:
+  group: analyzer-helper
+  cancel-in-progress: false
+permissions:
+  contents: write
+env:
+  HB_DETERMINISTIC: "1"
+jobs:
+  play:
+    if: github.repository != 'khanfarazhusain/minds-eye-chess'
+    runs-on: windows-latest
+    timeout-minutes: 170
+    strategy:
+      fail-fast: false
+      matrix:
+        depth: ["3", "4", "6", "7/9"]
+        shard: [0, 1, 2, 3, 4]
+    defaults:
+      run:
+        shell: bash
+        working-directory: analyzer
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: khanfarazhusain/minds-eye-chess
+          ref: analyzer-ci
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Setup
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          pip install -q -r requirements.txt
+          A=$(gh release view -R official-stockfish/Stockfish --json assets --jq '.assets[].name' | grep -i 'windows' | grep -i 'x86-64' | head -1 || true)
+          gh release download -R official-stockfish/Stockfish --pattern "$A" -O "sfpkg_$A"
+          mkdir -p sf && (unzip -q "sfpkg_$A" -d sf 2>/dev/null || tar -xf "sfpkg_$A" -C sf)
+          cp "$(find sf -iname 'stockfish*.exe' | head -1)" engines/stockfish.exe
+          gcc -O3 -mavx2 -mfma -shared -o human_nn.dll human_nn.c -lm
+      - name: Self-play
+        run: |
+          D="${{ matrix.depth }}"; N="${D/\//}"; R=${{ github.run_id }}; H=$(echo "${{ github.repository_owner }}" | tr -cd 'a-zA-Z0-9')
+          mkdir -p new
+          for p in 0 1 2 3; do
+            START=$(( (R + ${{ matrix.shard }} * 4 + p) % 20 ))
+            timeout 145m python batch_cli.py play --depth "$D" --cands-cycle 0,5,8,12,15 --games 500 --hours 2 \
+              --start $START --swap --sf engines/stockfish.exe --fhk engines/fhk-tuned.exe --tag "h${H}r${R}s${{ matrix.shard }}p${p}_" \
+              --out "new/hp_${H}_d${N}_r${R}_s${{ matrix.shard }}_p${p}.jsonl" > "new/log_${p}.txt" 2>&1 &
+          done
+          wait || true
+          tail -n 3 new/log_*.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: hp-${{ strategy.job-index }}
+          path: analyzer/new/*.jsonl
+          retention-days: 3
+  publish:
+    needs: play
+    if: always() && github.repository != 'khanfarazhusain/minds-eye-chess'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: hp-*
+          path: out/r${{ github.run_id }}
+          merge-multiple: true
+      - name: Push to analyzer-data branch (keeps the last 10 runs)
+        run: |
+          git clone -q --depth 1 -b analyzer-data https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} data 2>/dev/null || { mkdir data; cd data; git init -q -b analyzer-data; cd ..; }
+          cp -r out/* data/
+          cd data; ls -d r* | sort | head -n -10 | xargs -r rm -rf
+          git config user.name analyzer-helper; git config user.email analyzer-helper@users.noreply.github.com
+          git add -A; git commit -qm "analyzer self-play ${{ github.run_id }}" || exit 0
+          git push -q https://x-access-token:${{ github.token }}@github.com/${{ github.repository }} HEAD:analyzer-data
