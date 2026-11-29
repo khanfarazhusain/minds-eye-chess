@@ -1129,6 +1129,8 @@ def run_human_system(board: chess.Board, max_candidates: int = 16, maia_probs: d
         is_p6 = (prof in ("5", "6") or fast_mode)
         tie_band = 14 if (is_p3 or is_p4 or is_p6) else 10
         tie_cap = 7 if is_p3 else (8 if is_p4 else 6)
+        tie_band = float(os.environ.get("HB_TIE_BAND", tie_band))
+        tie_cap = int(os.environ.get("HB_TIE_CAP", tie_cap))
         if phase == "endgame":
             tie_d = 9 if (is_p3 or is_p4 or is_p6) else 11
             budget_s = 1.4

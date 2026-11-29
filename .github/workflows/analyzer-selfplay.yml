@@ -1,0 +1,94 @@
+name: analyzer-selfplay
+
+# Endless self-play data for tuning the human rules.
+# 16 jobs (4 depths x 4 shards) play games for ~5 h each from all 20 legal first moves,
+# rotating the candidate setting (All, 5, 8, 12, 15) per game, then commit the positions
+# to analyzer/data/selfplay/ on analyzer-ci and start the next round.
+on:
+  push:
+    branches: [analyzer-ci]
+    paths: ["analyzer/selfplay_kick.txt"]
+  workflow_dispatch:
+
+concurrency:
+  group: analyzer-selfplay
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+env:
+  HB_DETERMINISTIC: "1"
+
+jobs:
+  play:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        depth: ["3", "4", "6", "7/9"]
+        shard: [0, 1, 2, 3]
+    defaults:
+      run:
+        working-directory: analyzer
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: analyzer-ci }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Setup
+        run: |
+          pip install -q -r requirements.txt
+          sudo apt-get update -qq && sudo apt-get install -y -qq stockfish
+          gcc -O3 -mavx2 -mfma -shared -fPIC -o human_nn.so human_nn.c -lm
+      - name: Self-play (4 parallel games per machine, ~5 h)
+        run: |
+          D="${{ matrix.depth }}"; N="${D/\//}"; R=${{ github.run_id }}
+          mkdir -p new
+          for p in 0 1 2 3; do
+            START=$(( (R + ${{ matrix.shard }} * 4 + p) % 20 ))
+            python batch_cli.py play --depth "$D" --cands-cycle 0,5,8,12,15 --games 500 --hours 4.8 \
+              --start $START --swap --sf /usr/games/stockfish --tag "r${R}s${{ matrix.shard }}p${p}_" \
+              --out "new/sp_d${N}_r${R}_s${{ matrix.shard }}_p${p}.jsonl" > "new/log_${p}.txt" 2>&1 &
+          done
+          wait
+          tail -n 2 new/log_*.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sp-${{ strategy.job-index }}
+          path: analyzer/new/*.jsonl
+          retention-days: 90
+
+  save:
+    needs: [play]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: analyzer-ci }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r analyzer/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sp-*
+          path: raw
+          merge-multiple: true
+      - name: Commit data + summary
+        run: |
+          mkdir -p analyzer/results
+          python analyzer/tools/selfplay_summary.py raw > "analyzer/results/selfplay_${{ github.run_id }}.md"
+          cat "analyzer/results/selfplay_${{ github.run_id }}.md" >> "$GITHUB_STEP_SUMMARY"
+          python analyzer/tools/compact.py raw analyzer/data/selfplay 0.03
+          git config user.name "analyzer-bot"; git config user.email "actions@users.noreply.github.com"
+          git add analyzer/data/selfplay analyzer/results
+          git commit -m "selfplay data run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -q origin analyzer-ci && git push -q origin HEAD:analyzer-ci && break; sleep 10; done
+      - name: Start next round
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          [ -f analyzer/STOP_SELFPLAY ] && { echo "STOP_SELFPLAY found, not chaining"; exit 0; }
+          gh workflow run analyzer-selfplay.yml --ref analyzer-ci -R "${{ github.repository }}" || echo "chain needs this workflow on the default branch"

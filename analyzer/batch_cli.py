@@ -102,13 +102,19 @@ def cmd_play(a):
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     tot = Counter()
     with open(a.out, "a", encoding="utf-8") as fo:
+        t_start = time.time()
+        cand_cycle = [int(x) for x in a.cands_cycle.split(",")] if a.cands_cycle else None
         for g in range(a.games):
+            if a.hours and (time.time() - t_start) > a.hours * 3600:
+                break
             gi = a.start + g
+            if cand_cycle:
+                a.cands = cand_cycle[gi % len(cand_cycle)]
             opening = ALL20[gi % 20]
             human_white = not (a.swap and gi % 2 == 1)
             b = chess.Board()
             b.push_san(opening)
-            gid = f"d{a.depth.replace('/', '')}_c{a.cands}_g{gi}"
+            gid = f"{a.tag}d{a.depth.replace('/', '')}_c{a.cands}_g{gi}"
             hm = m1 = t3 = 0
             for ply in range(a.max_plies):
                 if b.is_game_over(claim_draw=True):
@@ -243,6 +249,9 @@ def main():
     p.add_argument("--opp-ms", type=int, default=120)
     p.add_argument("--ref-nodes", type=int, default=400000)
     p.add_argument("--max-plies", type=int, default=180)
+    p.add_argument("--tag", default="", help="prefix for game ids (e.g. run id)")
+    p.add_argument("--hours", type=float, default=0, help="stop starting new games after this many hours")
+    p.add_argument("--cands-cycle", default="", help="e.g. 0,5,8,12,15 : rotate candidate setting per game")
     p.add_argument("--sf", default=default_sf())
     p.add_argument("--out", required=True)
     r = sp.add_parser("recheck")
