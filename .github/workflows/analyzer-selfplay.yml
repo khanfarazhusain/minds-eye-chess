@@ -49,13 +49,13 @@ jobs:
           cp "$(find sf -name 'stockfish*.exe' | head -1)" engines/stockfish.exe
           ls -la engines
           gcc -O3 -mavx2 -mfma -shared -o human_nn.dll human_nn.c -lm
-      - name: Self-play, 4 games at once, ~4.5 h, labels from Stockfish + FHK
+      - name: Self-play, 4 games at once, ~2 h, labels from Stockfish + FHK
         run: |
           D="${{ matrix.depth }}"; N="${D/\//}"; R=${{ github.run_id }}
           mkdir -p new
           for p in 0 1 2 3; do
             START=$(( (R + ${{ matrix.shard }} * 4 + p) % 20 ))
-            python batch_cli.py play --depth "$D" --cands-cycle 0,5,8,12,15 --games 500 --hours 4.5 \
+            python batch_cli.py play --depth "$D" --cands-cycle 0,5,8,12,15 --games 500 --hours 2 \
               --start $START --swap --sf engines/stockfish.exe --fhk engines/fhk-tuned.exe --tag "r${R}s${{ matrix.shard }}p${p}_" \
               --out "new/sp_d${N}_r${R}_s${{ matrix.shard }}_p${p}.jsonl" > "new/log_${p}.txt" 2>&1 &
           done
@@ -86,9 +86,8 @@ jobs:
           pattern: sp-*
           path: raw
           merge-multiple: true
-      - name: Label older positions with FHK, summary, compact
+      - name: Summary + compact
         run: |
-          python analyzer/batch_cli.py label-fhk "analyzer/data/*.jsonl" "analyzer/data/selfplay/*.jsonl" --depth 10
           mkdir -p analyzer/results
           python analyzer/tools/selfplay_summary.py raw > "analyzer/results/selfplay_${{ github.run_id }}.md"
           cat "analyzer/results/selfplay_${{ github.run_id }}.md" >> "$GITHUB_STEP_SUMMARY"

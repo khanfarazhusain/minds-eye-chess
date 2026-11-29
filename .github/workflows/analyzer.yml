@@ -84,7 +84,7 @@ jobs:
       - name: Re-check saved positions
         run: |
           D="${{ matrix.depth }}"; N="${D/\//}"
-          python batch_cli.py recheck "data/*.jsonl" "data/selfplay/*.jsonl" "data/new/*.jsonl" --limit 2000 --depths "$D" --cands "${{ matrix.cands }}" \
+          python batch_cli.py recheck "data/*.jsonl" "data/selfplay/*.jsonl" "data/new/*.jsonl" --limit 600 --depths "$D" --cands "${{ matrix.cands }}" \
             --report "cells/cell_d${N}_c${{ matrix.cands }}.json"
       - uses: actions/upload-artifact@v4
         with:

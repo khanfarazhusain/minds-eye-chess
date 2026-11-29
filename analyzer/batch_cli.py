@@ -91,7 +91,7 @@ class Opponent:
 class FhkReference:
     """Second answer key: fhk-tuned.exe, fixed depth, 1 thread, new game (cleared hash) per position."""
 
-    def __init__(self, path: str, depth: int):
+    def __init__(self, path: str, depth: int, nodes: int = 300000):
         path = str(Path(path).resolve())
         self.eng = chess.engine.SimpleEngine.popen_uci(path, cwd=str(Path(path).parent))
         opts = {}
@@ -102,11 +102,15 @@ class FhkReference:
         self.eng.configure(opts)
         self.multipv = 5 if "MultiPV" in self.eng.options else 1
         self.depth = depth
+        self.nodes = nodes
         self.name = self.eng.id.get("name", "fhk")
         print(f"FHK ref: {self.name} depth={depth} multipv={self.multipv} options={sorted(self.eng.options)}", flush=True)
 
     def label(self, board: chess.Board) -> dict:
-        infos = self.eng.analyse(board, chess.engine.Limit(depth=self.depth), multipv=self.multipv, game=object())
+        t0 = time.time()
+        infos = self.eng.analyse(board, chess.engine.Limit(depth=self.depth, nodes=self.nodes or None),
+                                 multipv=self.multipv, game=object())
+        self.last_ms = int((time.time() - t0) * 1000)
         lines = []
         for inf in infos:
             if inf.get("pv"):
@@ -150,7 +154,7 @@ def summarize(res: dict, n: int = 8) -> list:
 
 def cmd_play(a):
     ref = Reference(a.sf, a.ref_nodes)
-    fref = FhkReference(a.fhk, a.fhk_depth) if a.fhk else None
+    fref = FhkReference(a.fhk, a.fhk_depth, a.fhk_nodes) if a.fhk else None
     opp = Opponent(a.sf, a.opp_elo, a.opp_ms)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     tot = Counter()
@@ -182,6 +186,7 @@ def cmd_play(a):
                            "depth": a.depth, "cands": a.cands, "phase": res.get("phase"),
                            "ref": lab, "ref_engine": ref.name, "ref_nodes": a.ref_nodes,
                            "ref_fhk": fref.label(b) if fref else None, "ref_fhk_depth": a.fhk_depth if fref else None,
+                           "fhk_ms": fref.last_ms if fref else None,
                            "pick": top[0] if top else None, "top3": top, "human": summarize(res), "ms": ms}
                     fo.write(json.dumps(rec) + "\n")
                     fo.flush()
@@ -314,10 +319,11 @@ def main():
     p.add_argument("--swap", action="store_true", help="human plays Black in odd games")
     p.add_argument("--opp-elo", default="2500")
     p.add_argument("--opp-ms", type=int, default=120)
-    p.add_argument("--ref-nodes", type=int, default=400000)
+    p.add_argument("--ref-nodes", type=int, default=250000)
     p.add_argument("--max-plies", type=int, default=180)
     p.add_argument("--fhk", default="", help="fhk-tuned.exe path: also label every position with FHK")
-    p.add_argument("--fhk-depth", type=int, default=10)
+    p.add_argument("--fhk-depth", type=int, default=9)
+    p.add_argument("--fhk-nodes", type=int, default=300000)
     p.add_argument("--tag", default="", help="prefix for game ids (e.g. run id)")
     p.add_argument("--hours", type=float, default=0, help="stop starting new games after this many hours")
     p.add_argument("--cands-cycle", default="", help="e.g. 0,5,8,12,15 : rotate candidate setting per game")
