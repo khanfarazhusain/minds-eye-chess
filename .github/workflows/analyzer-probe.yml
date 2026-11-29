@@ -1,0 +1,40 @@
+name: analyzer-probe
+# Timing probe: one short game per depth on Windows, prints ms per human move / SF label / FHK label.
+on:
+  push:
+    branches: [analyzer-ci]
+    paths: ["analyzer/probe_kick.txt"]
+jobs:
+  probe:
+    runs-on: windows-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        shell: bash
+        working-directory: analyzer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Setup
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          pip install -q -r requirements.txt
+          A=$(gh release view -R official-stockfish/Stockfish --json assets --jq '.assets[].name' | grep -i 'windows' | grep -i 'x86-64' | head -1 || true)
+          gh release download -R official-stockfish/Stockfish --pattern "$A" -O "sfpkg_$A"
+          mkdir -p sf && (unzip -q "sfpkg_$A" -d sf 2>/dev/null || tar -xf "sfpkg_$A" -C sf)
+          cp "$(find sf -iname 'stockfish*.exe' | head -1)" engines/stockfish.exe
+          gcc -O3 -mavx2 -mfma -shared -o human_nn.dll human_nn.c -lm
+          nproc || echo "$NUMBER_OF_PROCESSORS cpus"
+      - name: Timing
+        env: { HB_DETERMINISTIC: "1" }
+        run: |
+          for D in 3 6 7/9; do
+            N="${D/\//}"
+            timeout 6m python batch_cli.py play --depth "$D" --games 1 --max-plies 30 --sf engines/stockfish.exe --fhk engines/fhk-tuned.exe --out "t_$N.jsonl" || true
+            python -c "
+          import json,statistics as s
+          r=[json.loads(l) for l in open('t_$N.jsonl')]
+          print('depth $D', len(r), 'moves | human ms median', s.median(x['ms'] for x in r), '| fhk ms median', s.median(x['fhk_ms'] for x in r), 'max', max(x['fhk_ms'] for x in r))
+          " || true
+          done
