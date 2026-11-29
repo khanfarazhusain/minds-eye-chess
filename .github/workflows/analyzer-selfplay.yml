@@ -45,8 +45,8 @@ jobs:
         run: |
           pip install -q -r requirements.txt
           gh release view -R official-stockfish/Stockfish --json tagName,assets --jq '.tagName, .assets[].name' | grep -i windows || true
-          A=$(gh release view -R official-stockfish/Stockfish --json assets --jq '.assets[].name' | grep -i 'windows' | grep -i 'x86-64-avx2' | head -1)
-          [ -z "$A" ] && A=$(gh release view -R official-stockfish/Stockfish --json assets --jq '.assets[].name' | grep -i 'windows' | grep -i 'x86-64' | head -1)
+          A=$(gh release view -R official-stockfish/Stockfish --json assets --jq '.assets[].name' | grep -i 'windows' | grep -i 'x86-64-avx2' | head -1 || true)
+          [ -n "$A" ] || A=$(gh release view -R official-stockfish/Stockfish --json assets --jq '.assets[].name' | grep -i 'windows' | grep -i 'x86-64' | head -1 || true)
           echo "asset: $A"
           gh release download -R official-stockfish/Stockfish --pattern "$A" -O "sfpkg_$A"
           mkdir -p sf && (unzip -q "sfpkg_$A" -d sf 2>/dev/null || tar -xf "sfpkg_$A" -C sf)
