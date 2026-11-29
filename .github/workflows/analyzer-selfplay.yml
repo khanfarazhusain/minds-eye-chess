@@ -41,10 +41,13 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - name: Setup (python-chess, Stockfish for Windows, build human_nn.dll)
+        env: { GH_TOKEN: "${{ github.token }}" }
         run: |
           pip install -q -r requirements.txt
-          curl -sSL -o sf.zip https://github.com/official-stockfish/Stockfish/releases/latest/download/stockfish-windows-x86-64-avx2.zip
-          unzip -q sf.zip -d sf && cp "$(find sf -name 'stockfish*.exe' | head -1)" engines/stockfish.exe
+          gh release download -R official-stockfish/Stockfish --pattern "stockfish-windows-x86-64-avx2.zip" -O sf.zip
+          unzip -q sf.zip -d sf
+          cp "$(find sf -name 'stockfish*.exe' | head -1)" engines/stockfish.exe
+          ls -la engines
           gcc -O3 -mavx2 -mfma -shared -o human_nn.dll human_nn.c -lm
       - name: Self-play, 4 games at once, ~4.5 h, labels from Stockfish + FHK
         run: |
@@ -57,7 +60,8 @@ jobs:
               --out "new/sp_d${N}_r${R}_s${{ matrix.shard }}_p${p}.jsonl" > "new/log_${p}.txt" 2>&1 &
           done
           wait
-          tail -n 2 new/log_*.txt
+          tail -n 3 new/log_*.txt
+          ls new/*.jsonl
       - uses: actions/upload-artifact@v4
         with:
           name: sp-${{ strategy.job-index }}

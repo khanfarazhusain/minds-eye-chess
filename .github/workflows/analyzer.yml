@@ -8,7 +8,7 @@ name: analyzer-batch
 on:
   push:
     branches: [analyzer-ci]
-    paths: ["analyzer/**", ".github/workflows/analyzer.yml"]
+    paths: ["analyzer/**", "!analyzer/selfplay_kick.txt", "!analyzer/data/**", "!analyzer/results/**", ".github/workflows/analyzer.yml"]
   workflow_dispatch:
 
 concurrency:
