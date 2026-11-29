@@ -1,0 +1,121 @@
+name: analyzer-batch
+
+# Human-rules analyzer on GitHub Linux runners (branch analyzer-ci, folder analyzer/).
+# Every push to analyzer-ci that touches analyzer/ runs:
+#   play    (only if the commit message has [play]) : 16 shards of new games, all 20 legal first moves
+#   recheck : current rules on ALL saved positions, every depth x candidate cell (20 parallel jobs)
+#   report  : one Top-1 / Top-3 table -> job summary + analyzer/results/latest.md commit
+on:
+  push:
+    branches: [analyzer-ci]
+    paths: ["analyzer/**", ".github/workflows/analyzer.yml"]
+  workflow_dispatch:
+
+concurrency:
+  group: analyzer-batch
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+env:
+  HB_DETERMINISTIC: "1"
+
+jobs:
+  play:
+    if: contains(github.event.head_commit.message, '[play]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        depth: ["3", "4", "6", "7/9"]
+        shard: [0, 1, 2, 3]
+    defaults:
+      run:
+        working-directory: analyzer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Setup
+        run: |
+          pip install -q -r requirements.txt
+          sudo apt-get update -qq && sudo apt-get install -y -qq stockfish
+          gcc -O3 -mavx2 -mfma -shared -fPIC -o human_nn.so human_nn.c -lm
+      - name: Play games
+        run: |
+          D="${{ matrix.depth }}"; N="${D/\//}"
+          python batch_cli.py play --depth "$D" --cands 0 --games 5 --start $(( ${{ matrix.shard }} * 5 )) --swap \
+            --sf /usr/games/stockfish --out "new/play_d${N}_s${{ matrix.shard }}_${{ github.run_id }}.jsonl"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: play-${{ strategy.job-index }}
+          path: analyzer/new/
+          retention-days: 90
+
+  recheck:
+    needs: [play]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        depth: ["3", "4", "6", "7/9"]
+        cands: ["0", "5", "8", "12", "15"]
+    defaults:
+      run:
+        working-directory: analyzer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Setup
+        run: |
+          pip install -q -r requirements.txt
+          gcc -O3 -mavx2 -mfma -shared -fPIC -o human_nn.so human_nn.c -lm
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: play-*
+          path: analyzer/data/new
+          merge-multiple: true
+      - name: Re-check saved positions
+        run: |
+          D="${{ matrix.depth }}"; N="${D/\//}"
+          python batch_cli.py recheck "data/*.jsonl" "data/new/*.jsonl" --depths "$D" --cands "${{ matrix.cands }}" \
+            --report "cells/cell_d${N}_c${{ matrix.cands }}.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cell-${{ strategy.job-index }}
+          path: analyzer/cells/
+          retention-days: 90
+
+  report:
+    needs: [recheck]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: cell-*
+          path: cells
+          merge-multiple: true
+      - uses: actions/download-artifact@v4
+        continue-on-error: true
+        with:
+          pattern: play-*
+          path: analyzer/data
+          merge-multiple: true
+      - name: Merge cells and save
+        run: |
+          mkdir -p analyzer/results
+          python analyzer/tools/merge_cells.py cells > analyzer/results/latest.md
+          cat analyzer/results/latest.md >> "$GITHUB_STEP_SUMMARY"
+          mkdir -p analyzer/results/misses && cp cells/*.json analyzer/results/misses/
+          git config user.name "analyzer-bot"; git config user.email "actions@users.noreply.github.com"
+          git add analyzer/results analyzer/data
+          git commit -m "analyzer: results for ${GITHUB_SHA::7} [skip ci]" || exit 0
+          git push

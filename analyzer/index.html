@@ -1,0 +1,1370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FHK_bot — All Legal Moves Analyzer</title>
+  <style>
+    :root {
+      --bg: #0f1218;
+      --panel: #171c26;
+      --panel2: #1e2533;
+      --border: #2a3346;
+      --text: #e6ecf5;
+      --muted: #93a1b8;
+      --light-sq: #ebecd0;
+      --dark-sq: #739552;
+      --best: #22c55e;
+      --exc: #4ade80;
+      --good: #38bdf8;
+      --inacc: #f59e0b;
+      --mistake: #fb923c;
+      --blunder: #ef4444;
+      --reply: #f43f5e;
+      --followup: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.42;
+    }
+    header {
+      padding: 12px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--panel);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
+    .badge {
+      font-size: 0.74rem; padding: 2px 8px; border-radius: 999px;
+      background: rgba(34, 197, 94, 0.14); color: var(--best);
+      border: 1px solid rgba(34, 197, 94, 0.35); font-weight: 600;
+    }
+    .controls {
+      display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+      padding: 10px 20px; background: var(--panel2); border-bottom: 1px solid var(--border);
+    }
+    input[type="text"], select {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 7px 11px; font-size: 0.86rem;
+    }
+    #fenInput { flex: 1; min-width: 240px; font-family: ui-monospace, monospace; font-size: 0.8rem; }
+    button {
+      background: #2563eb; color: #fff; border: none; border-radius: 8px;
+      padding: 7px 13px; font-weight: 600; font-size: 0.85rem; cursor: pointer;
+    }
+    button:hover { opacity: 0.92; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+    button.secondary { background: var(--panel); border: 1px solid var(--border); color: var(--text); }
+    button.primary-green { background: #16a34a; }
+    button.side-active { background: #2563eb; border-color: #60a5fa; color: #fff; }
+
+    .main {
+      display: grid;
+      grid-template-columns: minmax(340px, 500px) 1fr;
+      gap: 18px;
+      padding: 16px 20px;
+      max-width: 1500px;
+      margin: 0 auto;
+    }
+    @media (max-width: 980px) { .main { grid-template-columns: 1fr; } }
+
+    .board-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+      align-self: start;
+    }
+    .board-wrap {
+      position: relative; width: 100%; aspect-ratio: 1 / 1; user-select: none;
+      border-radius: 6px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+    }
+    .board-grid { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; height: 100%; }
+    .sq {
+      position: relative; display: flex; align-items: center; justify-content: center;
+      font-size: clamp(24px, 5vw, 46px); line-height: 1; cursor: pointer;
+    }
+    .sq.light { background: var(--light-sq); }
+    .sq.dark { background: var(--dark-sq); }
+    .sq.selected { box-shadow: inset 0 0 0 5px #38bdf8; }
+    .sq.last-from, .sq.last-to { background-color: rgba(245, 158, 11, 0.35); }
+    .sq.legal-dot::after {
+      content: ""; position: absolute; width: 26%; height: 26%; border-radius: 50%;
+      background: rgba(15, 23, 42, 0.35); pointer-events: none;
+    }
+    .sq.legal-cap::after {
+      content: ""; position: absolute; width: 84%; height: 84%; border-radius: 50%;
+      border: 4px solid rgba(15, 23, 42, 0.38); pointer-events: none;
+    }
+    .coord-file, .coord-rank { position: absolute; font-size: 10px; font-weight: 700; opacity: 0.75; pointer-events: none; }
+    .coord-file { right: 3px; bottom: 2px; }
+    .coord-rank { left: 3px; top: 2px; }
+    .sq.light .coord-file, .sq.light .coord-rank { color: #556d3b; }
+    .sq.dark .coord-file, .sq.dark .coord-rank { color: #ebecd0; }
+    .piece-w { color: #fff; text-shadow: 0 1px 2px #000, 0 0 2px #000, 1px 0 1px #111, -1px 0 1px #111, 0 -1px 1px #111; }
+    .piece-b { color: #14171f; text-shadow: 0 1px 1px rgba(255,255,255,0.35); }
+    #arrowSvg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+    .board-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+    .legend { display: flex; gap: 10px; flex-wrap: wrap; font-size: 0.75rem; color: var(--muted); margin-top: 8px; }
+    .legend span { display: inline-flex; align-items: center; gap: 4px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+    .right-col { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+    .status-bar {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px 14px; display: flex; justify-content: space-between; align-items: center;
+      font-size: 0.86rem; color: var(--muted); gap: 10px; flex-wrap: wrap;
+    }
+
+    .analysis-grid {
+      display: grid;
+      grid-template-columns: minmax(260px, 340px) 1fr;
+      gap: 12px;
+      align-items: start;
+    }
+    @media (max-width: 1220px) { .analysis-grid { grid-template-columns: 1fr; } }
+
+    .moves-list-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; display: flex; flex-direction: column; gap: 8px;
+      max-height: 640px; overflow: hidden;
+    }
+    .moves-scroll {
+      overflow-y: auto; display: flex; flex-direction: column; gap: 5px; padding-right: 4px;
+    }
+    .mv-row {
+      display: grid; grid-template-columns: 34px 62px 62px 1fr; align-items: center; gap: 6px;
+      padding: 7px 9px; border-radius: 8px; background: var(--panel2);
+      border: 1px solid var(--border); cursor: pointer; font-size: 0.84rem;
+    }
+    .mv-row:hover { border-color: #4b5d82; }
+    .mv-row.active { border-color: var(--good); background: rgba(56, 189, 248, 0.12); }
+    .q-pill {
+      font-size: 0.7rem; font-weight: 700; padding: 2px 6px; border-radius: 999px;
+      text-align: center; justify-self: end;
+    }
+    .q-Best { background: rgba(34,197,94,0.18); color: var(--best); }
+    .q-Excellent { background: rgba(74,222,128,0.15); color: var(--exc); }
+    .q-Good { background: rgba(56,189,248,0.16); color: var(--good); }
+    .q-Inaccuracy { background: rgba(245,158,11,0.18); color: var(--inacc); }
+    .q-Mistake { background: rgba(251,146,60,0.18); color: var(--mistake); }
+    .q-Blunder { background: rgba(239,68,68,0.2); color: var(--blunder); }
+
+    .detail-panel {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 16px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .section-title {
+      font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--muted); font-weight: 700; margin-bottom: 5px;
+    }
+    ul.logic-list { margin: 0; padding-left: 18px; }
+    ul.logic-list li { margin-bottom: 4px; font-size: 0.9rem; }
+    .pv-steps { display: flex; flex-direction: column; gap: 5px; }
+    .pv-step {
+      background: var(--panel2); border: 1px solid var(--border); border-radius: 8px;
+      padding: 6px 10px; font-size: 0.85rem; cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .pv-step:hover { border-color: #4b5d82; }
+    .pv-step.active { border-color: var(--good); background: rgba(56, 189, 248, 0.14); }
+    .history-bar {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 10px;
+      padding: 8px 12px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+    }
+    .ply-chip {
+      background: var(--panel2); border: 1px solid var(--border); border-radius: 6px;
+      padding: 4px 9px; font-size: 0.78rem; cursor: pointer; color: var(--text);
+      font-family: ui-monospace, monospace;
+    }
+    .ply-chip:hover { border-color: #4b5d82; }
+    .ply-chip.active { border-color: var(--best); background: rgba(34, 197, 94, 0.16); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <span>♟️ FHK_bot — All Legal Moves Analyzer</span>
+      <span class="badge">FHK + Maia Hybrid</span>
+    </div>
+    <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+      <span style="font-size:0.84rem; color:var(--muted);">Board View:</span>
+      <button id="playWhiteBtn" class="secondary side-active">♔ White</button>
+      <button id="playBlackBtn" class="secondary">♚ Black</button>
+      <button id="autoReplyBtn" class="secondary" title="OFF = you play moves for both sides &amp; see all legal moves after every move">🤖 Bot Auto-Reply: OFF</button>
+    </div>
+  </header>
+
+  <div class="controls">
+    <input id="fenInput" type="text" value="rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1" />
+    <select id="humanEloSelect" title="Maia Human Rating Band">
+      <option value="1900" selected>Human: Maia 1900</option>
+      <option value="1500">Human: Maia 1500</option>
+    </select>
+    <select id="modeSelect" title="Analysis depth">
+      <option value="quick">Quick (~0.6s)</option>
+      <option value="standard" selected>Standard (~1.5s)</option>
+      <option value="deep">Deep (~4-6s)</option>
+    </select>
+    <button id="analyzeAllBtn" class="primary-green">Analyze All Legal Moves</button>
+    <button id="loadAuditBtn" class="secondary" style="border-color:var(--inacc); color:var(--inacc);">📊 Live Match / Audit</button>
+    <button id="undoBtn" class="secondary">↩ Undo</button>
+    <button id="newGameBtn" class="secondary">New Game</button>
+    <button id="flipBtn" class="secondary">Flip</button>
+  </div>
+
+  <div class="controls" style="padding-top:0; gap:8px;">
+    <span style="font-size:0.82rem; color:var(--best); font-weight:700;">⚔️ Match Arena:</span>
+    <span style="font-size:0.8rem; color:var(--muted);">♔ White:</span>
+    <select id="matchWhiteType">
+      <option value="human" selected>Human Rules</option>
+      <option value="stockfish">Stockfish 19</option>
+      <option value="fhk">FHK Engine</option>
+    </select>
+    <select id="matchWhiteHumanLvl" title="Human Rules Depth Level">
+      <option value="3">Depth 3 (Turbo)</option>
+      <option value="4">Depth 4 (Fast)</option>
+      <option value="6">Depth 6 (Balanced)</option>
+      <option value="7/9" selected>Depth 7/9 (Strong)</option>
+    </select>
+    <select id="matchCandLimit" title="Optional 2-Step Candidate Selection Filter (pre30 -> d4)">
+      <option value="0" selected>Cands: All (Off)</option>
+      <option value="5">Cands: Top 5 (95%)</option>
+      <option value="8">Cands: Top 8 (98%)</option>
+      <option value="12">Cands: Top 12 (100%)</option>
+      <option value="15">Cands: Top 15 (100%)</option>
+    </select>
+    <select id="matchWhiteElo" title="White Engine ELO" style="display:none;">
+      <option value="1350">1350 ELO</option>
+      <option value="1500">1500 ELO</option>
+      <option value="1700">1700 ELO</option>
+      <option value="1900" selected>1900 ELO</option>
+      <option value="2100">2100 ELO</option>
+      <option value="2300">2300 ELO</option>
+      <option value="2500">2500 ELO</option>
+      <option value="Full">Full Strength</option>
+    </select>
+    <span style="font-size:0.8rem; color:var(--muted);">vs ♚ Black:</span>
+    <select id="matchBlackType">
+      <option value="human">Human Rules</option>
+      <option value="stockfish" selected>Stockfish 19</option>
+      <option value="fhk">FHK Engine</option>
+    </select>
+    <select id="matchBlackHumanLvl" title="Black Human Rules Depth Level" style="display:none;">
+      <option value="3">Depth 3 (Turbo)</option>
+      <option value="4">Depth 4 (Fast)</option>
+      <option value="6">Depth 6 (Balanced)</option>
+      <option value="7/9" selected>Depth 7/9 (Strong)</option>
+    </select>
+    <select id="matchBlackElo" title="Black Engine ELO">
+      <option value="1350">1350 ELO</option>
+      <option value="1500" selected>1500 ELO</option>
+      <option value="1700">1700 ELO</option>
+      <option value="1900">1900 ELO</option>
+      <option value="2100">2100 ELO</option>
+      <option value="2300">2300 ELO</option>
+      <option value="2500">2500 ELO</option>
+      <option value="Full">Full Strength</option>
+    </select>
+    <select id="matchStartFrom">
+      <option value="startpos" selected>From Startpos</option>
+      <option value="current">From Current Board</option>
+    </select>
+    <select id="matchSpeedSelect" title="Delay between moves">
+      <option value="0">⚡ Turbo (0ms)</option>
+      <option value="600" selected>👀 Normal (0.6s)</option>
+      <option value="1200">🐢 Slow (1.2s)</option>
+      <option value="2000">🎓 Study (2.0s)</option>
+    </select>
+    <button id="startMatchBtn" class="primary-green">▶ Start Match</button>
+    <button id="stopMatchBtn" class="secondary" style="border-color:var(--blunder); color:var(--blunder);">⏹ Stop</button>
+  </div>
+
+  <div class="controls" style="padding-top:0; gap:8px; flex-wrap:wrap;">
+    <span style="font-size:0.82rem; color:var(--inacc); font-weight:700;">🔁 Batch Runner:</span>
+    <span style="font-size:0.78rem; color:var(--muted);">Games:</span>
+    <input id="batchCount" type="number" min="1" max="100" value="18" style="width:58px; padding:4px 6px;" title="Number of games to run in batch" />
+    <select id="batchOpeningMode" title="Openings for batch games">
+      <option value="main9" selected>9 Main Openings (e4..Nc3)</option>
+      <option value="all20">All 20 Legal Openings</option>
+      <option value="current">Repeat Startpos / Current FEN</option>
+    </select>
+    <select id="batchDepthMode" title="Depth rotation for batch">
+      <option value="selected" selected>Use Selected Depth</option>
+      <option value="rotate4">Rotate All 4 Depths (3,4,6,7/9)</option>
+    </select>
+    <label style="font-size:0.78rem; color:var(--muted); display:inline-flex; align-items:center; gap:4px; cursor:pointer;">
+      <input id="batchSwapSides" type="checkbox" /> Swap W/B
+    </label>
+    <button id="startBatchBtn" class="primary-green">🔁 Run Batch</button>
+    <span id="batchStatusBadge" style="font-size:0.78rem; color:var(--muted);">Idle</span>
+  </div>
+
+  <div class="main">
+    <div class="board-card">
+      <div id="boardResultBanner" style="display:none; width:100%; padding:10px 12px; margin-bottom:8px; border-radius:10px; font-weight:700; font-size:0.9rem; text-align:center; border:1px solid var(--best); background:rgba(34,197,94,0.14); color:var(--text);"></div>
+      <div class="board-wrap">
+        <div id="boardGrid" class="board-grid"></div>
+        <svg id="arrowSvg" viewBox="0 0 800 800"></svg>
+      </div>
+      <div class="board-toolbar">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button id="viewSelectedBtn" class="secondary">Selected Move + Plan</button>
+          <button id="viewTop3Btn" class="secondary">Top 3 Arrows</button>
+          <button id="viewAllBtn" class="secondary">All Legal Arrows</button>
+        </div>
+        <div style="display:flex; gap:5px;">
+          <button id="pvResetBtn" class="secondary">⏮</button>
+          <button id="pvPrevBtn" class="secondary">◀</button>
+          <button id="pvNextBtn" class="secondary">▶</button>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="dot" style="background:var(--best)"></i> Selected / Best</span>
+        <span><i class="dot" style="background:var(--reply)"></i> Bot Reply</span>
+        <span><i class="dot" style="background:var(--followup)"></i> Follow-up</span>
+        <span><i class="dot" style="background:var(--inacc)"></i> Inaccuracy</span>
+        <span><i class="dot" style="background:var(--blunder)"></i> Blunder</span>
+      </div>
+    </div>
+
+    <div class="right-col">
+      <div class="status-bar">
+        <span id="statusText">Choose your side (White or Black) and make a move on the board!</span>
+        <span id="turnBadge"></span>
+      </div>
+
+      <div id="historyBar" class="history-bar">
+        <span style="font-size:0.78rem; color:var(--muted); font-weight:700;">Game Plies (click any move to see that side's legal moves):</span>
+      </div>
+
+      <div id="threatBanner" style="display:none; background:rgba(244,63,94,0.1); border:1px solid rgba(244,63,94,0.35); border-radius:10px; padding:9px 13px; font-size:0.86rem;"></div>
+      <div id="auditPanel" style="display:none; background:var(--panel); border:1px solid var(--inacc); border-radius:10px; padding:12px 14px; font-size:0.84rem;"></div>
+      <div id="summaryBanner" style="display:none; grid-template-columns:repeat(3, 1fr); gap:10px;"></div>
+      <div id="funnelPanel" style="display:none; background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:10px 13px; font-size:0.84rem;"></div>
+
+      <div class="analysis-grid">
+        <div class="moves-list-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap;">
+            <strong style="font-size:0.86rem;" id="movesHeader">All Legal Moves (0)</strong>
+            <div style="display:flex; gap:4px;">
+              <select id="sortSelect" style="padding:4px 6px; font-size:0.75rem;">
+                <option value="rules" selected>Sort: Rules + FHK</option>
+                <option value="human">Sort: Maia + FHK</option>
+                <option value="engine">Sort: Engine Best</option>
+                <option value="prob">Sort: Human %</option>
+              </select>
+              <select id="qualityFilter" style="padding:4px 6px; font-size:0.75rem;">
+                <option value="all">All</option>
+                <option value="good">Sound</option>
+                <option value="bad">Mistakes</option>
+              </select>
+            </div>
+          </div>
+          <div id="movesScroll" class="moves-scroll"></div>
+        </div>
+
+        <div id="detailPanel" class="detail-panel">
+          <div style="color:var(--muted); font-size:0.9rem;">
+            Make a move on the board (or click <strong>Analyze All Legal Moves</strong>) to see the engine's detailed thinking for every legal move.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const START_FEN = "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+    const UNICODE_PIECES = {
+      P: "♙", N: "♘", B: "♗", R: "♖", Q: "♕", K: "♔",
+      p: "♟", n: "♞", b: "♝", r: "♜", q: "♛", k: "♚",
+    };
+
+    let playerSide = "w"; // "w" or "b"
+    let botAutoReply = false;
+    let flipped = false;
+    let legalMoves = [];
+    let selectedSq = null;
+    let lastMove = null;
+    let fenHistory = [];
+    let plyHistory = []; // [{ label, fen, lastMove, analysisData, legalMoves }]
+    let activePlyIdx = -1;
+    let analysisData = null;
+    let selectedMoveUci = null;
+    let pvPlyIndex = 0;
+    let arrowMode = "selected"; // "selected" | "top3" | "all"
+    let busy = false;
+
+    const fenInput = document.getElementById("fenInput");
+    const humanEloSelect = document.getElementById("humanEloSelect");
+    const sortSelect = document.getElementById("sortSelect");
+    const threatBanner = document.getElementById("threatBanner");
+    const summaryBanner = document.getElementById("summaryBanner");
+    const funnelPanel = document.getElementById("funnelPanel");
+    const modeSelect = document.getElementById("modeSelect");
+    const playWhiteBtn = document.getElementById("playWhiteBtn");
+    const playBlackBtn = document.getElementById("playBlackBtn");
+    const autoReplyBtn = document.getElementById("autoReplyBtn");
+    const historyBar = document.getElementById("historyBar");
+    const analyzeAllBtn = document.getElementById("analyzeAllBtn");
+    const undoBtn = document.getElementById("undoBtn");
+    const newGameBtn = document.getElementById("newGameBtn");
+    const flipBtn = document.getElementById("flipBtn");
+    const boardGrid = document.getElementById("boardGrid");
+    const arrowSvg = document.getElementById("arrowSvg");
+    const statusText = document.getElementById("statusText");
+    const turnBadge = document.getElementById("turnBadge");
+    const movesHeader = document.getElementById("movesHeader");
+    const movesScroll = document.getElementById("movesScroll");
+    const qualityFilter = document.getElementById("qualityFilter");
+    const detailPanel = document.getElementById("detailPanel");
+
+    function parseFenBoard(fen) {
+      const board = Array.from({ length: 8 }, () => Array(8).fill(null));
+      const rows = (fen.trim().split(/\s+/)[0] || "").split("/");
+      for (let r = 0; r < 8 && r < rows.length; r++) {
+        let c = 0;
+        for (const ch of rows[r]) {
+          if (ch >= "1" && ch <= "8") c += Number(ch);
+          else if (UNICODE_PIECES[ch]) { board[r][c] = ch; c++; }
+        }
+      }
+      return board;
+    }
+
+    function applyUciToBoard(baseFen, uciList) {
+      const b = parseFenBoard(baseFen);
+      for (const uci of uciList) {
+        if (!uci || uci.length < 4) continue;
+        const ff = uci.charCodeAt(0) - 97, fr = 8 - Number(uci[1]);
+        const tf = uci.charCodeAt(2) - 97, tr = 8 - Number(uci[3]);
+        if (fr < 0 || fr > 7 || ff < 0 || ff > 7) continue;
+        let piece = b[fr][ff];
+        if (!piece) continue;
+        if ((piece === "P" || piece === "p") && ff !== tf && !b[tr][tf]) b[fr][tf] = null;
+        if ((piece === "K" || piece === "k") && Math.abs(tf - ff) === 2) {
+          if (tf === 6) { b[fr][5] = b[fr][7]; b[fr][7] = null; }
+          if (tf === 2) { b[fr][3] = b[fr][0]; b[fr][0] = null; }
+        }
+        if (uci.length === 5) {
+          const pr = uci[4];
+          piece = piece === piece.toUpperCase() ? pr.toUpperCase() : pr.toLowerCase();
+        }
+        b[fr][ff] = null;
+        b[tr][tf] = piece;
+      }
+      return b;
+    }
+
+    function sqToCenter(sqName) {
+      const file = sqName.charCodeAt(0) - 97;
+      const rank = Number(sqName[1]) - 1;
+      const col = flipped ? 7 - file : file;
+      const row = flipped ? rank : 7 - rank;
+      return { x: col * 100 + 50, y: row * 100 + 50 };
+    }
+
+    function renderBoard() {
+      const chosen = analysisData?.moves?.find(m => m.uci === selectedMoveUci);
+      const pvApplied = (pvPlyIndex > 0 && chosen) ? chosen.pv_uci.slice(0, pvPlyIndex) : [];
+      const grid = pvApplied.length ? applyUciToBoard(analysisData.fen, pvApplied) : parseFenBoard(fenInput.value);
+
+      const legalFromSelected = new Set();
+      const legalCaps = new Set();
+      if (selectedSq && pvPlyIndex === 0) {
+        for (const lm of legalMoves) {
+          if (lm.from === selectedSq) {
+            legalFromSelected.add(lm.to);
+            const tf = lm.to.charCodeAt(0) - 97, tr = 8 - Number(lm.to[1]);
+            if (grid[tr][tf]) legalCaps.add(lm.to);
+          }
+        }
+      }
+
+      boardGrid.innerHTML = "";
+      for (let vr = 0; vr < 8; vr++) {
+        for (let vc = 0; vc < 8; vc++) {
+          const r = flipped ? 7 - vr : vr;
+          const c = flipped ? 7 - vc : vc;
+          const sqName = String.fromCharCode(97 + c) + (8 - r);
+          const div = document.createElement("div");
+          div.className = "sq " + ((r + c) % 2 === 0 ? "light" : "dark");
+          if (selectedSq === sqName) div.classList.add("selected");
+          if (lastMove && (lastMove.from === sqName || lastMove.to === sqName)) div.classList.add("last-to");
+          if (legalFromSelected.has(sqName)) div.classList.add(legalCaps.has(sqName) ? "legal-cap" : "legal-dot");
+
+          div.onclick = () => onSquareClick(sqName);
+          const p = grid[r][c];
+          if (p) {
+            const span = document.createElement("span");
+            span.textContent = UNICODE_PIECES[p];
+            span.className = p === p.toUpperCase() ? "piece-w" : "piece-b";
+            div.appendChild(span);
+          }
+          if (vr === 7) {
+            const fSpan = document.createElement("span");
+            fSpan.className = "coord-file";
+            fSpan.textContent = String.fromCharCode(97 + c);
+            div.appendChild(fSpan);
+          }
+          if (vc === 0) {
+            const rSpan = document.createElement("span");
+            rSpan.className = "coord-rank";
+            rSpan.textContent = String(8 - r);
+            div.appendChild(rSpan);
+          }
+          boardGrid.appendChild(div);
+        }
+      }
+      renderArrows();
+    }
+
+    function markerDef(id, color) {
+      return `<marker id="${id}" markerWidth="4" markerHeight="4" refX="2.2" refY="2" orient="auto"><polygon points="0 0, 4 2, 0 4" fill="${color}" /></marker>`;
+    }
+
+    function qualityColor(q) {
+      if (q === "Best") return "#22c55e";
+      if (q === "Excellent") return "#4ade80";
+      if (q === "Good") return "#38bdf8";
+      if (q === "Inaccuracy") return "#f59e0b";
+      if (q === "Mistake") return "#fb923c";
+      return "#ef4444";
+    }
+
+    function renderArrows() {
+      arrowSvg.innerHTML = `<defs>
+        ${markerDef("m-best", "#22c55e")}
+        ${markerDef("m-exc", "#4ade80")}
+        ${markerDef("m-good", "#38bdf8")}
+        ${markerDef("m-inacc", "#f59e0b")}
+        ${markerDef("m-mistake", "#fb923c")}
+        ${markerDef("m-blunder", "#ef4444")}
+        ${markerDef("m-reply", "#f43f5e")}
+        ${markerDef("m-followup", "#a78bfa")}
+      </defs>`;
+
+      if (!analysisData || !analysisData.moves || !analysisData.moves.length) return;
+      const chosen = analysisData.moves.find(m => m.uci === selectedMoveUci) || analysisData.moves[0];
+
+      let arrows = [];
+      if (pvPlyIndex > 0) {
+        const uci = chosen.pv_uci[pvPlyIndex - 1];
+        arrows.push({ from: uci.slice(0, 2), to: uci.slice(2, 4), color: "#22c55e", marker: "m-best", width: 13 });
+        if (pvPlyIndex < chosen.pv_uci.length) {
+          const nu = chosen.pv_uci[pvPlyIndex];
+          arrows.push({ from: nu.slice(0, 2), to: nu.slice(2, 4), color: "#a78bfa", marker: "m-followup", width: 9, dash: "10 8" });
+        }
+      } else if (arrowMode === "top3") {
+        arrows = analysisData.moves.slice(0, 3).reverse().map(m => ({
+          from: m.from, to: m.to,
+          color: m.rank === 1 ? "#22c55e" : m.rank === 2 ? "#f59e0b" : "#38bdf8",
+          marker: m.rank === 1 ? "m-best" : m.rank === 2 ? "m-inacc" : "m-good",
+          width: m.rank === 1 ? 14 : m.rank === 2 ? 11 : 9,
+          badge: String(m.rank),
+        }));
+      } else if (arrowMode === "all") {
+        arrows = analysisData.moves.slice().reverse().map(m => ({
+          from: m.from, to: m.to,
+          color: qualityColor(m.quality),
+          marker: "m-" + (m.quality === "Best" ? "best" : m.quality === "Excellent" ? "exc" : m.quality === "Good" ? "good" : m.quality === "Inaccuracy" ? "inacc" : m.quality === "Mistake" ? "mistake" : "blunder"),
+          width: m.uci === chosen.uci ? 13 : 6,
+          opacity: m.uci === chosen.uci ? 0.95 : 0.45,
+        }));
+      } else {
+        for (const a of chosen.arrows) {
+          if (a.kind === "primary") arrows.push({ from: a.from, to: a.to, color: qualityColor(chosen.quality), marker: "m-best", width: 14 });
+          else if (a.kind === "reply") arrows.push({ from: a.from, to: a.to, color: "#f43f5e", marker: "m-reply", width: 10, dash: "14 8" });
+          else if (a.kind === "followup") arrows.push({ from: a.from, to: a.to, color: "#a78bfa", marker: "m-followup", width: 9, dash: "10 8" });
+          else if (a.kind === "threat") arrows.push({ from: a.from, to: a.to, color: "#fb7185", marker: "m-reply", width: 6, dash: "6 6", opacity: 0.72 });
+        }
+      }
+
+      for (const a of arrows) {
+        const p1 = sqToCenter(a.from), p2 = sqToCenter(a.to);
+        const dx = p2.x - p1.x, dy = p2.y - p1.y, len = Math.hypot(dx, dy) || 1;
+        const ux = dx / len, uy = dy / len;
+        const sx = p1.x + ux * 16, sy = p1.y + uy * 16, ex = p2.x - ux * 22, ey = p2.y - uy * 22;
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+        line.setAttribute("x1", sx); line.setAttribute("y1", sy); line.setAttribute("x2", ex); line.setAttribute("y2", ey);
+        line.setAttribute("stroke", a.color); line.setAttribute("stroke-width", a.width || 10);
+        line.setAttribute("stroke-linecap", "round"); line.setAttribute("opacity", a.opacity || 0.88);
+        if (a.dash) line.setAttribute("stroke-dasharray", a.dash);
+        line.setAttribute("marker-end", `url(#${a.marker})`);
+        arrowSvg.appendChild(line);
+
+        if (a.badge) {
+          const mx = (sx + ex) / 2, my = (sy + ey) / 2;
+          const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          c.setAttribute("cx", mx); c.setAttribute("cy", my); c.setAttribute("r", 14);
+          c.setAttribute("fill", "#0f1218"); c.setAttribute("stroke", a.color); c.setAttribute("stroke-width", 3);
+          const t = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          t.setAttribute("x", mx); t.setAttribute("y", my + 5); t.setAttribute("text-anchor", "middle");
+          t.setAttribute("fill", "#fff"); t.setAttribute("font-size", "15"); t.setAttribute("font-weight", "bold");
+          t.textContent = a.badge;
+          arrowSvg.appendChild(c); arrowSvg.appendChild(t);
+        }
+      }
+    }
+
+    function formatMdBold(str) {
+      return str.replace(/&/g, "&amp;").replace(/</g, "&lt;")
+        .replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>")
+        .replace(/`(.*?)`/g, "<code>$1</code>");
+    }
+
+    function renderSummaryBanner() {
+      if (!analysisData || !analysisData.moves || !analysisData.moves.length) {
+        threatBanner.style.display = "none";
+        summaryBanner.style.display = "none";
+        funnelPanel.style.display = "none";
+        return;
+      }
+      if (analysisData.pure_human && analysisData.pure_human.best) {
+        const ph = analysisData.pure_human;
+        const engBest = analysisData.moves[0];
+        const match = ph.best.uci === engBest.uci;
+        funnelPanel.style.display = "block";
+        funnelPanel.innerHTML = `
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+            <strong>🧩 Human Candidate Funnel (No FHK binary — uses FHK PST + SEE + evaluate0 + 2-ply Quiescence)</strong>
+            <span style="color:${match ? "var(--best)" : "var(--inacc)"}; font-weight:700;">
+              ${ph.candidates_considered}/${ph.total_legal} moves kept (${ph.pruned_count} pruned) • ${ph.elapsed_ms} ms • ${match ? "✅ Matched FHK #1" : `Picked ${ph.best.san} vs FHK ${engBest.san}`}
+            </span>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            ${ph.candidates.slice(0, 6).map((c, idx) => `
+              <button class="ply-chip" data-uci="${c.uci}" style="${idx === 0 ? "border-color:var(--inacc);" : ""}">
+                #${idx + 1} <strong>${c.san}</strong> [${c.bucket}] ${c.fhk_eval_text}
+              </button>
+            `).join("")}
+          </div>
+        `;
+        funnelPanel.querySelectorAll("button[data-uci]").forEach(btn => {
+          btn.onclick = () => {
+            selectedMoveUci = btn.dataset.uci; pvPlyIndex = 0; arrowMode = "selected";
+            renderMovesList(); renderDetails(); renderBoard();
+          };
+        });
+      } else {
+        funnelPanel.style.display = "none";
+      }
+      if (analysisData.opp_threat && analysisData.opp_threat.summary) {
+        threatBanner.style.display = "block";
+        threatBanner.innerHTML = `<strong>⚠️ Opponent Threat Check:</strong> ${analysisData.opp_threat.summary}`;
+      } else {
+        threatBanner.style.display = "none";
+      }
+      const eng = analysisData.moves[0];
+      const hb = analysisData.human_best;
+      const rb = analysisData.rules_best;
+      summaryBanner.style.display = "grid";
+      summaryBanner.innerHTML = `
+        <div class="mv-row" id="rbCard" style="grid-template-columns:1fr; padding:9px 11px; border:2px solid var(--inacc); background:rgba(245,158,11,0.08);">
+          <div style="font-size:0.72rem; color:var(--inacc); font-weight:700; text-transform:uppercase;">📐 Rules + FHK Best</div>
+          <div style="font-size:1.05rem; font-weight:800;">${rb ? `${rb.san} (${rb.candidate_type}, ${rb.score_text})` : "N/A"}</div>
+        </div>
+        <div class="mv-row" id="hbCard" style="grid-template-columns:1fr; padding:9px 11px; border:2px solid var(--best); background:rgba(34,197,94,0.08);">
+          <div style="font-size:0.72rem; color:var(--best); font-weight:700; text-transform:uppercase;">🧠 Maia-${analysisData.human_elo} Best</div>
+          <div style="font-size:1.05rem; font-weight:800;">${hb ? `${hb.san} (${hb.human_prob.toFixed(1)}%, ${hb.score_text})` : "N/A"}</div>
+        </div>
+        <div class="mv-row" id="ebCard" style="grid-template-columns:1fr; padding:9px 11px; border:2px solid var(--good); background:rgba(56,189,248,0.08);">
+          <div style="font-size:0.72rem; color:var(--good); font-weight:700; text-transform:uppercase;">🤖 FHK Engine Best</div>
+          <div style="font-size:1.05rem; font-weight:800;">${eng.san} (${eng.score_text})</div>
+        </div>
+      `;
+      if (rb) {
+        document.getElementById("rbCard").onclick = () => {
+          selectedMoveUci = rb.uci; pvPlyIndex = 0; arrowMode = "selected";
+          renderMovesList(); renderDetails(); renderBoard();
+        };
+      }
+      if (hb) {
+        document.getElementById("hbCard").onclick = () => {
+          selectedMoveUci = hb.uci; pvPlyIndex = 0; arrowMode = "selected";
+          renderMovesList(); renderDetails(); renderBoard();
+        };
+      }
+      document.getElementById("ebCard").onclick = () => {
+        selectedMoveUci = eng.uci; pvPlyIndex = 0; arrowMode = "selected";
+        renderMovesList(); renderDetails(); renderBoard();
+      };
+    }
+
+    function renderMovesList() {
+      renderSummaryBanner();
+      movesScroll.innerHTML = "";
+      if (!analysisData || !analysisData.moves) {
+        movesHeader.textContent = "All Legal Moves (0)";
+        return;
+      }
+      const filt = qualityFilter.value;
+      let list = analysisData.moves.filter(m => {
+        if (filt === "good") return ["Best", "Excellent", "Good"].includes(m.quality);
+        if (filt === "bad") return ["Inaccuracy", "Mistake", "Blunder"].includes(m.quality);
+        return true;
+      });
+      const sortBy = sortSelect.value;
+      list = [...list].sort((a, b) => {
+        if (sortBy === "rules") return (a.rules_rank - b.rules_rank) || (a.rank - b.rank);
+        if (sortBy === "human") return (b.human_score - a.human_score) || (a.rank - b.rank);
+        if (sortBy === "prob") return (b.human_prob - a.human_prob) || (a.rank - b.rank);
+        return a.rank - b.rank;
+      });
+      movesHeader.textContent = `All Legal Moves (${list.length} / ${analysisData.total_moves})`;
+
+      for (const m of list) {
+        const row = document.createElement("div");
+        row.className = "mv-row" + (m.uci === selectedMoveUci ? " active" : "");
+        row.style.gridTemplateColumns = "28px 52px 52px 54px 1fr auto";
+        const rankShown = sortBy === "rules" ? m.rules_rank : sortBy === "engine" ? m.rank : (m.human_rank || m.rank);
+        const tagText = m.candidate_type || m.quality;
+        row.innerHTML = `
+          <span style="color:var(--muted); font-weight:700;">#${rankShown}</span>
+          <strong>${m.san}</strong>
+          <span style="font-family:ui-monospace,monospace;">${m.score_text}</span>
+          <span style="font-family:ui-monospace,monospace; color:#a78bfa; font-size:0.75rem;">${(m.human_prob || 0).toFixed(0)}%</span>
+          <span class="q-pill q-${m.quality}">${tagText}</span>
+          <button class="secondary play-mv-btn" style="padding:2px 7px; font-size:0.72rem;" title="Play ${m.san} and see opponent's legal moves">▶</button>
+        `;
+        row.querySelector(".play-mv-btn").onclick = (ev) => {
+          ev.stopPropagation();
+          makeMoveAndRespond(m.uci);
+        };
+        row.onclick = () => {
+          selectedMoveUci = m.uci;
+          pvPlyIndex = 0;
+          arrowMode = "selected";
+          renderMovesList();
+          renderDetails();
+          renderBoard();
+        };
+        movesScroll.appendChild(row);
+      }
+    }
+
+    function renderDetails() {
+      const m = analysisData?.moves?.find(x => x.uci === selectedMoveUci);
+      if (!m) return;
+      detailPanel.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <div style="font-size:1.12rem; font-weight:800;">
+            #${m.rank} <code>${m.san}</code> (${m.from} → ${m.to}) — <span style="color:${qualityColor(m.quality)}">${m.score_text} • ${m.quality}</span>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px;">
+            <span style="font-size:0.8rem; color:var(--muted);">Depth ${m.depth} • ${(m.nodes / 1000).toFixed(1)}k nodes</span>
+            <button id="playSelectedDetailBtn" class="primary-green" style="padding:4px 10px; font-size:0.78rem;">▶ Play ${m.san}</button>
+          </div>
+        </div>
+        <div style="background:rgba(167,139,250,0.1); border:1px solid rgba(167,139,250,0.35); border-radius:8px; padding:8px 11px; font-size:0.88rem;">
+          <strong>🧠 Human Intuition (Maia-${analysisData.human_elo}):</strong> ${m.human_note || ""}
+        </div>
+        <div style="background:rgba(245,158,11,0.1); border:1px solid rgba(245,158,11,0.35); border-radius:8px; padding:8px 11px; font-size:0.88rem;">
+          <strong>📐 Rules-Based Human Score (${m.rule_score >= 0 ? "+" : ""}${m.rule_score} | Category: ${m.candidate_type}):</strong>
+          ${(m.rule_reasons || []).join(" • ")}
+        </div>
+        <div>
+          <div class="section-title">Tactical Logic</div>
+          <ul class="logic-list">${m.tactical.map(t => `<li>${formatMdBold(t)}</li>`).join("")}</ul>
+        </div>
+        <div>
+          <div class="section-title">Positional Logic</div>
+          <ul class="logic-list">${m.positional.map(p => `<li>${formatMdBold(p)}</li>`).join("")}</ul>
+        </div>
+        <div>
+          <div class="section-title">Engine's Expected Line (Click any step to preview on board)</div>
+          <div class="pv-steps">
+            ${m.pv_steps.map((s, idx) => `
+              <div class="pv-step ${pvPlyIndex === idx + 1 ? "active" : ""}" data-ply="${idx + 1}">
+                <span>${s.label}</span>
+                <span style="color:var(--muted); font-size:0.75rem;">Ply ${s.ply}</span>
+              </div>
+            `).join("")}
+          </div>
+        </div>
+      `;
+      detailPanel.querySelectorAll(".pv-step").forEach(el => {
+        el.onclick = () => {
+          pvPlyIndex = Number(el.dataset.ply);
+          renderDetails();
+          renderBoard();
+        };
+      });
+      const playDetailBtn = document.getElementById("playSelectedDetailBtn");
+      if (playDetailBtn) {
+        playDetailBtn.onclick = () => makeMoveAndRespond(m.uci);
+      }
+    }
+
+    async function refreshLegalMoves() {
+      const resp = await fetch("/api/legal_moves", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ fen: fenInput.value }),
+      });
+      const data = await resp.json();
+      if (!resp.ok) throw new Error(data.error);
+      fenInput.value = data.fen;
+      legalMoves = data.legal_moves;
+      turnBadge.textContent = data.game_over ? `Game Over (${data.result})` : `${data.turn === "w" ? "White" : "Black"} to move`;
+      renderBoard();
+      return data;
+    }
+
+    function renderHistoryBar() {
+      historyBar.innerHTML = `<span style="font-size:0.78rem; color:var(--muted); font-weight:700;">Game Plies:</span>`;
+      plyHistory.forEach((p, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "ply-chip" + (idx === activePlyIdx ? " active" : "");
+        btn.textContent = p.label;
+        btn.onclick = () => {
+          if (busy) return;
+          activePlyIdx = idx;
+          fenInput.value = p.fen;
+          lastMove = p.lastMove;
+          legalMoves = p.legalMoves;
+          analysisData = p.analysisData;
+          pvPlyIndex = 0;
+          selectedSq = null;
+          selectedMoveUci = analysisData?.moves?.[0]?.uci || null;
+          turnBadge.textContent = `${analysisData?.turn || ""} to move`;
+          statusText.textContent = `Viewing ${p.label} — ${analysisData?.total_moves || 0} legal moves (${analysisData?.turn} to move).`;
+          renderHistoryBar();
+          renderMovesList();
+          renderDetails();
+          renderBoard();
+        };
+        historyBar.appendChild(btn);
+      });
+    }
+
+    async function analyzeAll(plyLabel = null) {
+      if (busy) return;
+      busy = true;
+      analyzeAllBtn.disabled = true;
+      statusText.textContent = "Analyzing EVERY legal move with FHK_bot…";
+      try {
+        const resp = await fetch("/api/analyze_all", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ fen: fenInput.value, mode: modeSelect.value, threads: 2, human_elo: humanEloSelect.value }),
+        });
+        const data = await resp.json();
+        if (!resp.ok) throw new Error(data.error);
+        analysisData = data;
+        pvPlyIndex = 0;
+        selectedMoveUci = (sortSelect.value === "rules" && data.rules_best) ? data.rules_best.uci
+          : (sortSelect.value === "human" && data.human_best) ? data.human_best.uci
+          : (data.moves[0]?.uci || null);
+        statusText.textContent = `Analyzed all ${data.total_moves} legal moves for ${data.turn} in ${data.elapsed_ms} ms (${data.mode} mode).`;
+        if (plyLabel) {
+          // If user jumped back to an earlier ply and played a new move, truncate future plies
+          if (activePlyIdx >= 0 && activePlyIdx < plyHistory.length - 1) {
+            plyHistory = plyHistory.slice(0, activePlyIdx + 1);
+          }
+          plyHistory.push({
+            label: plyLabel,
+            fen: data.fen,
+            lastMove: lastMove ? { ...lastMove } : null,
+            analysisData: data,
+            legalMoves: [...legalMoves],
+          });
+          activePlyIdx = plyHistory.length - 1;
+          renderHistoryBar();
+        }
+        renderMovesList();
+        renderDetails();
+        renderBoard();
+        return data;
+      } catch (e) {
+        statusText.textContent = "Error: " + e.message;
+      } finally {
+        busy = false;
+        analyzeAllBtn.disabled = false;
+      }
+    }
+
+    async function makeMoveAndRespond(uci) {
+      if (busy) return;
+      const chosen = legalMoves.find(m => m.uci === uci);
+      if (!chosen) return;
+      selectedSq = null;
+      fenHistory.push(fenInput.value);
+
+      const b = applyUciToBoard(fenInput.value, [uci]);
+      const parts = fenInput.value.trim().split(/\s+/);
+      const movedTurn = parts[1] === "w" ? "w" : "b";
+      const nextTurn = movedTurn === "w" ? "b" : "w";
+      const moveNum = Number(parts[5] || 1);
+      const rows = b.map(r => {
+        let s = "", e = 0;
+        for (const ch of r) { if (!ch) e++; else { if (e) { s += e; e = 0; } s += ch; } }
+        if (e) s += e;
+        return s;
+      }).join("/");
+      fenInput.value = `${rows} ${nextTurn} ${parts[2] || "-"} - 0 ${moveNum + (nextTurn === "w" ? 1 : 0)}`;
+      lastMove = { from: chosen.from, to: chosen.to };
+
+      const moveLabel = `${moveNum}${movedTurn === "w" ? "." : "..."} ${chosen.san}`;
+      const st = await refreshLegalMoves();
+      await analyzeAll(moveLabel);
+
+      if (botAutoReply && !st.game_over && st.turn !== playerSide) {
+        busy = true;
+        try {
+          statusText.textContent = `Analyzed ${moveLabel}. FHK_bot is choosing its reply…`;
+          const botResp = await fetch("/api/bot_move", {
+            method: "POST", headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ fen: fenInput.value, movetime_ms: 450, threads: 2 }),
+          });
+          const botData = await botResp.json();
+          if (botData.move) {
+            const bNum = Number(fenInput.value.trim().split(/\s+/)[5] || 1);
+            const bLabel = `${bNum}${st.turn === "w" ? "." : "..."} ${botData.move.san}`;
+            fenInput.value = botData.new_fen;
+            lastMove = { from: botData.move.from, to: botData.move.to };
+            await refreshLegalMoves();
+            busy = false;
+            await analyzeAll(bLabel);
+          }
+        } finally {
+          busy = false;
+        }
+      }
+    }
+
+    function onSquareClick(sqName) {
+      if (busy || pvPlyIndex > 0) return;
+      if (selectedSq) {
+        const candidates = legalMoves.filter(m => m.from === selectedSq && m.to === sqName);
+        if (candidates.length > 0) {
+          const mv = candidates.find(m => m.promotion === "q") || candidates[0];
+          makeMoveAndRespond(mv.uci);
+          return;
+        }
+      }
+      const hasMoves = legalMoves.some(m => m.from === sqName);
+      selectedSq = (selectedSq === sqName || !hasMoves) ? null : sqName;
+      renderBoard();
+    }
+
+    async function setSide(side) {
+      playerSide = side;
+      flipped = (side === "b");
+      playWhiteBtn.classList.toggle("side-active", side === "w");
+      playBlackBtn.classList.toggle("side-active", side === "b");
+      const st = await refreshLegalMoves();
+      if (!plyHistory.length) {
+        await analyzeAll("Start");
+      }
+      if (botAutoReply && !st.game_over && st.turn !== playerSide) {
+        statusText.textContent = "FHK_bot is making the first move…";
+        const botResp = await fetch("/api/bot_move", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ fen: fenInput.value, movetime_ms: 450, threads: 2 }),
+        });
+        const botData = await botResp.json();
+        if (botData.move) {
+          const bLabel = `1. ${botData.move.san}`;
+          fenInput.value = botData.new_fen;
+          lastMove = { from: botData.move.from, to: botData.move.to };
+          await refreshLegalMoves();
+          await analyzeAll(bLabel);
+        }
+      }
+    }
+
+    autoReplyBtn.onclick = () => {
+      botAutoReply = !botAutoReply;
+      autoReplyBtn.classList.toggle("side-active", botAutoReply);
+      autoReplyBtn.textContent = botAutoReply ? "🤖 Bot Auto-Reply: ON" : "🤖 Bot Auto-Reply: OFF";
+    };
+    playWhiteBtn.onclick = () => setSide("w");
+    playBlackBtn.onclick = () => setSide("b");
+    const loadAuditBtn = document.getElementById("loadAuditBtn");
+    const auditPanel = document.getElementById("auditPanel");
+    let auditTimer = null;
+    let lastAuditLen = -1;
+    let lastAuditStatus = "";
+
+    const matchWhiteType = document.getElementById("matchWhiteType");
+    const matchWhiteHumanLvl = document.getElementById("matchWhiteHumanLvl");
+    const matchWhiteElo = document.getElementById("matchWhiteElo");
+    const matchBlackType = document.getElementById("matchBlackType");
+    const matchBlackHumanLvl = document.getElementById("matchBlackHumanLvl");
+    const matchBlackElo = document.getElementById("matchBlackElo");
+    const matchStartFrom = document.getElementById("matchStartFrom");
+    const matchSpeedSelect = document.getElementById("matchSpeedSelect");
+    const boardResultBanner = document.getElementById("boardResultBanner");
+    const startMatchBtn = document.getElementById("startMatchBtn");
+    const stopMatchBtn = document.getElementById("stopMatchBtn");
+
+    function syncEloVisibility() {
+      matchWhiteHumanLvl.style.display = matchWhiteType.value === "human" ? "inline-block" : "none";
+      matchWhiteElo.style.display = matchWhiteType.value === "human" ? "none" : "inline-block";
+      matchBlackHumanLvl.style.display = matchBlackType.value === "human" ? "inline-block" : "none";
+      matchBlackElo.style.display = matchBlackType.value === "human" ? "none" : "inline-block";
+    }
+    matchWhiteType.onchange = syncEloVisibility;
+    matchBlackType.onchange = syncEloVisibility;
+    syncEloVisibility();
+
+    async function refreshAuditPanel(autoFollow = false) {
+      const resp = await fetch("/api/game_audit");
+      const data = await resp.json();
+      const log = data.log || [];
+      const curStatus = data.status || "done";
+
+      if (log.length === lastAuditLen && curStatus === lastAuditStatus) {
+        if (curStatus === "done" && data.winner_text) {
+        boardResultBanner.style.display = "block";
+        boardResultBanner.textContent = data.winner_text;
+        const r = data.result || "*";
+        boardResultBanner.style.borderColor = r === "1-0" ? "var(--best)" : (r === "0-1" ? "var(--blunder)" : "var(--inacc)");
+        boardResultBanner.style.background = r === "1-0" ? "rgba(34,197,94,0.16)" : (r === "0-1" ? "rgba(239,68,68,0.16)" : "rgba(245,158,11,0.16)");
+      } else if (curStatus === "running") {
+        boardResultBanner.style.display = "none";
+      }
+
+      if (curStatus === "done" && auditTimer) {
+          clearInterval(auditTimer);
+          auditTimer = null;
+        }
+        return;
+      }
+
+      if (!log.length) {
+        lastAuditLen = 0;
+        lastAuditStatus = curStatus;
+        auditPanel.innerHTML = `<strong>🔴 Live Match / Audit:</strong> Starting game…`;
+        return;
+      }
+
+      const hMoves = log.filter(x => x.is_human);
+      let rateHtml = "";
+      if (hMoves.length > 0) {
+        const hn = hMoves.length;
+        const fm1 = hMoves.filter(x => x.fhk_m1 ?? x.match).length;
+        const ft2 = hMoves.filter(x => x.fhk_t2).length;
+        const ft3 = hMoves.filter(x => x.fhk_t3 ?? x.in_top3).length;
+        const sm1 = hMoves.filter(x => x.sf_m1).length;
+        const st2 = hMoves.filter(x => x.sf_t2).length;
+        const st3 = hMoves.filter(x => x.sf_t3).length;
+        const hasSf = hMoves.some(x => x.sf_san);
+        rateHtml = `
+          <div style="margin-bottom:6px; font-size:0.84rem; display:flex; gap:14px; flex-wrap:wrap;">
+            <span>🎯 <strong>vs FHK (${hn} moves):</strong> #1: <strong style="color:var(--best)">${fm1}/${hn} (${Math.round(fm1*100/hn)}%)</strong> • Top2: <strong>${ft2}/${hn} (${Math.round(ft2*100/hn)}%)</strong> • Top3: <strong style="color:var(--good)">${ft3}/${hn} (${Math.round(ft3*100/hn)}%)</strong></span>
+            ${hasSf ? `<span>⚡ <strong>vs Stockfish:</strong> #1: <strong style="color:var(--best)">${sm1}/${hn} (${Math.round(sm1*100/hn)}%)</strong> • Top2: <strong>${st2}/${hn} (${Math.round(st2*100/hn)}%)</strong> • Top3: <strong style="color:var(--good)">${st3}/${hn} (${Math.round(st3*100/hn)}%)</strong></span>` : ""}
+          </div>`;
+      }
+      const m1 = log.filter(x => x.match).length;
+      const t3 = log.filter(x => x.in_top3).length;
+      const t4 = log.filter(x => x.in_top4 ?? x.in_top3).length;
+      const t5 = log.filter(x => x.in_top5 ?? x.in_top3).length;
+      const t6 = log.filter(x => x.in_top6 ?? x.in_top3).length;
+      auditPanel.innerHTML = `
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:6px;">
+          <strong>🔴 Live Match (${log.length} plies • ${curStatus}): <span style="color:var(--best)">#1: ${m1}/${log.length}</span> • <span style="color:var(--good)">Top3: ${t3}/${log.length}</span> • <span>Top4: ${t4}/${log.length}</span> • <span>Top5: ${t5}/${log.length}</span> • <span>Top6: ${t6}/${log.length}</span></strong>
+          <button id="closeAuditBtn" class="secondary" style="padding:3px 8px; font-size:0.75rem;">Close</button>
+        </div>
+        ${rateHtml}
+        ${(data.fixes && data.fixes.length) ? `<div style="margin-bottom:8px; padding:7px 10px; background:rgba(34,197,94,0.08); border:1px solid rgba(34,197,94,0.3); border-radius:8px; font-size:0.8rem;"><strong>Match Info:</strong><ul style="margin:4px 0 0 18px;">${data.fixes.map(f => `<li>${f}</li>`).join("")}</ul></div>` : ""}
+        <div id="auditChipsBox" style="display:flex; gap:5px; flex-wrap:wrap; max-height:170px; overflow-y:auto;">
+          ${log.map((x, idx) => `
+            <button class="ply-chip audit-ply-btn" data-idx="${idx}" style="border-color:${x.match ? "var(--best)" : (x.in_top3 ? "var(--inacc)" : "var(--blunder)")};">
+              ${x.ply}. ${x.turn} <strong>${x.human_san}</strong>${x.eval ? ` (${x.eval})` : ""}
+            </button>
+          `).join("")}
+        </div>
+      `;
+      const chipsBox = document.getElementById("auditChipsBox");
+      if (chipsBox) chipsBox.scrollTop = chipsBox.scrollHeight;
+
+      document.getElementById("closeAuditBtn").onclick = () => {
+        auditPanel.style.display = "none";
+        if (auditTimer) { clearInterval(auditTimer); auditTimer = null; }
+      };
+      auditPanel.querySelectorAll(".audit-ply-btn").forEach(btn => {
+        btn.onclick = async () => {
+          const item = log[Number(btn.dataset.idx)];
+          fenInput.value = item.fen;
+          if (item.uci && item.uci.length >= 4) {
+            lastMove = { from: item.uci.slice(0, 2), to: item.uci.slice(2, 4) };
+          } else {
+            lastMove = null;
+          }
+          selectedSq = null;
+          statusText.textContent = `Ply ${item.ply} (${item.turn}) — Move: ${item.human_san} | Top 6: [${(item.top6 || item.top3 || []).join(", ")}]`;
+          await refreshLegalMoves();
+          await analyzeAll();
+        };
+      });
+
+      if (autoFollow && log.length !== lastAuditLen) {
+        const latest = log[log.length - 1];
+        const uci = data.last_uci || latest.uci || "";
+        lastMove = (uci && uci.length >= 4) ? { from: uci.slice(0, 2), to: uci.slice(2, 4) } : null;
+        selectedSq = null;
+        fenInput.value = data.fen || latest.fen;
+        statusText.textContent = `Live Ply ${latest.ply} (${latest.turn}): ${latest.human_san}${latest.eval ? ` [${latest.eval}]` : ""}`;
+        await refreshLegalMoves();
+      }
+      lastAuditLen = log.length;
+      lastAuditStatus = curStatus;
+
+      if (curStatus === "done" && data.winner_text) {
+        boardResultBanner.style.display = "block";
+        boardResultBanner.textContent = data.winner_text;
+        const r = data.result || "*";
+        boardResultBanner.style.borderColor = r === "1-0" ? "var(--best)" : (r === "0-1" ? "var(--blunder)" : "var(--inacc)");
+        boardResultBanner.style.background = r === "1-0" ? "rgba(34,197,94,0.16)" : (r === "0-1" ? "rgba(239,68,68,0.16)" : "rgba(245,158,11,0.16)");
+      } else if (curStatus === "running") {
+        boardResultBanner.style.display = "none";
+      }
+
+      if (curStatus === "done" && auditTimer) {
+        clearInterval(auditTimer);
+        auditTimer = null;
+      }
+    }
+
+    startMatchBtn.onclick = async () => {
+      const startFen = matchStartFrom.value === "current"
+        ? fenInput.value.trim()
+        : "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+      auditPanel.style.display = "block";
+      boardResultBanner.style.display = "none";
+      lastAuditLen = -1;
+      lastAuditStatus = "";
+      statusText.textContent = "Starting live match…";
+      await fetch("/api/match/start", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          white: matchWhiteType.value,
+          white_elo: matchWhiteType.value === "human" ? matchWhiteHumanLvl.value : matchWhiteElo.value,
+          black: matchBlackType.value,
+          black_elo: matchBlackType.value === "human" ? matchBlackHumanLvl.value : matchBlackElo.value,
+          fen: startFen,
+          fast: false,
+          delay_ms: Number(matchSpeedSelect.value),
+          candidate_limit: Number(document.getElementById("matchCandLimit")?.value || 0)
+        })
+      });
+      await refreshAuditPanel(true);
+      if (auditTimer) clearInterval(auditTimer);
+      auditTimer = setInterval(() => refreshAuditPanel(true), 1000);
+    };
+
+    let batchAbort = false;
+    let batchRunning = false;
+    const MAIN9_FENS = [
+      ["1.e4",  "rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq e3 0 1"],
+      ["1.d4",  "rnbqkbnr/pppppppp/8/8/3P4/8/PPP1PPPP/RNBQKBNR b KQkq d3 0 1"],
+      ["1.c4",  "rnbqkbnr/pppppppp/8/8/2P5/8/PP1PPPPP/RNBQKBNR b KQkq c3 0 1"],
+      ["1.Nf3", "rnbqkbnr/pppppppp/8/8/8/5N2/PPPPPPPP/RNBQKB1R b KQkq - 1 1"],
+      ["1.g3",  "rnbqkbnr/pppppppp/8/8/8/6P1/PPPPPP1P/RNBQKBNR b KQkq - 0 1"],
+      ["1.b3",  "rnbqkbnr/pppppppp/8/8/8/1P6/P1PPPPPP/RNBQKBNR b KQkq - 0 1"],
+      ["1.f4",  "rnbqkbnr/pppppppp/8/8/5P2/8/PPPPP1PP/RNBQKBNR b KQkq f3 0 1"],
+      ["1.e3",  "rnbqkbnr/pppppppp/8/8/8/4P3/PPPP1PPP/RNBQKBNR b KQkq - 0 1"],
+      ["1.Nc3", "rnbqkbnr/pppppppp/8/8/8/2N5/PPPPPPPP/R1BQKBNR b KQkq - 1 1"]
+    ];
+    const ALL20_FENS = [
+      ...MAIN9_FENS,
+      ["1.Nh3", "rnbqkbnr/pppppppp/8/8/8/7N/PPPPPPPP/RNBQKB1R b KQkq - 1 1"],
+      ["1.Na3", "rnbqkbnr/pppppppp/8/8/8/N7/PPPPPPPP/R1BQKBNR b KQkq - 1 1"],
+      ["1.h3",  "rnbqkbnr/pppppppp/8/8/8/7P/PPPPPPP1/RNBQKBNR b KQkq - 0 1"],
+      ["1.f3",  "rnbqkbnr/pppppppp/8/8/8/5P2/PPPPP1PP/RNBQKBNR b KQkq - 0 1"],
+      ["1.d3",  "rnbqkbnr/pppppppp/8/8/8/3P4/PPP1PPPP/RNBQKBNR b KQkq - 0 1"],
+      ["1.c3",  "rnbqkbnr/pppppppp/8/8/8/2P5/PP1PPPPP/RNBQKBNR b KQkq - 0 1"],
+      ["1.a3",  "rnbqkbnr/pppppppp/8/8/8/P7/1PPPPPPP/RNBQKBNR b KQkq - 0 1"],
+      ["1.h4",  "rnbqkbnr/pppppppp/8/8/7P/8/PPPPPPP1/RNBQKBNR b KQkq h3 0 1"],
+      ["1.g4",  "rnbqkbnr/pppppppp/8/8/6P1/8/PPPPPP1P/RNBQKBNR b KQkq g3 0 1"],
+      ["1.b4",  "rnbqkbnr/pppppppp/8/8/1P6/8/P1PPPPPP/RNBQKBNR b KQkq b3 0 1"],
+      ["1.a4",  "rnbqkbnr/pppppppp/8/8/P7/8/1PPPPPPP/RNBQKBNR b KQkq a3 0 1"]
+    ];
+    const ROTATE_DEPTHS = ["3", "4", "6", "7/9"];
+
+    let batchPollTimer = null;
+    let lastBatchGameSeen = 0;
+
+    function formatBatchBadge(b) {
+      const doneCount = (b.wins || 0) + (b.draws || 0) + (b.losses || 0);
+      const totH = b.total_human_moves || 0;
+      const rates = totH ? ` | #1:${((b.m1 || 0) * 100 / totH).toFixed(1)}% Top3:${((b.t3 || 0) * 100 / totH).toFixed(1)}%` : "";
+      if (b.running) {
+        const dTxt = b.current_depth ? ` d${b.current_depth}` : "";
+        return `Batch ${b.current_game || 1}/${b.total || 0} (${b.current_opening || ""}${dTxt}) | W:${b.wins || 0} D:${b.draws || 0} L:${b.losses || 0}${rates}`;
+      }
+      const prefix = b.status === "stopped" ? "Stopped" : "Done";
+      return `${prefix} ${doneCount}/${b.total || 0} | W:${b.wins || 0} D:${b.draws || 0} L:${b.losses || 0}${rates}${b.last_error ? ` | Err: ${b.last_error}` : ""}`;
+    }
+
+    async function pollBatchOnce() {
+      try {
+        const br = await fetch("/api/batch/status");
+        const b = await br.json();
+        const badge = document.getElementById("batchStatusBadge");
+        badge.textContent = formatBatchBadge(b);
+
+        if ((b.current_game || 0) !== lastBatchGameSeen) {
+          lastBatchGameSeen = b.current_game || 0;
+          boardResultBanner.style.display = "none";
+          lastAuditLen = -1;
+          lastAuditStatus = "";
+        }
+        auditPanel.style.display = "block";
+        await refreshAuditPanel(true);
+
+        if (!b.running && batchPollTimer) {
+          clearInterval(batchPollTimer);
+          batchPollTimer = null;
+          batchRunning = false;
+        }
+      } catch (err) {
+        // Keep polling even if a transient network glitch occurs
+      }
+    }
+
+    function attachBatchMonitor() {
+      batchRunning = true;
+      auditPanel.style.display = "block";
+      if (auditTimer) { clearInterval(auditTimer); auditTimer = null; }
+      if (batchPollTimer) clearInterval(batchPollTimer);
+      pollBatchOnce();
+      batchPollTimer = setInterval(pollBatchOnce, 900);
+    }
+
+    document.getElementById("startBatchBtn").onclick = async () => {
+      if (batchRunning) return;
+      const total = Math.max(1, Math.min(100, Number(document.getElementById("batchCount").value) || 18));
+      const opMode = document.getElementById("batchOpeningMode").value;
+      const dMode = document.getElementById("batchDepthMode").value;
+      const swapSides = document.getElementById("batchSwapSides").checked;
+      const badge = document.getElementById("batchStatusBadge");
+      const baseFen = matchStartFrom.value === "current"
+        ? fenInput.value.trim()
+        : "rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1";
+
+      batchAbort = false;
+      batchRunning = true;
+      lastBatchGameSeen = 0;
+      boardResultBanner.style.display = "none";
+      lastAuditLen = -1;
+      lastAuditStatus = "";
+      badge.textContent = `Starting Batch 0/${total}…`;
+
+      await fetch("/api/batch/start", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          count: total,
+          opening_mode: opMode,
+          depth_mode: dMode,
+          swap_sides: swapSides,
+          white: matchWhiteType.value,
+          white_elo: matchWhiteType.value === "human" ? matchWhiteHumanLvl.value : matchWhiteElo.value,
+          black: matchBlackType.value,
+          black_elo: matchBlackType.value === "human" ? matchBlackHumanLvl.value : matchBlackElo.value,
+          fen: baseFen,
+          delay_ms: Number(matchSpeedSelect.value),
+          candidate_limit: Number(document.getElementById("matchCandLimit")?.value || 0)
+        })
+      });
+      attachBatchMonitor();
+    };
+
+    stopMatchBtn.onclick = async () => {
+      batchAbort = true;
+      await fetch("/api/batch/stop", { method: "POST", headers: { "Content-Type": "application/json" }, body: "{}" });
+      statusText.textContent = "Stopping live match / batch…";
+    };
+
+    loadAuditBtn.onclick = async () => {
+      if (auditPanel.style.display === "block") {
+        auditPanel.style.display = "none";
+        if (auditTimer) { clearInterval(auditTimer); auditTimer = null; }
+        return;
+      }
+      auditPanel.style.display = "block";
+      boardResultBanner.style.display = "none";
+      lastAuditLen = -1;
+      lastAuditStatus = "";
+      await refreshAuditPanel(true);
+      if (!auditTimer) {
+        auditTimer = setInterval(() => refreshAuditPanel(true), 1000);
+      }
+    };
+
+    analyzeAllBtn.onclick = async () => { await refreshLegalMoves(); await analyzeAll(); };
+    humanEloSelect.onchange = async () => { await refreshLegalMoves(); await analyzeAll(); };
+    sortSelect.onchange = renderMovesList;
+    qualityFilter.onchange = renderMovesList;
+    flipBtn.onclick = () => { flipped = !flipped; renderBoard(); };
+    document.getElementById("viewSelectedBtn").onclick = () => { arrowMode = "selected"; pvPlyIndex = 0; renderBoard(); };
+    document.getElementById("viewTop3Btn").onclick = () => { arrowMode = "top3"; pvPlyIndex = 0; renderBoard(); };
+    document.getElementById("viewAllBtn").onclick = () => { arrowMode = "all"; pvPlyIndex = 0; renderBoard(); };
+    document.getElementById("pvResetBtn").onclick = () => { pvPlyIndex = 0; renderDetails(); renderBoard(); };
+    document.getElementById("pvPrevBtn").onclick = () => { if (pvPlyIndex > 0) { pvPlyIndex--; renderDetails(); renderBoard(); } };
+    document.getElementById("pvNextBtn").onclick = () => {
+      const m = analysisData?.moves?.find(x => x.uci === selectedMoveUci);
+      if (m && pvPlyIndex < m.pv_uci.length) { pvPlyIndex++; renderDetails(); renderBoard(); }
+    };
+    undoBtn.onclick = async () => {
+      if (!fenHistory.length || busy) return;
+      fenInput.value = fenHistory.pop();
+      if (plyHistory.length > 1) {
+        plyHistory.pop();
+        activePlyIdx = plyHistory.length - 1;
+        renderHistoryBar();
+      }
+      lastMove = null;
+      selectedSq = null;
+      await refreshLegalMoves();
+      await analyzeAll();
+    };
+    newGameBtn.onclick = async () => {
+      fenHistory = [];
+      plyHistory = [];
+      activePlyIdx = -1;
+      lastMove = null;
+      selectedSq = null;
+      fenInput.value = START_FEN;
+      renderHistoryBar();
+      await setSide(playerSide);
+    };
+
+    (async () => {
+      await refreshLegalMoves();
+      try {
+        const bResp = await fetch("/api/batch/status");
+        const bData = await bResp.json();
+        if (bData && bData.running) {
+          lastBatchGameSeen = 0;
+          attachBatchMonitor();
+          return;
+        }
+      } catch (e) {}
+      try {
+        const resp = await fetch("/api/game_audit");
+        const data = await resp.json();
+        if (data && data.status === "running") {
+          auditPanel.style.display = "block";
+          lastAuditLen = -1;
+          lastAuditStatus = "";
+          await refreshAuditPanel(true);
+          if (!auditTimer) {
+            auditTimer = setInterval(() => refreshAuditPanel(true), 1000);
+          }
+          return;
+        }
+      } catch (e) {}
+      await analyzeAll("Start");
+    })();
+  </script>
+</body>
+</html>
