@@ -10,7 +10,7 @@ from batch_cli import fair_set  # noqa: E402
 
 root = sys.argv[1]
 g = defaultdict(lambda: {"win": 0, "draw": 0, "loss": 0, "*": 0})
-p = defaultdict(lambda: [0, 0, 0, 0])
+p = defaultdict(lambda: [0, 0, 0, 0, 0, 0, 0])
 for f in glob.glob(f"{root}/**/*_games.jsonl", recursive=True):
     for line in open(f, encoding="utf-8"):
         r = json.loads(line)
@@ -27,9 +27,14 @@ for f in glob.glob(f"{root}/**/*.jsonl", recursive=True):
         c[1] += r["pick"] == r["ref"]["best"]
         c[2] += r["ref"]["best"] in r["top3"]
         c[3] += bool(fair_set(r["ref"]["lines"]) & set(r["top3"]))
-print("| Cell | Games W/D/L | Positions | Top-1 % | Top-3 strict % | Top-3 fair % |")
-print("| --- | --- | --- | --- | --- | --- |")
+        rf = r.get("ref_fhk")
+        if rf and rf.get("best"):
+            c[4] += 1
+            c[5] += rf["best"] in r["top3"]
+            c[6] += bool(fair_set(rf["lines"]) & set(r["top3"]))
+print("| Cell | Games W/D/L | Positions | SF Top-1 % | SF Top-3 strict % | SF Top-3 fair % | FHK Top-3 strict % | FHK Top-3 fair % |")
+print("| --- | --- | --- | --- | --- | --- | --- | --- |")
 for k in sorted(p, key=lambda x: (["d3", "d4", "d6", "d79"].index(x.split("_")[0]), int(x.split("_c")[1]))):
     c = p[k]
     w = g.get(k, {"win": 0, "draw": 0, "loss": 0})
-    print(f"| {k} | {w['win']}/{w['draw']}/{w['loss']} | {c[0]} | {100*c[1]/c[0]:.1f} | {100*c[2]/c[0]:.1f} | {100*c[3]/c[0]:.1f} |")
+    print(f"| {k} | {w['win']}/{w['draw']}/{w['loss']} | {c[0]} | {100*c[1]/c[0]:.1f} | {100*c[2]/c[0]:.1f} | {100*c[3]/c[0]:.1f} | {(100*c[5]/c[4]) if c[4] else 0:.1f} | {(100*c[6]/c[4]) if c[4] else 0:.1f} |")

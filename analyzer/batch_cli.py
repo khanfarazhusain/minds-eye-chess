@@ -88,6 +88,58 @@ class Opponent:
         self.eng.quit()
 
 
+class FhkReference:
+    """Second answer key: fhk-tuned.exe, fixed depth, 1 thread, new game (cleared hash) per position."""
+
+    def __init__(self, path: str, depth: int):
+        path = str(Path(path).resolve())
+        self.eng = chess.engine.SimpleEngine.popen_uci(path, cwd=str(Path(path).parent))
+        opts = {}
+        if "Threads" in self.eng.options:
+            opts["Threads"] = 1
+        if "Hash" in self.eng.options:
+            opts["Hash"] = 64
+        self.eng.configure(opts)
+        self.multipv = 5 if "MultiPV" in self.eng.options else 1
+        self.depth = depth
+        self.name = self.eng.id.get("name", "fhk")
+        print(f"FHK ref: {self.name} depth={depth} multipv={self.multipv} options={sorted(self.eng.options)}", flush=True)
+
+    def label(self, board: chess.Board) -> dict:
+        infos = self.eng.analyse(board, chess.engine.Limit(depth=self.depth), multipv=self.multipv, game=object())
+        lines = []
+        for inf in infos:
+            if inf.get("pv"):
+                lines.append({"uci": inf["pv"][0].uci(), "cp": inf["score"].pov(board.turn).score(mate_score=30000)})
+        return {"best": lines[0]["uci"] if lines else None, "lines": lines}
+
+    def close(self):
+        self.eng.quit()
+
+
+def cmd_label_fhk(a):
+    ref = FhkReference(a.engine, a.depth)
+    files = sorted({f for pat in a.files for f in glob.glob(pat, recursive=True) if not f.endswith("_games.jsonl")})
+    done = 0
+    for f in files:
+        rows = [json.loads(l) for l in open(f, encoding="utf-8")]
+        changed = False
+        for r in rows:
+            if r.get("ref_fhk") and r.get("ref_fhk_depth") == a.depth:
+                continue
+            r["ref_fhk"] = ref.label(chess.Board(r["fen"]))
+            r["ref_fhk_depth"] = a.depth
+            changed = True
+            done += 1
+        if changed:
+            with open(f, "w", encoding="utf-8") as fo:
+                for r in rows:
+                    fo.write(json.dumps(r, separators=(",", ":")) + "\n")
+        print(f"{f}: {len(rows)} positions", flush=True)
+    ref.close()
+    print(f"labelled {done} positions with {ref.name}")
+
+
 def summarize(res: dict, n: int = 8) -> list:
     out = []
     for c in res.get("candidates", [])[:n]:
@@ -98,6 +150,7 @@ def summarize(res: dict, n: int = 8) -> list:
 
 def cmd_play(a):
     ref = Reference(a.sf, a.ref_nodes)
+    fref = FhkReference(a.fhk, a.fhk_depth) if a.fhk else None
     opp = Opponent(a.sf, a.opp_elo, a.opp_ms)
     Path(a.out).parent.mkdir(parents=True, exist_ok=True)
     tot = Counter()
@@ -128,6 +181,7 @@ def cmd_play(a):
                     rec = {"game": gid, "opening": opening, "ply": len(b.move_stack), "fen": b.fen(),
                            "depth": a.depth, "cands": a.cands, "phase": res.get("phase"),
                            "ref": lab, "ref_engine": ref.name, "ref_nodes": a.ref_nodes,
+                           "ref_fhk": fref.label(b) if fref else None, "ref_fhk_depth": a.fhk_depth if fref else None,
                            "pick": top[0] if top else None, "top3": top, "human": summarize(res), "ms": ms}
                     fo.write(json.dumps(rec) + "\n")
                     fo.flush()
@@ -150,6 +204,8 @@ def cmd_play(a):
                                      "human_result": hres, "moves": [m.uci() for m in b.move_stack],
                                      "hm": hm, "m1": m1, "t3": t3}) + "\n")
     ref.close(); opp.close()
+    if fref:
+        fref.close()
     if tot["hm"]:
         print(f"TOTAL W/D/L={tot['win']}/{tot['draw']}/{tot['loss']} #1={100*tot['m1']/tot['hm']:.1f}% "
               f"top3={100*tot['t3']/tot['hm']:.1f}%")
@@ -198,6 +254,7 @@ def cmd_recheck(a):
     for d in depths:
         for c in cands:
             n = m1 = t3 = t3cp = t3fair = 0
+            nf = f1 = f3 = f3fair = 0
             miss_kind, miss_reason, misses = Counter(), Counter(), []
             for r in pos:
                 b = chess.Board(r["fen"])
@@ -213,7 +270,15 @@ def cmd_recheck(a):
                 t3 += int(hit)
                 t3cp += int(bool(good & set(top)))
                 t3fair += int(bool(fair & set(top)))
-                if not (fair & set(top)):
+                rf = r.get("ref_fhk")
+                fhit_fair = None
+                if rf and rf.get("best"):
+                    nf += 1
+                    f1 += int(top[:1] == [rf["best"]])
+                    f3 += int(rf["best"] in top)
+                    fhit_fair = bool(fair_set(rf["lines"]) & set(top))
+                    f3fair += int(fhit_fair)
+                if not (fair & set(top)) and not fhit_fair:
                     k = classify_miss(res, best)
                     miss_kind[k] += 1
                     for x in res["candidates"][:3]:
@@ -226,11 +291,13 @@ def cmd_recheck(a):
             cell = {"n": n, "top1": round(100 * m1 / max(1, n), 1), "top3": round(100 * t3 / max(1, n), 1),
                     f"top3_tol{a.tol}cp": round(100 * t3cp / max(1, n), 1),
                     "top3_fair": round(100 * t3fair / max(1, n), 1),
+                    "fhk_n": nf, "fhk_top1": round(100 * f1 / max(1, nf), 1), "fhk_top3": round(100 * f3 / max(1, nf), 1),
+                    "fhk_top3_fair": round(100 * f3fair / max(1, nf), 1),
                     "miss_kinds": dict(miss_kind.most_common()),
                     "reasons_on_wrong_picks": dict(miss_reason.most_common(15)), "misses": misses}
             report["cells"][key] = cell
             print(f"{key:10s} n={n} top1={cell['top1']}% top3={cell['top3']}% top3(<= {a.tol}cp)={cell[f'top3_tol{a.tol}cp']}% "
-                  f"fair={cell['top3_fair']}% misses={dict(miss_kind.most_common(4))}", flush=True)
+                  f"fair={cell['top3_fair']}% | FHK n={nf} top3={cell['fhk_top3']}% fair={cell['fhk_top3_fair']}% | misses={dict(miss_kind.most_common(4))}", flush=True)
     if a.report:
         Path(a.report).parent.mkdir(parents=True, exist_ok=True)
         Path(a.report).write_text(json.dumps(report, indent=1), encoding="utf-8")
@@ -249,6 +316,8 @@ def main():
     p.add_argument("--opp-ms", type=int, default=120)
     p.add_argument("--ref-nodes", type=int, default=400000)
     p.add_argument("--max-plies", type=int, default=180)
+    p.add_argument("--fhk", default="", help="fhk-tuned.exe path: also label every position with FHK")
+    p.add_argument("--fhk-depth", type=int, default=10)
     p.add_argument("--tag", default="", help="prefix for game ids (e.g. run id)")
     p.add_argument("--hours", type=float, default=0, help="stop starting new games after this many hours")
     p.add_argument("--cands-cycle", default="", help="e.g. 0,5,8,12,15 : rotate candidate setting per game")
@@ -262,8 +331,12 @@ def main():
     r.add_argument("--limit", type=int, default=0)
     r.add_argument("--offset", type=int, default=0)
     r.add_argument("--report")
+    lf = sp.add_parser("label-fhk")
+    lf.add_argument("files", nargs="+")
+    lf.add_argument("--engine", default=str(APP_DIR / "engines" / "fhk-tuned.exe"))
+    lf.add_argument("--depth", type=int, default=10)
     a = ap.parse_args()
-    cmd_play(a) if a.cmd == "play" else cmd_recheck(a)
+    {"play": cmd_play, "recheck": cmd_recheck, "label-fhk": cmd_label_fhk}[a.cmd](a)
 
 
 if __name__ == "__main__":

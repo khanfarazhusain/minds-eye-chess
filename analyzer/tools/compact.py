@@ -23,6 +23,8 @@ for f in glob.glob(f"{src}/*.jsonl"):
             continue
         r = json.loads(line)
         miss = not (fair_set(r["ref"]["lines"]) & set(r["top3"]))
+        if r.get("ref_fhk"):
+            miss = miss or not (fair_set(r["ref_fhk"]["lines"]) & set(r["top3"]))
         if miss or rng.random() < rate:
             r["human"] = [{k: h[k] for k in ("uci", "san", "cp", "reasons")} for h in r["human"][:6]]
             out.write(json.dumps(r, separators=(",", ":")) + "\n")

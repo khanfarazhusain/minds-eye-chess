@@ -1,6 +1,7 @@
 *.so
 *.dll
 *.exe
+!engines/fhk-tuned.exe
 __pycache__/
 new/
 cells/
