@@ -98,7 +98,8 @@ class FhkReference:
         if "Threads" in self.eng.options:
             opts["Threads"] = 1
         if "Hash" in self.eng.options:
-            opts["Hash"] = 64
+            hmax = self.eng.options["Hash"].max or 64
+            opts["Hash"] = min(64, hmax)
         self.eng.configure(opts)
         self.multipv = 5 if "MultiPV" in self.eng.options else 1
         self.depth = depth
