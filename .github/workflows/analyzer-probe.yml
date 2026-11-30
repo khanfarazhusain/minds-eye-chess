@@ -26,15 +26,14 @@ jobs:
           cp "$(find sf -iname 'stockfish*.exe' | head -1)" engines/stockfish.exe
           gcc -O3 -mavx2 -mfma -shared -o human_nn.dll human_nn.c -lm
           nproc || echo "$NUMBER_OF_PROCESSORS cpus"
-      - name: Timing
+      - name: FHK top-3 via searchmoves
         env: { HB_DETERMINISTIC: "1" }
         run: |
-          for D in 3 6 7/9; do
-            N="${D/\//}"
-            timeout 6m python batch_cli.py play --depth "$D" --games 1 --max-plies 30 --sf engines/stockfish.exe --fhk engines/fhk-tuned.exe --out "t_$N.jsonl" || true
-            python -c "
-          import json,statistics as s
-          r=[json.loads(l) for l in open('t_$N.jsonl')]
-          print('depth $D', len(r), 'moves | human ms median', s.median(x['ms'] for x in r), '| fhk ms median', s.median(x['fhk_ms'] for x in r), 'max', max(x['fhk_ms'] for x in r))
-          " || true
-          done
+          timeout 8m python batch_cli.py play --depth 3 --games 1 --max-plies 24 --sf engines/stockfish.exe --fhk engines/fhk-tuned.exe --out t.jsonl || true
+          python -c "
+          import json
+          r=[json.loads(l) for l in open('t.jsonl')]
+          ok=sum(x['ref_fhk']['searchmoves_ok'] for x in r)
+          print('PROBE positions',len(r),'searchmoves_ok',ok,'fhk_ms_median',sorted(x['fhk_ms'] for x in r)[len(r)//2])
+          for x in r[:6]: print('PROBE',x['fen'].split()[0][:30],x['ref_fhk']['lines'],'| SF',[l['uci'] for l in x['ref']['lines'][:3]])
+          "

@@ -107,16 +107,31 @@ class FhkReference:
         self.name = self.eng.id.get("name", "fhk")
         print(f"FHK ref: {self.name} depth={depth} multipv={self.multipv} options={sorted(self.eng.options)}", flush=True)
 
-    def label(self, board: chess.Board) -> dict:
+    def _one(self, board: chess.Board, root_moves=None):
         t0 = time.time()
-        infos = self.eng.analyse(board, chess.engine.Limit(depth=self.depth, time=3.0),
-                                 multipv=self.multipv, game=object())
+        info = self.eng.analyse(board, chess.engine.Limit(depth=self.depth, time=3.0), root_moves=root_moves, game=object())
         self.last_ms = int((time.time() - t0) * 1000)
-        lines = []
-        for inf in infos:
-            if inf.get("pv"):
-                lines.append({"uci": inf["pv"][0].uci(), "cp": inf["score"].pov(board.turn).score(mate_score=30000)})
-        return {"best": lines[0]["uci"] if lines else None, "lines": lines}
+        if isinstance(info, list):
+            info = info[0]
+        if not info.get("pv"):
+            return None
+        return {"uci": info["pv"][0].uci(), "cp": info["score"].pov(board.turn).score(mate_score=30000)}
+
+    def label(self, board: chess.Board) -> dict:
+        """FHK has no MultiPV, so its exact top 3 = 3 searches: best, then best of the rest (searchmoves), then again."""
+        legal = list(board.legal_moves)
+        lines, left, t_all = [], legal, 0
+        for _ in range(min(3, len(legal))):
+            r = self._one(board, left)
+            t_all += self.last_ms
+            if not r or r["uci"] in {x["uci"] for x in lines}:
+                break  # engine ignored searchmoves -> do not invent a ranking
+            lines.append(r)
+            left = [m for m in left if m.uci() != r["uci"]]
+            if not left:
+                break
+        self.last_ms = t_all
+        return {"best": lines[0]["uci"] if lines else None, "lines": lines, "searchmoves_ok": len(lines) >= min(3, len(legal))}
 
     def close(self):
         self.eng.quit()
