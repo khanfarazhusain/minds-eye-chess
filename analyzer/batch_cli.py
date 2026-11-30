@@ -343,7 +343,15 @@ def main():
     lf.add_argument("--engine", default=str(APP_DIR / "engines" / "fhk-tuned.exe"))
     lf.add_argument("--depth", type=int, default=10)
     a = ap.parse_args()
-    {"play": cmd_play, "recheck": cmd_recheck, "label-fhk": cmd_label_fhk}[a.cmd](a)
+    try:
+        {"play": cmd_play, "recheck": cmd_recheck, "label-fhk": cmd_label_fhk}[a.cmd](a)
+    except Exception:
+        import traceback
+        traceback.print_exc()
+        sys.stdout.flush(); sys.stderr.flush()
+        os._exit(1)  # never hang on engine threads after an error
+    sys.stdout.flush()
+    os._exit(0)
 
 
 if __name__ == "__main__":
