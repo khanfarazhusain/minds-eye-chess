@@ -1,0 +1,33 @@
+name: analyzer-label
+# Labels the fixed eval set with FHK's exact root ranking (child searches, depth 8) on Windows.
+on:
+  push:
+    branches: [analyzer-ci]
+    paths: ["analyzer/label_kick.txt"]
+jobs:
+  label:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5, 6, 7]
+    defaults:
+      run:
+        shell: bash
+        working-directory: analyzer
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r requirements.txt
+      - name: Label with FHK
+        run: |
+          mkdir -p labelled && cp evalset/pos_${{ matrix.shard }}.jsonl labelled/
+          timeout 100m python batch_cli.py label-fhk "labelled/pos_${{ matrix.shard }}.jsonl" --engine engines/fhk-tuned.exe --depth 8
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lab-${{ matrix.shard }}
+          path: analyzer/labelled/*.jsonl
+          retention-days: 30

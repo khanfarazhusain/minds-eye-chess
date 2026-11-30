@@ -118,20 +118,25 @@ class FhkReference:
         return {"uci": info["pv"][0].uci(), "cp": info["score"].pov(board.turn).score(mate_score=30000)}
 
     def label(self, board: chess.Board) -> dict:
-        """FHK has no MultiPV, so its exact top 3 = 3 searches: best, then best of the rest (searchmoves), then again."""
-        legal = list(board.legal_moves)
-        lines, left, t_all = [], legal, 0
-        for _ in range(min(3, len(legal))):
-            r = self._one(board, left)
-            t_all += self.last_ms
-            if not r or r["uci"] in {x["uci"] for x in lines}:
-                break  # engine ignored searchmoves -> do not invent a ranking
-            lines.append(r)
-            left = [m for m in left if m.uci() != r["uci"]]
-            if not left:
-                break
+        """FHK ignores searchmoves/MultiPV, so its root ranking is built move by move:
+        score(move) = -FHK(child position, depth-1). Top 5 by score; same minimax value as a root search."""
+        scored, t_all = [], 0
+        for m in board.legal_moves:
+            board.push(m)
+            if board.is_checkmate():
+                sc = 30000
+            elif board.is_game_over():
+                sc = 0
+            else:
+                t0 = time.time()
+                info = self.eng.analyse(board, chess.engine.Limit(depth=max(1, self.depth - 1), time=3.0), game=object())
+                t_all += int((time.time() - t0) * 1000)
+                sc = -info["score"].pov(board.turn).score(mate_score=30000)
+            board.pop()
+            scored.append({"uci": m.uci(), "cp": sc})
+        scored.sort(key=lambda x: -x["cp"])
         self.last_ms = t_all
-        return {"best": lines[0]["uci"] if lines else None, "lines": lines, "searchmoves_ok": len(lines) >= min(3, len(legal))}
+        return {"best": scored[0]["uci"] if scored else None, "lines": scored[:5], "method": "child-search"}
 
     def close(self):
         self.eng.quit()
@@ -145,7 +150,7 @@ def cmd_label_fhk(a):
         rows = [json.loads(l) for l in open(f, encoding="utf-8")]
         changed = False
         for r in rows:
-            if r.get("ref_fhk") and r.get("ref_fhk_depth") == a.depth:
+            if r.get("ref_fhk", {}) and r["ref_fhk"].get("method") == "child-search" and r.get("ref_fhk_depth") == a.depth:
                 continue
             r["ref_fhk"] = ref.label(chess.Board(r["fen"]))
             r["ref_fhk_depth"] = a.depth
