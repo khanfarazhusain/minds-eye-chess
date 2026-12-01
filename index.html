@@ -2405,20 +2405,21 @@ document.addEventListener('keydown',e=>{if(V.name==='train'&&TR){const m=TR.m;if
 /* ================= coach: engine ================= */
 const SF={w:null,ready:false,failed:false,q:[],cur:null,name:'built-in engine'};
 function sfStart(){if(SF.ready||(SF.w&&!SF.failed))return;sfBoot();sfWatch()}
-function sfBoot(){SF.why='';SF.try=(SF.try||0)+1;SF.ts=Date.now();SF.tr=0;SF.log=[];SF.via='';SF.failed=false;
+function sfBoot(){SF.why='';SF.try=(SF.try||0)+1;SF.ts=Date.now();SF.tr=0;SF.log=[];SF.via='';SF.failed=false;SF.last=Date.now();SF.pct=null;
   if(typeof WebAssembly!=='object'){SF.perm=1;sfFail('nowasm');return}
   if(typeof Worker!=='function'){SF.perm=1;sfFail('noworker');return}
   // Stockfish 19 (lite, single-threaded WASM): engine/sf-worker.js loads
   // engine/stockfish-19-lite-single.js + .wasm, so the page itself stays small.
   let w=null,err='';
-  try{w=new Worker('engine/sf-worker.js')}catch(e){err='worker: '+(e&&e.message||e)}
+  try{w=new Worker('engine/sf-worker.js?v=19')}catch(e){err='worker: '+(e&&e.message||e)}
   if(!w){sfFail('worker blocked ('+err+')');return}
   SF.via='engine'
-  SF.w=w;w.onmessage=e=>{const t=String(e.data);if(SF.log.length<6&&!/^(info|option|id )/.test(t))SF.log.push(((Date.now()-SF.ts)/1000).toFixed(1)+'s '+t.slice(0,40));sfMsg(t)};w.onerror=e=>{try{e.preventDefault()}catch(x){}sfFail('error: '+((e&&e.message)||'worker crashed'))};
+  SF.w=w;SF.last=Date.now();w.onmessage=e=>{SF.last=Date.now();const t=String(e.data);if(SF.log.length<6&&!/^(info|option|id )/.test(t))SF.log.push(((Date.now()-SF.ts)/1000).toFixed(1)+'s '+t.slice(0,40));sfMsg(t)};w.onerror=e=>{try{e.preventDefault()}catch(x){}sfFail('error: '+((e&&e.message)||'worker crashed'))};
   w.postMessage('uci');
-  // engine ka jawab na aaye to watchdog (sfWatch) khud restart karega
-  SF.t0=setTimeout(()=>{if(!SF.ready){SF.why='no reply in 12s';sfRestart('no reply in 12s')}},12000);
-  SF.t1=setTimeout(()=>{if(!SF.ready){SF.why='timeout (45s)';sfRestart('timeout (45s)')}},45000)}
+  // wasm download ka progress % (slow phone par user ko dikhe ki chal raha hai)
+  try{const ch=new MessageChannel();ch.port1.onmessage=e=>{SF.last=Date.now();const p=e.data||{};if(typeof p.percent==='number'){SF.pct=Math.round(p.percent*100);if(!SF.ready&&V.name==='coachset')render()}};w.postMessage({progressPort:ch.port2},[ch.port2])}catch(e){}
+  // koi jawab na aaye to watchdog (sfWatch) khud restart karega (120s silence par)
+}
 /* self-healing: restart the engine by itself (iPhone can stop a worker in the background or fail the first start) */
 function sfRestart(why){clearTimeout(SF.t0);clearTimeout(SF.t1);clearTimeout(SF.ping);try{SF.w&&SF.w.terminate()}catch(e){}SF.w=null;SF.ready=false;SF.failed=true;SF.name='built-in engine';SF.auto=(SF.auto||0)+1;if(why)SF.why=why;
   const jobs=(SF.cur?[SF.cur]:[]).concat(SF.q);SF.cur=null;SF.q=[];jobs.forEach(j=>{clearTimeout(j.wd);j.res(fbAnalyse(j.st,j.o))});sfBoot();sfWatch()}
@@ -2426,9 +2427,10 @@ function sfRestart(why){clearTimeout(SF.t0);clearTimeout(SF.t1);clearTimeout(SF.
 function sfWatch(){clearInterval(SF.wt);if(SF.perm)return;SF.next=Date.now()+2000;
   SF.wt=setInterval(()=>{
     if(SF.ready||SF.perm){clearInterval(SF.wt);SF.wt=null;SF.next=0;return}
-    const waited=Date.now()-(SF.ts||Date.now());
-    const backoff=Math.min(2000*Math.max(SF.auto||1,1),15000);
-    if(waited>(SF.w?12000:backoff)){SF.next=0;sfRestart(SF.w?'no reply in '+Math.round(waited/1000)+'s':'worker not started')}
+    const now=Date.now(),silent=now-(SF.last||SF.ts||now),total=now-(SF.ts||now);
+    // slow phone/data: wasm download 1-2 min le sakta hai - usko beech me kill nahi karte
+    if(!SF.w||silent>120000||total>180000){SF.next=0;sfRestart(!SF.w?'worker gone':'engine silent for '+Math.round(silent/1000)+'s')}
+    else SF.next=now+2000;
   },2000)}
 function sfAuto(){sfWatch()}
 function sfFail(why,keep){if(why)SF.why=why;if(SF.failed&&!keep){if(!SF.w)sfWatch();return}SF.failed=true;SF.ready=false;if(!keep){try{SF.w&&SF.w.terminate()}catch(e){}SF.w=null}SF.name='built-in engine';
@@ -2443,7 +2445,7 @@ function sfLateRefresh(){try{
   if(TT&&TT.cur&&TT.cur.an&&TT.cur.an.eng==='js'){TT.cur.an=null;TT.cur.all=null;trLoad(TT.cur)}
   if(CG&&!CG.over&&CG.pre&&CG.pre.eng==='js'&&coMyTurn()&&!CG.busy)coPre()}catch(e){}}
 function sfStatusTxt(){const ua=navigator.userAgent,ios=(ua.match(/OS (\d+[_\d]*) like Mac/)||[])[1],an=(ua.match(/Android [\d.]+/)||[])[0],dev=ios?'iOS '+ios.replace(/_/g,'.'):an||navigator.platform||'',sa=window.navigator.standalone||matchMedia('(display-mode: standalone)').matches?' · home-screen app':'';
-  const st=SF.ready?`ready in ${(SF.tr/1000).toFixed(1)}s`:SF.w?`loading ${Math.round((Date.now()-(SF.ts||Date.now()))/1000)}s`:SF.failed?(SF.next>Date.now()?`retrying in ${Math.ceil((SF.next-Date.now())/1000)}s`:'built-in engine for now'):SF.dw?'waiting for page':'not started';
+  const st=SF.ready?`ready in ${(SF.tr/1000).toFixed(1)}s`:SF.w?(SF.pct!=null&&SF.pct<100?`downloading ${SF.pct}%`:`loading ${Math.round((Date.now()-(SF.ts||Date.now()))/1000)}s`):SF.failed?(SF.next>Date.now()?`retrying in ${Math.ceil((SF.next-Date.now())/1000)}s`:'built-in engine for now'):SF.dw?'waiting for page':'not started';
   return `Stockfish: ${st}${SF.why?' · '+SF.why:''} · try ${SF.try||0}${SF.via?' · '+SF.via:''} · ${dev}${sa}${SF.log&&SF.log.length?' · '+SF.log.join(' | '):' · no reply yet'}`}
 function sfRetry(){SF.perm=0;SF.auto=0;sfRestart('manual refresh');render();
   const t=setInterval(()=>{if(SF.ready){clearInterval(t);render()}},500);setTimeout(()=>clearInterval(t),120000)}
@@ -2455,7 +2457,7 @@ function sfFailHTML(){return`<div class="card" style="font-size:13px;margin-top:
 function sfMsg(l){
   if(l==='uciok'){SF.w.postMessage('setoption name Hash value 16');SF.w.postMessage('isready');return}
   if(l==='readyok'&&SF.ready){clearTimeout(SF.ping);return}
-  if(l==='readyok'&&!SF.ready){const late=SF.failed;clearInterval(SF.wt);SF.wt=null;SF.next=0;SF.auto=0;SF.tr=Date.now()-SF.ts;SF.ready=true;SF.failed=false;SF.why='';clearTimeout(SF.t0);clearTimeout(SF.t1);SF.name='Stockfish 19';sfPump();if(late)sfLateRefresh();if(V.name==='coachset'||late)render();return}
+  if(l==='readyok'&&!SF.ready){const late=SF.failed;clearInterval(SF.wt);SF.wt=null;SF.next=0;SF.auto=0;SF.pct=null;SF.tr=Date.now()-SF.ts;SF.ready=true;SF.failed=false;SF.why='';clearTimeout(SF.t0);clearTimeout(SF.t1);SF.name='Stockfish 19';sfPump();if(late)sfLateRefresh();if(V.name==='coachset'||late)render();return}
   const c=SF.cur;if(!c)return;
   if(l.startsWith('info ')&&l.includes(' pv ')&&!/ (lower|upper)bound/.test(l)){const g=k=>{const m=l.match(new RegExp(' '+k+' (-?\\d+)'));return m?+m[1]:null};
     const mp=g('multipv')||1,mate=g('mate');c.lines[mp-1]={d:g('depth'),cp:mate!=null?null:g('cp'),mate,pv:l.split(' pv ')[1].trim().split(/\s+/)};return}
