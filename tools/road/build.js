@@ -19,8 +19,8 @@ const playerRoad=playerFns
 const content=fs.readFileSync(path.join(__dirname,'content.js'),'utf8').replace(/if\(typeof module[^\n]*\n/,'');
 const rd=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
 const skin=rd('boardskin.js'),bcss=require('./boardcss.js').boardCSS(fs.readFileSync(path.join(root,'index.html'),'utf8'));
-const app=rd('app.js'),auth=rd('lichess-auth.js'),play=rd('play.js'),games=rd('games.js'),explain=rd('explain.js');
-const coreLite=core.replace(/const COURSE=\[.*?\];\n/s,'const COURSE=[];\n').replace(/const PLACEMENT=\[.*?\];\n/s,'const PLACEMENT=[];\n');
+const app=rd('app.js'),auth=rd('lichess-auth.js'),play=rd('play.js'),games=rd('games.js'),explain=rd('explain.js'),opcheck=rd('opcheck.js');
+const coreLite=core.replace(/const COURSE=\[.*?\];\n/s,'const COURSE=[];\n').replace(/const PLACEMENT=\[.*?\];\n/s,'const PLACEMENT=[];\n').replace(/\/\*TRAIN-DATA\*\/.*?\/\*TRAIN-DATA-END\*\//s,'/*TRAIN-DATA*/[]/*TRAIN-DATA-END*/');
 const SV=d=>`<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
 const IC={
  today:SV('<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="m9 14.5 2 2 4-4"/>'),
@@ -45,6 +45,7 @@ nav.tabs button svg{display:block;transition:transform .2s}
 body:not(.emb) main{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))!important}
 `;
 const nav=(items)=>`<nav class="tabs"><div class="wrap">\n${items.map(([ic,label,act,on])=>`<button ${act}${on?' class="on"':''}><span>${IC[ic]}</span>${label}</button>`).join('\n')}\n</div></nav>`;
+const OPLV=require('crypto').createHash('md5').update(fs.readFileSync(path.join(root,'packs','opl.js'))).digest('hex').slice(0,8); /* opening ladder pack: cache-bust */
 const UIV='166'; /* ui.css / ui.js version: bump with the app version */
 const BUILD=new Date().toISOString().slice(0,16).replace('T',' ')+' UTC';
 const css=`
@@ -97,6 +98,7 @@ let html=head.replace(/<title>[^<]*<\/title>/,'<title>Road to 3000 · 64 Squares
 <header class="top"><div class="wrap"><a class="brand" href="#/"><i class="b64">64</i><span class="bname">Road to 3000<small>64 Squares</small></span></a><div class="chips"><span class="chip" id="xp">0 XP</span><span class="chip" id="streak">🔥 0</span></div></div></header>
 <main><div class="wrap" id="app"></div><p class="small muted" style="text-align:center;opacity:.6;margin-top:18px">Version ${BUILD}</p></main>
 ${nav([['today','Today','data-go="#/"',1],['practice','Practice','data-go="#/run/extra"'],['games','My Games','data-go="#/games"'],['course','Course',"onclick=\"location.href='course.html'\""],['trainer','Home',"onclick=\"location.href='index.html'\""]])}
+<script src="packs/opl.js?v=${OPLV}"></script>
 <script>
 ${core}
 ${skin}
@@ -106,6 +108,7 @@ ${auth}
 ${explain}
 ${games}
 ${app}
+${opcheck}
 </script>
 <script src="ui.js?v=${UIV}"></script>
 </body>

@@ -1,0 +1,102 @@
+name: analyzer-selfplay
+
+# Endless self-play data for tuning the human rules.
+# 16 Windows jobs (4 depths x 4 shards; Windows so fhk-tuned.exe runs) play games for ~5 h each from all 20 legal first moves,
+# rotating the candidate setting (All, 5, 8, 12, 15) per game, then commit the positions
+# to analyzer/data/selfplay/ on analyzer-ci and start the next round.
+on:
+  push:
+    branches: [analyzer-ci]
+    paths: ["analyzer/selfplay_kick.txt"]
+  workflow_dispatch:
+
+concurrency:
+  group: analyzer-selfplay-win
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+  actions: write
+
+env:
+  HB_DETERMINISTIC: "1"
+
+jobs:
+  play:
+    runs-on: windows-latest
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      max-parallel: 16
+      matrix:
+        depth: ["3", "4", "6", "7/9"]
+        shard: [0, 1, 2, 3]
+    defaults:
+      run:
+        shell: bash
+        working-directory: analyzer
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: analyzer-ci }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - name: Setup (python-chess, Stockfish for Windows, build human_nn.dll)
+        run: |
+          pip install -q -r requirements.txt
+          curl -sSL -o sf.zip https://github.com/official-stockfish/Stockfish/releases/latest/download/stockfish-windows-x86-64-avx2.zip
+          unzip -q sf.zip -d sf && cp "$(find sf -name 'stockfish*.exe' | head -1)" engines/stockfish.exe
+          gcc -O3 -mavx2 -mfma -shared -o human_nn.dll human_nn.c -lm
+      - name: Self-play, 4 games at once, ~4.5 h, labels from Stockfish + FHK
+        run: |
+          D="${{ matrix.depth }}"; N="${D/\//}"; R=${{ github.run_id }}
+          mkdir -p new
+          for p in 0 1 2 3; do
+            START=$(( (R + ${{ matrix.shard }} * 4 + p) % 20 ))
+            python batch_cli.py play --depth "$D" --cands-cycle 0,5,8,12,15 --games 500 --hours 4.5 \
+              --start $START --swap --sf engines/stockfish.exe --fhk engines/fhk-tuned.exe --tag "r${R}s${{ matrix.shard }}p${p}_" \
+              --out "new/sp_d${N}_r${R}_s${{ matrix.shard }}_p${p}.jsonl" > "new/log_${p}.txt" 2>&1 &
+          done
+          wait
+          tail -n 2 new/log_*.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sp-${{ strategy.job-index }}
+          path: analyzer/new/*.jsonl
+          retention-days: 90
+
+  save:
+    needs: [play]
+    if: always()
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: analyzer-ci }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r analyzer/requirements.txt
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: sp-*
+          path: raw
+          merge-multiple: true
+      - name: Label older positions with FHK, summary, compact
+        run: |
+          python analyzer/batch_cli.py label-fhk "analyzer/data/*.jsonl" "analyzer/data/selfplay/*.jsonl" --depth 10
+          mkdir -p analyzer/results
+          python analyzer/tools/selfplay_summary.py raw > "analyzer/results/selfplay_${{ github.run_id }}.md"
+          cat "analyzer/results/selfplay_${{ github.run_id }}.md" >> "$GITHUB_STEP_SUMMARY"
+          python analyzer/tools/compact.py raw analyzer/data/selfplay 0.03
+      - name: Commit
+        run: |
+          git config user.name "analyzer-bot"; git config user.email "actions@users.noreply.github.com"
+          git add analyzer/data analyzer/results
+          git commit -m "selfplay data run ${{ github.run_id }} [skip ci]" || exit 0
+          for i in 1 2 3 4 5; do git pull --rebase -q origin analyzer-ci && git push -q origin HEAD:analyzer-ci && break; sleep 10; done
+      - name: Start next round
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          [ -f analyzer/STOP_SELFPLAY ] && { echo "STOP_SELFPLAY found, not chaining"; exit 0; }
+          gh workflow run analyzer-selfplay.yml --ref analyzer-ci -R "${{ github.repository }}" || echo "chain needs this workflow on the default branch"

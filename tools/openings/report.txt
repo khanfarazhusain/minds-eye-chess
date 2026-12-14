@@ -1,0 +1,328 @@
+l2b.opmap #1 (quiz): after e4 e5  ECO: C20 King's Pawn Game
+l2b.opmap #2 (quiz): after e4 c5  ECO: B20 Sicilian Defense
+l2b.opmap #3 (quiz): after d4 d5  ECO: D00 Queen's Pawn Game
+l2b.opmap #4 (quiz): after d4 Nf6 c4 g6  ECO: E60 Indian Defense: West Indian Defense
+l2b.opmap #5 (quiz): after c4  ECO: A10 English Opening
+l2b.opmap #8 (info): after e4 e5 f4  ECO: C30 King's Gambit
+l2b.op1open #0 (info): after e4 e5 Nf3 Nc6  ECO: C44 King's Knight Opening: Normal Variation
+l2b.op1open #1 (line): Italian Game (Giuoco Piano)  ECO: C54 Italian Game: Classical Variation, Giuoco Pianissimo (10 ply)  [12 ply]
+l2b.op1open #2 (move): after e4 e5 Nf3 Nc6 Bc4  ECO: C50 Italian Game
+l2b.op1open #3 (line): Ruy Lopez (Spanish)  ECO: C90 Ruy Lopez: Closed (16 ply)  [16 ply]
+l2b.op1open #4 (quiz): after e4 e5 Nf3 Nc6 Bb5  ECO: C60 Ruy Lopez
+l2b.op1open #5 (line): Scotch Game  ECO: C45 Scotch Game: Classical Variation (8 ply)  [12 ply]
+l2b.op1open #6 (line): Petrov Defence: copy mat karo!  ECO: C42 Petrov's Defense: Classical Attack, Mason-Showalter Variation (12 ply)  [14 ply]
+l2b.op1open #7 (move): after e4 e5 Nf3 Nf6 Nxe5 Nxe4  ECO: C42 Petrov's Defense: Damiano Variation
+l2b.op1open #8 (line): Philidor Defence  ECO: C41 Philidor Defense: Lion Variation (8 ply)  [12 ply]
+l2b.op1open #9 (line): Vienna Game  ECO: C29 Vienna Game: Vienna Gambit, Breyer Variation (10 ply)  [10 ply]
+l2b.op1open #10 (line): King's Gambit: accept aur develop  ECO: C36 King's Gambit Accepted: Abbazia Defense (8 ply)  [10 ply]
+l2b.op1open #11 (move): after e4 e5 Nf3 f5 Nxe5 Qf6  ECO: C40 Latvian Gambit
+l2b.op1open #12 (move): after e4 e5 Nf3 d5 exd5 e4  ECO: C40 Elephant Gambit: Paulsen Countergambit
+l2b.op1open #13 (quiz): after e4 e5 Nf3 Nc6 d4  ECO: C44 Scotch Game
+l2b.op1sic #0 (info): after e4 c5  ECO: B20 Sicilian Defense
+l2b.op1sic #1 (line): Open Sicilian: Najdorf  ECO: B90 Sicilian Defense: Najdorf Variation (10 ply)  [10 ply]
+l2b.op1sic #2 (move): after e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6  ECO: B54 Sicilian Defense: Modern Variations, Main Line
+l2b.op1sic #3 (line): Dragon  ECO: B76 Sicilian Defense: Dragon Variation, Yugoslav Attack (16 ply)  [16 ply]
+l2b.op1sic #4 (line): Sveshnikov  ECO: B33 Sicilian Defense: Lasker-Pelikan Variation (10 ply)  [12 ply]
+l2b.op1sic #5 (line): Taimanov  ECO: B47 Sicilian Defense: Taimanov Variation, Bastrikov Variation (10 ply)  [10 ply]
+l2b.op1sic #6 (line): Alapin (2.c3) aur Black ka jawab  ECO: B22 Sicilian Defense: Alapin Variation, Smith-Morra Declined (8 ply)  [12 ply]
+l2b.op1sic #7 (line): Smith-Morra Gambit: lena aur bachna  ECO: B21 Sicilian Defense: Smith-Morra Gambit Accepted, Scheveningen Formation (12 ply)  [14 ply]
+l2b.op1sic #8 (line): Smith-Morra: mana karna (decline)  ECO: B21 Sicilian Defense: Smith-Morra Gambit Declined, Alapin Formation (6 ply)  [8 ply]
+l2b.op1sic #9 (line): Grand Prix Attack  ECO: B23 Sicilian Defense: Grand Prix Attack (5 ply)  [10 ply]
+l2b.op1sic #10 (quiz): after e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6  ECO: B90 Sicilian Defense: Najdorf Variation
+l2b.op1semi #0 (line): French Defence: Advance Variation  ECO: C02 French Defense: Advance Variation, Paulsen Attack (9 ply)  [10 ply]
+l2b.op1semi #1 (move): after e4 e6 d4 d5 e5  ECO: C02 French Defense: Advance Variation
+l2b.op1semi #2 (line): French: Winawer aur Tarrasch (pehli chaalein)  ECO: C18 French Defense: Winawer Variation, Advance Variation (12 ply)  [12 ply]
+l2b.op1semi #3 (info): after e4 e6 d4 d5 e5  ECO: C02 French Defense: Advance Variation
+l2b.op1semi #4 (line): Caro-Kann: Classical  ECO: B15 Caro-Kann Defense (6 ply)  [14 ply]
+l2b.op1semi #5 (line): Caro-Kann: Advance  ECO: B12 Caro-Kann Defense: Advance Variation, Short Variation (7 ply)  [10 ply]
+l2b.op1semi #6 (move): after e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Qe2 Ngf6  ECO: B15 Caro-Kann Defense
+l2b.op1semi #7 (line): Scandinavian: queen ko tempo se bhagao  ECO: B01 Scandinavian Defense: Classical Variation (10 ply)  [14 ply]
+l2b.op1semi #8 (line): Pirc aur Modern  ECO: B07 Pirc Defense (6 ply)  [12 ply]
+l2b.op1semi #9 (line): Alekhine Defence  ECO: B05 Alekhine Defense: Modern Variation, Main Line (8 ply)  [12 ply]
+l2b.op1semi #11 (quiz): after e4 d5 exd5 Qxd5  ECO: B01 Scandinavian Defense: Mieses-Kotrč Variation
+l2b.op1qg #0 (info): after d4 d5 c4  ECO: D06 Queen's Gambit
+l2b.op1qg #1 (line): Queen's Gambit Declined  ECO: D53 Queen's Gambit Declined (8 ply)  [12 ply]
+l2b.op1qg #2 (line): Queen's Gambit Accepted  ECO: D27 Queen's Gambit Accepted: Classical Defense, Main Line (12 ply)  [12 ply]
+l2b.op1qg #3 (move): after d4 d5 c4 dxc4 e3 b5 a4 c6 axb5 cxb5  ECO: D20 Queen's Gambit Accepted: Old Variation
+l2b.op1qg #4 (line): Slav Defence  ECO: D18 Slav Defense: Czech Variation, Classical System (11 ply)  [14 ply]
+l2b.op1qg #5 (line): Albin Countergambit  ECO: D09 Queen's Gambit Declined: Albin Countergambit, Fianchetto Variation, Be6 Line (10 ply)  [11 ply]
+l2b.op1qg #6 (move): after d4 d5 c4 e5 dxe5 d4 e3 Bb4+ Bd2 dxe3 Bxb4 exf2+ Ke2  ECO: D08 Queen's Gambit Declined: Albin Countergambit, Lasker Trap
+l2b.op1qg #8 (quiz): after d4 d5 c4 c6  ECO: D10 Slav Defense
+l2b.op1ind #0 (line): King's Indian Defence  ECO: E97 King's Indian Defense: Orthodox Variation, Aronin-Taimanov Defense (14 ply)  [16 ply]
+l2b.op1ind #1 (line): Grunfeld  ECO: D85 Grünfeld Defense: Exchange Variation, Modern Exchange Variation (14 ply)  [14 ply]
+l2b.op1ind #2 (line): Nimzo-Indian  ECO: E53 Nimzo-Indian Defense: Normal Variation, Gligoric System (12 ply)  [13 ply]
+l2b.op1ind #3 (line): Queen's Indian  ECO: E15 Queen's Indian Defense: Fianchetto Variation, Check Variation, Intermezzo Line (12 ply)  [12 ply]
+l2b.op1ind #4 (line): Benoni  ECO: A65 Benoni Defense: King's Pawn Line (11 ply)  [14 ply]
+l2b.op1ind #5 (line): Dutch Defence (Leningrad)  ECO: A81 Dutch Defense: Semi-Leningrad Variation (6 ply)  [12 ply]
+l2b.op1ind #6 (line): English Opening  ECO: A22 English Opening: King's English Variation, Two Knights Variation, Reversed Dragon (6 ply)  [12 ply]
+l2b.op1ind #7 (line): Reti Opening  ECO: A09 Réti Opening (3 ply)  [10 ply]
+l2b.op1ind #8 (line): King's Indian Attack (KIA)  ECO: C00 French Defense: King's Indian Attack (3 ply)  [14 ply]
+l2b.op1ind #9 (move): after f4 e5 fxe5 d6 exd6 Bxd6 Nc3  ECO: A02 Bird Opening: From's Gambit
+l2b.op1ind #10 (quiz): after d4 Nf6 c4 e6 Nc3 Bb4  ECO: E20 Nimzo-Indian Defense
+l2b.op1ind #11 (quiz): after d4 Nf6 c4 g6 Nc3 d5  ECO: D80 Grünfeld Defense
+l2b.op1gam #1 (move): after e4 e5 f4 Bc5 fxe5  ECO: C30 King's Gambit Declined: Classical Variation
+l2b.op1gam #2 (line): Evans Gambit: lo aur wapas do  ECO: C52 Italian Game: Evans Gambit, Bronstein Defense (12 ply)  [12 ply]
+l2b.op1gam #3 (line): Danish Gambit: pawn wapas do  ECO: C21 Danish Gambit Declined: Sörensen Defense (6 ply)  [12 ply]
+l2b.op1gam #4 (line): Blackmar-Diemer Gambit  ECO: D00 Blackmar-Diemer Gambit Accepted: Euwe Defense (10 ply)  [12 ply]
+l2b.op1gam #5 (move): after d4 Nf6 c4 e5 dxe5 Ng4 Bf4 Nc6 Nf3 Bb4+ Nbd2 Qe7 a3 Ngxe5 axb4  ECO: A52 Indian Defense: Budapest Gambit Accepted, Main Line, Rubinstein Variation
+l2b.op1gam #6 (move): after d4 e5 dxe5 Nc6 Nf3 Qe7 Bf4 Qb4+ Bd2 Qxb2 Bc3 Bb4 Qd2 Bxc3 Qxc3  ECO: A40 Englund Gambit: Main Line
+l2b.op1gam #7 (move): after e4 e5 Nf3 Nf6 Nxe5 Nc6 Nxc6 dxc6  ECO: C42 Petrov's Defense: Stafford Gambit Accepted
+l2b.op1gam #9 (quiz): after d4 d5 e4  ECO: D00 Blackmar-Diemer Gambit
+l2b.op1sys #0 (line): London System  ECO: D00 Queen's Pawn Game: Accelerated London System (3 ply)  [15 ply]
+l2b.op1sys #1 (line): London ke khilaaf: ...c5 aur ...Qb6  ECO: D00 Queen's Pawn Game: Accelerated London System, Steinitz Countergambit (4 ply)  [12 ply]
+l2b.op1sys #2 (move): after d4 d5 Bf4 Nf6 e3 c5 c3 Nc6 Nd2  ECO: D00 Queen's Pawn Game: Accelerated London System
+l2b.op1sys #3 (line): Colle System  ECO: D05 Queen's Pawn Game: Colle System (7 ply)  [17 ply]
+l2b.op1sys #4 (line): Stonewall Attack  ECO: D00 Queen's Pawn Game: Stonewall Attack (5 ply)  [14 ply]
+l2b.op1sys #5 (line): Trompowsky (2.Bg5)  ECO: A45 Trompowsky Attack (3 ply)  [10 ply]
+l2b.op1mix #0 (quiz): after e4 e5 Nf3 Nc6 Bb5  ECO: C60 Ruy Lopez
+l2b.op1mix #1 (quiz): after e4 e6 d4 d5  ECO: C00 French Defense
+l2b.op1mix #2 (quiz): after d4 d5 Bf4  ECO: D00 Queen's Pawn Game: Accelerated London System
+l2b.op1mix #3 (quiz): after e4 c5 d4 cxd4 c3  ECO: B21 Sicilian Defense: Smith-Morra Gambit
+l2b.op1mix #4 (move): after e4 e5 Nf3 Nc6  ECO: C44 King's Knight Opening: Normal Variation
+l2b.op1mix #5 (move): after d4 d5 c4  ECO: D06 Queen's Gambit
+l2b.op1mix #6 (move): after e4 c6 d4 d5 e5  ECO: B12 Caro-Kann Defense: Advance Variation
+l2b.op1mix #7 (move): after e4 d5 exd5 Qxd5  ECO: B01 Scandinavian Defense: Mieses-Kotrč Variation
+l2b.op1mix #8 (move): after d4 Nf6 c4 g6 Nc3 Bg7  ECO: E61 King's Indian Defense
+l2b.op1mix #9 (move): after e4 e5 Nf3 Nf6 Nxe5  ECO: C42 Petrov's Defense
+l2b.op1mix #10 (move): after e4 e6 d4 d5 e5  ECO: C02 French Defense: Advance Variation
+l2b.op1mix #11 (move): after e4 c5 Nf3 d6 d4 cxd4  ECO: B50 Sicilian Defense
+l4b.op2kid #0 (line): KID: Mar del Plata  ECO: E98 King's Indian Defense: Orthodox Variation, Classical System, Neo-Classical Line (19 ply)  [28 ply]
+l4b.op2kid #1 (line): KID: Samisch  ECO: E81 King's Indian Defense: Sämisch Variation, Sämisch Gambit (12 ply)  [22 ply]
+l4b.op2kid #2 (line): KID: Fianchetto  ECO: E69 King's Indian Defense: Fianchetto Variation, Classical Main Line (17 ply)  [18 ply]
+l4b.op2kid #3 (line): Grunfeld Exchange  ECO: D85 Grünfeld Defense: Exchange Variation, Modern Exchange Variation (14 ply)  [23 ply]
+l4b.op2kid #4 (line): Grunfeld: Russian System  ECO: D97 Grünfeld Defense: Russian Variation, Hungarian Variation (14 ply)  [18 ply]
+l4b.op2kid #5 (move): after d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 f4  ECO: E76 King's Indian Defense: Four Pawns Attack
+l4b.op2nimzo #0 (line): Nimzo: Rubinstein (4.e3)  ECO: E59 Nimzo-Indian Defense: Normal Variation, Bernstein Defense (19 ply)  [20 ply]
+l4b.op2nimzo #1 (line): Nimzo: Classical (4.Qc2)  ECO: E32 Nimzo-Indian Defense: Classical Variation, Keres Defense (12 ply)  [20 ply]
+l4b.op2nimzo #2 (line): Queen's Indian: 4.g3  ECO: E15 Queen's Indian Defense: Fianchetto Variation, Check Variation, Intermezzo Line (12 ply)  [20 ply]
+l4b.op2nimzo #3 (line): Catalan: Open  ECO: E05 Catalan Opening: Open Defense, Classical Line (10 ply)  [21 ply]
+l4b.op2nimzo #4 (line): Bogo-Indian  ECO: E11 Bogo-Indian Defense: Nimzowitsch Variation (8 ply)  [16 ply]
+l4b.op2nimzo #5 (move): after d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O Nc6 a3  ECO: E56 Nimzo-Indian Defense: Normal Variation, Gligoric System, Bernstein Defense
+l4b.op2ben #0 (line): Modern Benoni: Classical  ECO: A79 Benoni Defense: Classical Variation, Czerniak Defense (21 ply)  [24 ply]
+l4b.op2ben #1 (line): Benko Gambit  ECO: A59 Benko Gambit Accepted: Yugoslav (13 ply)  [22 ply]
+l4b.op2ben #2 (line): Budapest: White ka sahi khel  ECO: A52 Indian Defense: Budapest Gambit Accepted, Main Line, Rubinstein Variation (7 ply)  [19 ply]
+l4b.op2ben #3 (line): Dutch: Stonewall  ECO: A81 Dutch Defense: Fianchetto Attack (3 ply)  [18 ply]
+l4b.op2ben #4 (line): Dutch ke khilaaf: Staunton Gambit  ECO: A83 Dutch Defense: Staunton Gambit (7 ply)  [15 ply]
+l4b.op2ben #5 (move): after d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 f4 Bg7 Bb5+  ECO: A67 Benoni Defense: Taimanov Variation
+l4b.op2flank #0 (line): English: Reversed Sicilian  ECO: A29 English Opening: King's English Variation, Four Knights Variation, Fianchetto Line, with Nb6 (12 ply)  [19 ply]
+l4b.op2flank #1 (line): English: Botvinnik setup (Black)  ECO: A26 English Opening: King's English Variation, Botvinnik System (11 ply)  [16 ply]
+l4b.op2flank #2 (line): Symmetrical English  ECO: A35 English Opening: Symmetrical Variation, Four Knights Variation (6 ply)  [19 ply]
+l4b.op2flank #3 (line): Reti: 2...d4  ECO: A09 Réti Opening: Advance Variation (4 ply)  [14 ply]
+l4b.op2flank #4 (line): KIA ke khilaaf: queenside plan  ECO: A07 King's Indian Attack (3 ply)  [16 ply]
+l4b.op2flank #5 (line): Larsen: 1.b3 e5  ECO: A01 Nimzo-Larsen Attack: Modern Variation (5 ply)  [12 ply]
+l4b.op2flank #6 (move): after f4 d5 Nf3 g6 e3 Bg7 Be2 Nf6 O-O O-O d3  ECO: A03 Bird Opening: Dutch Variation
+l4.op2ital #0 (line): Giuoco Pianissimo: modern main line  ECO: C54 Italian Game: Classical Variation, Giuoco Pianissimo (10 ply)  [22 ply]
+l4.op2ital #2 (line): Two Knights: 4.Ng5 d5 main line (Black)  ECO: C59 Italian Game: Two Knights Defense, Polerio Defense, Suhle Defense (16 ply)  [20 ply]
+l4.op2ital #3 (move): after e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Na5 Bb5+ c6 dxc6 bxc6 Be2 h6 Nf3  ECO: C59 Italian Game: Two Knights Defense, Polerio Defense, Suhle Defense
+l4.op2ital #4 (line): Two Knights: 4.d3 (shaant)  ECO: C55 Italian Game: Two Knights Defense, Modern Bishop's Opening (8 ply)  [20 ply]
+l4.op2ital #5 (move): after e4 e5 Nf3 Nc6 Bc4 Nd4  ECO: C50 Italian Game: Blackburne-Kostić Gambit
+l4.op2ital #6 (move): after e4 e5 Nf3 Nc6 Bc4 Nd4 Nxe5 Qg5 Nxf7 Qxg2 Rf1 Qxe4+ Be2  ECO: C50 Italian Game: Blackburne-Kostić Gambit
+l4.op2ital #7 (line): Hungarian aur 3...d6 ke khilaaf: d4!  ECO: C50 Italian Game: Hungarian Defense (6 ply)  [15 ply]
+l4.op2ital #8 (line): Evans Gambit: main line (White)  ECO: C52 Italian Game: Evans Gambit, Mieses Defense (14 ply)  [19 ply]
+l4.op2ital #9 (quiz): after e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 exd4 O-O Nge7 cxd4 d5 exd5 Nxd5 Ba3  ECO: C52 Italian Game: Evans Gambit, Mieses Defense
+l4.op2ital #10 (move): after e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Bd2 Bxd2+ Nbxd2  ECO: C54 Italian Game: Classical Variation, Greco Gambit, Traditional Line
+l4.op2ruy #0 (line): Closed Ruy Lopez: Chigorin  ECO: C99 Ruy Lopez: Closed, Chigorin Defense, Panov System (25 ply)  [25 ply]
+l4.op2ruy #1 (line): Closed Ruy: Breyer  ECO: C95 Ruy Lopez: Closed, Breyer Defense, Zaitsev Hybrid (20 ply)  [26 ply]
+l4.op2ruy #2 (line): Berlin Defence  ECO: C67 Ruy Lopez: Berlin Defense, l'Hermet Variation, Berlin Wall Defense (16 ply)  [18 ply]
+l4.op2ruy #4 (line): Marshall Attack  ECO: C89 Ruy Lopez: Marshall Attack, Modern Main Line (28 ply)  [28 ply]
+l4.op2ruy #5 (line): Exchange Variation  ECO: C69 Ruy Lopez: Exchange Variation, Gligoric Variation (10 ply)  [17 ply]
+l4.op2ruy #7 (move): after e4 e5 Nf3 Nc6 Bb5 a6 Ba4 d6 d4 b5 Bb3 Nxd4 Nxd4 exd4 Qxd4  ECO: C71 Ruy Lopez: Morphy Defense, Modern Steinitz Defense
+l4.op2ruy #8 (move): after e4 e5 Nf3 Nc6 Bb5 f5  ECO: C63 Ruy Lopez: Schliemann Defense
+l4.op2ruy #9 (move): after e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3  ECO: C88 Ruy Lopez: Closed
+l4.op2scot #0 (line): Scotch: Mieses (4...Nf6)  ECO: C45 Scotch Game: Mieses Variation (11 ply)  [17 ply]
+l4.op2scot #1 (line): Scotch: Classical (4...Bc5)  ECO: C45 Scotch Game: Classical Variation (8 ply)  [18 ply]
+l4.op2scot #2 (line): Scotch Gambit  ECO: C44 Scotch Game: Scotch Gambit, Advance Variation (9 ply)  [18 ply]
+l4.op2scot #3 (line): Four Knights: Spanish aur Rubinstein  ECO: C48 Four Knights Game: Spanish Variation, Rubinstein Variation, Marshall Gambit (12 ply)  [16 ply]
+l4.op2scot #4 (line): Four Knights: Scotch Four Knights  ECO: C47 Four Knights Game: Scotch Variation Accepted (8 ply)  [20 ply]
+l4.op2scot #5 (line): Ponziani: Black ka jawab  ECO: C44 Ponziani Opening: Vukovic Gambit (10 ply)  [10 ply]
+l4.op2scot #6 (line): Center Game: queen ko tempo se bhagao  ECO: C22 Center Game: Berger Variation (8 ply)  [14 ply]
+l4.op2scot #7 (move): after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Bc5 Be3 Qf6 c3 Nge7 Bc4  ECO: C45 Scotch Game: Classical Variation
+l4.op2scot #8 (quiz): after e4 e5 Nf3 Nc6 d4 exd4 Bc4 Nf6  ECO: C44 Scotch Game: Scotch Gambit
+l4.op2scot #9 (move): after e4 e5 Nf3 Nc6 Nc3 Nf6 Bb5 Nd4 Nxe5  ECO: C48 Four Knights Game: Spanish Variation, Rubinstein Variation
+l4.op2kgv #0 (line): King's Gambit Accepted: 3...g5 aur Kieseritzky  ECO: C39 King's Gambit Accepted: Kieseritzky Gambit, Berlin Defense, Rubinstein Variation (11 ply)  [15 ply]
+l4.op2kgv #1 (line): KGA: modern 3...d5 (Black)  ECO: C36 King's Gambit Accepted: Abbazia Defense (8 ply)  [17 ply]
+l4.op2kgv #2 (line): Falkbeer Countergambit  ECO: C31 King's Gambit Declined: Falkbeer Countergambit, Modern Transfer (6 ply)  [12 ply]
+l4.op2kgv #3 (line): King's Gambit Declined: Classical  ECO: C30 King's Gambit Declined: Classical Variation (7 ply)  [16 ply]
+l4.op2kgv #4 (line): Vienna Gambit: Black ka sahi jawab  ECO: C29 Vienna Game: Vienna Gambit, Breyer Variation (10 ply)  [16 ply]
+l4.op2kgv #5 (line): Vienna: Frankenstein-Dracula  ECO: C27 Vienna Game: Stanley Variation, Frankenstein-Dracula Variation (20 ply)  [20 ply]
+l4.op2kgv #6 (move): after e4 e5 Nc3 Nf6 Bc4 Nxe4 Nxe4  ECO: C27 Vienna Game: Frankenstein-Dracula Variation
+l4.op2kgv #7 (move): after e4 e5 f4 exf4 Nf3 g5 Bc4 g4 O-O gxf3 Qxf3  ECO: C37 King's Gambit Accepted: Muzio Gambit, Wild Muzio Gambit
+l4.op2pet #0 (line): Petrov: Classical main line  ECO: C42 Petrov's Defense: Classical Attack, Chigorin Variation, Main Line (17 ply)  [20 ply]
+l4.op2pet #1 (line): Petrov: 5.Nc3 (White ka aggressive line)  ECO: C42 Petrov's Defense: Nimzowitsch Attack (9 ply)  [17 ply]
+l4.op2pet #2 (move): after e4 e5 Nf3 Nf6 Nxe5 d6 Nf3 Nxe4 Qe2  ECO: C42 Petrov's Defense: Cozio Attack
+l4.op2pet #3 (line): Philidor: Lion / Hanham setup  ECO: B00 Pirc Defense (4 ply)  [16 ply]
+l4.op2pet #5 (move): after e4 e5 Nf3 d6 Bc4 Bg4 Nc3 g6  ECO: C41 Philidor Defense
+l4.op2pet #6 (move): after e4 e5 Nf3 d6 d4 Nd7 Bc4 Be7  ECO: C41 Philidor Defense: Hanham Variation
+l4.op2pet #7 (move): after e4 e5 Nf3 Nf6 Nxe5 d6 Nxf7  ECO: C42 Petrov's Defense: Cochrane Gambit
+l4b.op2qgd #0 (line): QGD: Tartakower  ECO: D53 Queen's Gambit Declined (8 ply)  [26 ply]
+l4b.op2qgd #1 (line): QGD: Lasker Defence  ECO: D53 Queen's Gambit Declined (8 ply)  [26 ply]
+l4b.op2qgd #2 (line): QGD Exchange: minority attack  ECO: D35 Queen's Gambit Declined: Normal Defense (6 ply)  [21 ply]
+l4b.op2qgd #3 (move): after d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5 Nxd5  ECO: D51 Queen's Gambit Declined: Modern Variation, Knight Defense
+l4b.op2qgd #4 (line): QGA: Classical main line  ECO: D27 Queen's Gambit Accepted: Classical Defense, Main Line (12 ply)  [20 ply]
+l4b.op2qgd #5 (line): QGA: 3.e4 e5!  ECO: D20 Queen's Gambit Accepted: Central Variation, McDonnell Defense (6 ply)  [16 ply]
+l4b.op2slav #0 (line): Slav: main line  ECO: D19 Slav Defense: Czech Variation, Dutch Variation (15 ply)  [20 ply]
+l4b.op2slav #1 (line): Semi-Slav: Meran  ECO: D43 Semi-Slav Defense (8 ply)  [22 ply]
+l4b.op2slav #2 (line): Semi-Slav: Moscow  ECO: D43 Semi-Slav Defense: Moscow Variation (12 ply)  [20 ply]
+l4b.op2slav #3 (line): Exchange Slav  ECO: D10 Slav Defense: Exchange Variation (5 ply)  [18 ply]
+l4b.op2slav #4 (line): Chebanenko (4...a6)  ECO: D15 Slav Defense: Chebanenko Variation (8 ply)  [16 ply]
+l4b.op2slav #5 (move): after d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4  ECO: D15 Slav Defense: Two Knights Attack
+l4b.op2qgo #0 (line): Tarrasch: main line  ECO: D34 Tarrasch Defense: Classical Variation, Main Line (22 ply)  [22 ply]
+l4b.op2qgo #1 (line): Chigorin  ECO: D07 Queen's Gambit Declined: Chigorin Defense, Modern Gambit (8 ply)  [19 ply]
+l4b.op2qgo #2 (line): Albin: White ka modern jawab  ECO: D09 Queen's Gambit Declined: Albin Countergambit, Fianchetto Variation, Be6 Line (10 ply)  [19 ply]
+l4b.op2qgo #3 (move): after d4 d5 c4 Bf5  ECO: D06 Queen's Gambit Declined: Baltic Defense
+l4b.op2sys #0 (line): London: modern main line  ECO: D00 Queen's Pawn Game: Accelerated London System (3 ply)  [19 ply]
+l4b.op2sys #1 (line): London ke khilaaf: ...Nh5  ECO: A45 Indian Defense: Accelerated London System (3 ply)  [20 ply]
+l4b.op2sys #2 (line): Jobava London  ECO: D01 Rapport-Jobava System (5 ply)  [14 ply]
+l4b.op2sys #3 (line): Colle-Zukertort  ECO: D05 Queen's Pawn Game: Colle System (7 ply)  [19 ply]
+l4b.op2sys #4 (line): BDG: Teichmann Defence  ECO: D00 Blackmar-Diemer Gambit Accepted: Teichmann Defense, Classical Variation (15 ply)  [18 ply]
+l4b.op2sys #5 (move): after d4 d5 Bf4 c5 e3 Nc6 c3 Qb6 Qb3  ECO: D00 Queen's Pawn Game: Accelerated London System, Steinitz Countergambit
+l4.op2fr #0 (line): Advance: main line  ECO: C02 French Defense: Advance Variation, Main Line (11 ply)  [18 ply]
+l4.op2fr #1 (move): after e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3  ECO: C02 French Defense: Advance Variation, Milner-Barry Gambit
+l4.op2fr #2 (move): after e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 Bd3 cxd4 cxd4 Nxd4 Nxd4 Qxd4  ECO: C02 French Defense: Advance Variation, Milner-Barry Gambit
+l4.op2fr #3 (line): Winawer: main line  ECO: C18 French Defense: Winawer Variation, Warsaw Variation (14 ply)  [20 ply]
+l4.op2fr #4 (line): Classical: Steinitz  ECO: C11 French Defense: Steinitz Variation, Boleslavsky Variation (13 ply)  [20 ply]
+l4.op2fr #5 (line): Tarrasch: 3...c5  ECO: C07 French Defense: Tarrasch Variation, Chistyakov Defense, Modern Line (20 ply)  [20 ply]
+l4.op2fr #6 (line): Exchange: Black ke liye aasaan  ECO: C01 French Defense: Exchange Variation (5 ply)  [16 ply]
+l4.op2ck #0 (line): Advance: Short Variation  ECO: B12 Caro-Kann Defense: Advance Variation, Short Variation (7 ply)  [18 ply]
+l4.op2ck #1 (line): Advance: Bayonet (4.Nc3 e6 5.g4)  ECO: B12 Caro-Kann Defense: Advance Variation, Van der Wiel Attack (13 ply)  [18 ply]
+l4.op2ck #2 (line): Classical: 10 chaal  ECO: B15 Caro-Kann Defense (6 ply)  [24 ply]
+l4.op2ck #3 (line): Panov Attack  ECO: B14 Caro-Kann Defense: Panov Attack (10 ply)  [20 ply]
+l4.op2ck #4 (line): Exchange: Carlsbad structure  ECO: B13 Caro-Kann Defense: Exchange Variation, Rubinstein Variation (11 ply)  [20 ply]
+l4.op2ck #5 (move): after e4 c6 d4 d5 e5 Bf5 Nc3 e6 g4 Bg6 Nge2 c5 h4 h5 Nf4 Bh7  ECO: B12 Caro-Kann Defense: Advance Variation, Van der Wiel Attack
+l4.op2ck #6 (move): after e4 c6 Nc3 d5 Nf3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Ne5 Bh7 Qh5 g6 Bc4 e6 Qe2 Nd7  ECO: B10 Caro-Kann Defense: Two Knights Attack
+l4.op2scan #0 (line): Scandinavian 3...Qa5  ECO: B01 Scandinavian Defense: Main Line, Mieses Variation (8 ply)  [19 ply]
+l4.op2scan #1 (line): Scandinavian 3...Qd6  ECO: B01 Scandinavian Defense: Bronstein Variation (10 ply)  [16 ply]
+l4.op2scan #2 (line): Modern Scandi: 2...Nf6  ECO: B01 Scandinavian Defense: Marshall Variation (6 ply)  [15 ply]
+l4.op2scan #3 (line): Pirc: 150 Attack  ECO: B07 Pirc Defense: 150 Attack (9 ply)  [18 ply]
+l4.op2scan #4 (line): Pirc: Austrian Attack  ECO: B09 Pirc Defense: Austrian Attack, Dragon Formation (10 ply)  [18 ply]
+l4.op2scan #5 (line): Alekhine: Four Pawns Attack  ECO: B03 Alekhine Defense: Four Pawns Attack, Main Line (13 ply)  [18 ply]
+l4.op2scan #6 (move): after e4 d5 exd5 Qxd5 Nc3 Qa5 d4 Nf6 Nf3 c6 Bc4 Bf5 Bd2 e6 Nd5  ECO: B01 Scandinavian Defense: Main Line, Mieses Variation
+l4.op2najd #0 (line): English Attack  ECO: B90 Sicilian Defense: Najdorf Variation, English Attack (15 ply)  [24 ply]
+l4.op2najd #1 (move): after e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3  ECO: B90 Sicilian Defense: Najdorf Variation, English Attack
+l4.op2najd #2 (line): 6.Bg5: sabse sharp  ECO: B99 Sicilian Defense: Najdorf Variation, Main Line (18 ply)  [20 ply]
+l4.op2najd #3 (line): 6.Be2: Classical  ECO: B92 Sicilian Defense: Najdorf Variation, Opocensky Variation, Traditional Line (16 ply)  [21 ply]
+l4.op2najd #5 (move): after e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Bg5 e6 f4 Qb6  ECO: B97 Sicilian Defense: Najdorf Variation, Poisoned Pawn Variation
+l4.op2drag #0 (line): Yugoslav Attack: 9.Bc4 main line  ECO: B78 Sicilian Defense: Dragon Variation, Yugoslav Attack, Old Line (20 ply)  [24 ply]
+l4.op2drag #1 (line): Yugoslav: 9.O-O-O d5!  ECO: B76 Sicilian Defense: Dragon Variation, Yugoslav Attack (16 ply)  [26 ply]
+l4.op2drag #2 (move): after e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 O-O-O  ECO: B76 Sicilian Defense: Dragon Variation, Yugoslav Attack
+l4.op2drag #4 (line): Accelerated Dragon: Maroczy Bind  ECO: B38 Sicilian Defense: Accelerated Dragon, Maróczy Bind (11 ply)  [22 ply]
+l4.op2drag #5 (move): after e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 Nc3 Bg7 Be3 Nf6 Bc4  ECO: B35 Sicilian Defense: Accelerated Dragon, Modern Bc4 Variation
+l4.op2svesh #0 (line): Sveshnikov main line  ECO: B33 Sicilian Defense: Lasker-Pelikan Variation, Sveshnikov Variation (20 ply)  [26 ply]
+l4.op2svesh #2 (line): Taimanov: English Attack setup ke khilaaf  ECO: B48 Sicilian Defense: Taimanov Variation, Bastrikov Variation, English Attack (11 ply)  [20 ply]
+l4.op2svesh #3 (line): Kan  ECO: B42 Sicilian Defense: Kan Variation, Polugaevsky Variation (10 ply)  [20 ply]
+l4.op2svesh #4 (move): after e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 Nf6 Nc3 e5 Ndb5 d6 Bg5 a6 Na3  ECO: B33 Sicilian Defense: Lasker-Pelikan Variation
+l4.op2svesh #5 (move): after e4 c5 Nf3 e6 d4 cxd4 Nxd4 Nc6 Nc3 Qc7 Be3 a6 Qd2 Nf6 O-O-O  ECO: B48 Sicilian Defense: Taimanov Variation, Bastrikov Variation, English Attack
+l4.op2anti #0 (line): Alapin: 2...d5  ECO: B22 Sicilian Defense: Alapin Variation, Barmen Defense, Modern Line (10 ply)  [18 ply]
+l4.op2anti #1 (line): Rossolimo  ECO: B31 Sicilian Defense: Nyezhmetdinov-Rossolimo Attack, Fianchetto Variation (6 ply)  [16 ply]
+l4.op2anti #2 (line): Moscow Variation  ECO: B52 Sicilian Defense: Moscow Variation, Sokolsky Variation (9 ply)  [20 ply]
+l4.op2anti #3 (line): Closed Sicilian  ECO: B26 Sicilian Defense: Closed (11 ply)  [20 ply]
+l4.op2anti #4 (move): after e4 c5 d4 cxd4 c3 dxc3 Nxc3 Nc6 Nf3 e6 Bc4 Qc7 O-O Nf6 Qe2 Ng4 h3  ECO: B21 Sicilian Defense: Smith-Morra Gambit Accepted, Siberian Variation
+l4.op2anti #5 (move): after e4 c5 c3 Nf6 e5 Nd5 d4 cxd4 Nf3  ECO: B22 Sicilian Defense: Alapin Variation, Smith-Morra Declined
+op3.indstr #0 (line): KID: Bayonet Attack (9.b4)  ECO: E97 King's Indian Defense: Orthodox Variation, Bayonet Attack, Sokolov's Line (19 ply)  [24 ply]
+op3.indstr #2 (line): Hedgehog (English se)  ECO: A30 English Opening: Symmetrical Variation (3 ply)  [22 ply]
+op3.indstr #3 (move): after d4 Nf6 c4 c5 d5 e6 Nc3 exd5 cxd5 d6 e4 g6 Nf3 Bg7 Be2 O-O O-O Re8 Nd2 Na6 f3 Nc7 a4 b6  ECO: A79 Benoni Defense: Classical Variation, Czerniak Defense
+op3.indord #0 (info): after d4 Nf6 c4 e6  ECO: A50 Indian Defense: Normal Variation
+op3.indord #2 (line): Catalan se QGD (transposition)  ECO: E00 Catalan Opening (6 ply)  [18 ply]
+op3.indord #3 (line): Grunfeld se bachna: 3.f3  ECO: D70 Neo-Grünfeld Defense: Goglidze Attack (6 ply)  [15 ply]
+op3.indord #4 (move): after d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O h3  ECO: E90 King's Indian Defense: Normal Variation, Rare Defenses
+op3.ital #0 (line): Pianissimo: 15+ chaal aur ...d5 break  ECO: C54 Italian Game: Classical Variation, Giuoco Pianissimo (10 ply)  [26 ply]
+op3.ital #2 (line): 5.d4: isolated queen pawn (IQP)  ECO: C54 Italian Game: Classical Variation, Greco Gambit, Traditional Line (11 ply)  [24 ply]
+op3.ital #3 (info): after e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Bd2 Bxd2+ Nbxd2 d5 exd5 Nxd5 Qb3 Nce7 O-O O-O Rfe1 c6  ECO: C54 Italian Game: Classical Variation, Greco Gambit, Traditional Line
+op3.ital #5 (move): after e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d4 exd4 cxd4 Bb4+ Bd2 Bxd2+ Nbxd2 d5 exd5 Nxd5 Qb3  ECO: C54 Italian Game: Classical Variation, Greco Gambit, Traditional Line
+op3.ital #6 (line): Transposition: Two Knights 4.d3 = Giuoco  ECO: C50 Italian Game: Giuoco Pianissimo, Normal (8 ply)  [18 ply]
+op3.ital #7 (move): after e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O O-O Re1 a6 a4 Ba7 h3 h6 Nbd2 Re8 Nf1  ECO: C54 Italian Game: Classical Variation, Giuoco Pianissimo
+op3.ruy #0 (line): Zaitsev: Karpov-Kasparov ka battle  ECO: C92 Ruy Lopez: Closed, Flohr System (18 ply)  [33 ply]
+op3.ruy #2 (line): Anti-Marshall: 8.h3  ECO: C88 Ruy Lopez: Closed (14 ply)  [22 ply]
+op3.ruy #4 (line): Marshall: aage ki line  ECO: C89 Ruy Lopez: Marshall Attack, Modern Main Line (28 ply)  [34 ply]
+op3.ruy #5 (line): Berlin endgame ke plans  ECO: C67 Ruy Lopez: Berlin Defense, l'Hermet Variation, Berlin Wall Defense (16 ply)  [26 ply]
+op3.ruy #6 (move): after e4 e5 Nf3 Nc6 Bb5 Nf6 O-O Nxe4 d4 Nd6 Bxc6 dxc6 dxe5 Nf5 Qxd8+ Kxd8 Nc3 Ke8 h3  ECO: C67 Ruy Lopez: Berlin Defense, l'Hermet Variation, Berlin Wall Defense
+op3.ruy #7 (move): after e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Bb7 d4 Re8 Nbd2 Bf8  ECO: C92 Ruy Lopez: Closed, Flohr System
+op3.scot #0 (line): Scotch Mieses: 12+ chaal  ECO: C45 Scotch Game: Mieses Variation (11 ply)  [26 ply]
+op3.scot #2 (line): Scotch Classical: lambi line  ECO: C45 Scotch Game: Potter Variation (9 ply)  [26 ply]
+op3.scot #3 (line): Scotch Four Knights: solid Black  ECO: C47 Four Knights Game: Scotch Variation Accepted (8 ply)  [24 ply]
+op3.scot #4 (move): after e4 e5 Nf3 Nc6 d4 exd4 Nxd4 Nf6 Nxc6 bxc6 e5 Qe7 Qe2 Nd5 c4  ECO: C45 Scotch Game: Mieses Variation
+op3.scot #5 (quiz): after e4 e5 Nf3 Nc6 Nc3 Nf6 d4 exd4 Nxd4  ECO: C47 Four Knights Game: Scotch Variation Accepted
+op3.gam #0 (line): Evans Gambit: Lasker Defence  ECO: C52 Italian Game: Evans Gambit, Bronstein Defense (12 ply)  [20 ply]
+op3.gam #1 (line): King's Gambit: Fischer Defence  ECO: C34 King's Gambit Accepted: Fischer Defense (6 ply)  [14 ply]
+op3.gam #2 (line): Danish: dono pawns lo, phir wapas do  ECO: C21 Danish Gambit Accepted: Schlechter Defense (10 ply)  [19 ply]
+op3.gam #3 (line): Fried Liver ka sach: 6.d4 (Lolli)  ECO: C57 Italian Game: Two Knights Defense, Lolli Attack (11 ply)  [19 ply]
+op3.gam #4 (move): after e4 e5 Nf3 Nc6 Bc4 Bc5 b4 Bxb4 c3 Ba5 d4 d6 O-O Bb6 dxe5 dxe5  ECO: C52 Italian Game: Evans Gambit, Bronstein Defense
+op3.qgstr #0 (line): Carlsbad: White ka f3 + e4 plan  ECO: D35 Queen's Gambit Declined: Normal Defense (6 ply)  [22 ply]
+op3.qgstr #2 (line): Semi-Tarrasch: IQP aur hanging pawns  ECO: D35 Queen's Gambit Declined: Normal Defense (6 ply)  [23 ply]
+op3.qgstr #3 (move): after d4 d5 c4 e6 Nc3 Nf6 Nf3 c5 cxd5 Nxd5 e3 Nc6 Bd3 Be7 O-O O-O a3 cxd4 exd4 Bf6  ECO: D35 Queen's Gambit Declined: Normal Defense
+op3.slavadv #0 (line): Meran: deep main line  ECO: D48 Semi-Slav Defense: Meran Variation, Reynolds' Variation (19 ply)  [26 ply]
+op3.slavadv #1 (line): Anti-Meran: 6.Qc2  ECO: D43 Semi-Slav Defense (8 ply)  [22 ply]
+op3.slavadv #3 (move): after d4 d5 c4 c6 Nf3 Nf6 Nc3 e6 e3 Nbd7 Qc2 Bd6 Bd3 O-O O-O  ECO: D43 Semi-Slav Defense
+op3.sysadv #0 (line): London: 1...Nf6 2.Bf4 c5!  ECO: A45 Indian Defense: Accelerated London System (3 ply)  [15 ply]
+op3.sysadv #1 (line): London: KID setup se jawab  ECO: A45 Indian Defense: Accelerated London System (3 ply)  [18 ply]
+op3.sysadv #3 (move): after d4 Nf6 Bf4 c5 e3  ECO: A45 Indian Defense: Accelerated London System
+op3.frstr #0 (line): Advance: Milner-Barry Gambit  ECO: C02 French Defense: Advance Variation, Milner-Barry Gambit, Main Line (15 ply)  [24 ply]
+op3.frstr #1 (line): Advance: ...f6 break  ECO: C02 French Defense: Advance Variation, Main Line (11 ply)  [22 ply]
+op3.frstr #3 (line): Winawer: Poisoned Pawn  ECO: C18 French Defense: Winawer Variation, Poisoned Pawn Variation, Main Line (19 ply)  [26 ply]
+op3.frstr #4 (move): after e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 c4 Nbd2 Na5  ECO: C02 French Defense: Advance Variation, Main Line
+op3.ckstr #0 (line): Panov: IQP deep  ECO: B14 Caro-Kann Defense: Panov Attack (10 ply)  [25 ply]
+op3.ckstr #1 (line): Exchange Caro: Black ka minority attack  ECO: B13 Caro-Kann Defense: Exchange Variation, Rubinstein Variation (11 ply)  [26 ply]
+op3.ckstr #3 (line): Advance Caro: Short line deep  ECO: B12 Caro-Kann Defense: Advance Variation, Short Variation (7 ply)  [22 ply]
+op3.ckstr #4 (move): after e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3 e6 Nf3 Be7 cxd5 Nxd5 Bd3 Nc6 O-O O-O Re1  ECO: B14 Caro-Kann Defense: Panov Attack
+op3.scpi #0 (line): Scandinavian: White ka O-O-O plan  ECO: B01 Scandinavian Defense: Main Line, Mieses Variation (8 ply)  [26 ply]
+op3.scpi #1 (line): Pirc: Classical (4.Nf3)  ECO: B08 Pirc Defense: Classical Variation, Quiet System, Czech Defense (12 ply)  [20 ply]
+op3.scpi #3 (move): after e4 d6 d4 Nf6 Nc3 g6 f4 Bg7 Nf3 O-O Bd3  ECO: B09 Pirc Defense: Austrian Attack, Weiss Variation
+op3.sicstr #0 (line): Scheveningen: Keres Attack ke khilaaf  ECO: B54 Sicilian Defense: Modern Variations, Main Line (8 ply)  [20 ply]
+op3.sicstr #2 (line): Najdorf ...e5: d5 square ki ladai  ECO: B92 Sicilian Defense: Najdorf Variation, Opocensky Variation, Traditional Line (16 ply)  [23 ply]
+op3.sicstr #4 (move): after e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 Be2 Be7 O-O O-O f4 Nc6 Be3 a6 a4 Qc7 Kh1 Re8  ECO: B54 Sicilian Defense: Modern Variations, Main Line
+op3.sicstr #5 (move): after e4 c5 Nf3 Nc6 d4 cxd4 Nxd4 g6 c4 Bg7 Be3 Nf6 Nc3 O-O Be2 d6 O-O Bd7 Qd2 Nxd4 Bxd4 Bc6 f3  ECO: B38 Sicilian Defense: Accelerated Dragon, Maróczy Bind
+op3.sicord #0 (info): after e4 c5 Nf3  ECO: B27 Sicilian Defense
+op3.sicord #2 (line): Najdorf se Scheveningen (transposition)  ECO: B84 Sicilian Defense: Scheveningen Variation, Classical Variation (12 ply)  [22 ply]
+op3.sicord #3 (line): Taimanov se Scheveningen  ECO: B83 Sicilian Defense: Scheveningen Variation, Modern Variation (12 ply)  [18 ply]
+op3.sicord #4 (quiz): after e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 Be2 Be7 O-O O-O f4 Nc6 Be3 a6  ECO: B54 Sicilian Defense: Modern Variations, Main Line
+op3.sicord #5 (move): after e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 h3  ECO: B90 Sicilian Defense: Najdorf Variation, Adams Attack
+op3.sicanti #0 (line): Alapin: IQP line deep  ECO: B22 Sicilian Defense: Alapin Variation, Barmen Defense (6 ply)  [24 ply]
+op3.sicanti #1 (line): Smith-Morra: solid Black setup  ECO: B21 Sicilian Defense: Smith-Morra Gambit Accepted, Scheveningen Formation (12 ply)  [20 ply]
+op3.sicanti #2 (line): Rossolimo: modern main line  ECO: B31 Sicilian Defense: Nyezhmetdinov-Rossolimo Attack, Fianchetto Variation (6 ply)  [20 ply]
+op3.sicanti #3 (move): after e4 c5 Nc3 Nc6 f4 g6 Nf3 Bg7 Bb5  ECO: B23 Sicilian Defense: Grand Prix Attack
+op4.mopen #1 (line): Carlsen (2840) vs Firouzja (2759), 2026 Norway Chess Open  ECO: C77 Ruy Lopez: Morphy Defense, Tarrasch Variation (9 ply)  [44 ply]
+op4.mopen #2 (line): Carlsen (2840) vs So (2754), 2026 Norway Chess Open  ECO: C50 Italian Game: Giuoco Pianissimo, Normal (8 ply)  [44 ply]
+op4.mopen #5 (play): after e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 d6 c3 O-O h3 Na5 Bc2 c5 d4 Qc7  ECO: C97 Ruy Lopez: Closed, Chigorin Defense
+op4.mopen #6 (play): after e4 e5 Nf3 Nc6 Bc4 Bc5 c3 Nf6 d3 d6 O-O a6 a4 Ba7 Re1 O-O h3 h6 Nbd2 Re8 Nf1  ECO: C54 Italian Game: Classical Variation, Giuoco Pianissimo
+op4.msic #1 (line): Erigaisi Arjun (2751) vs Grandelius (2662), TePe Sigeman Chess Tournament 2026  ECO: B76 Sicilian Defense: Dragon Variation, Yugoslav Attack, Modern Line (17 ply)  [44 ply]
+op4.msic #2 (line): Eljanov (2674) vs Sarana (2664), Hungarian Superleague 2025/26 2026  ECO: B50 Sicilian Defense: Modern Variations (4 ply)  [44 ply]
+op4.msic #5 (play): after e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be3 e5 Nb3 Be6 f3 Be7 Qd2 O-O O-O-O Nbd7  ECO: B90 Sicilian Defense: Najdorf Variation, English Attack
+op4.msic #6 (play): after e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 g6 Be3 Bg7 f3 O-O Qd2 Nc6 O-O-O  ECO: B76 Sicilian Defense: Dragon Variation, Yugoslav Attack
+op4.msemi #1 (line): Carlsen (2869) vs Erigaisi Arjun (2776), TePe Sigeman Chess Tournament 2026  ECO: B08 Pirc Defense: Classical Variation, Quiet System (9 ply)  [44 ply]
+op4.msemi #2 (line): Keymer (2776) vs Aravindh (2700), Prague Chess Festival  ECO: B00 Pirc Defense (4 ply)  [44 ply]
+op4.msemi #5 (play): after e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6 a3 c4 Nbd2 Na5  ECO: C02 French Defense: Advance Variation, Main Line
+op4.msemi #6 (play): after e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6 Bd2 Ngf6 O-O-O  ECO: B15 Caro-Kann Defense
+op4.mqg #1 (line): Erigaisi Arjun (2776) vs Carlsen (2869), TePe Sigeman Chess Tournament 2026  ECO: D35 Queen's Gambit Declined: Exchange Variation, Positional Variation (9 ply)  [44 ply]
+op4.mqg #2 (line): Carlsen (2840) vs Erdogmus (2708), TePe Sigeman Chess Tournament 2026  ECO: D02 Queen's Pawn Game: Krause Variation (4 ply)  [44 ply]
+op4.mqg #5 (play): after d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 c6 Qc2 Nbd7 Bd3 O-O Nge2 Re8 O-O Nf8  ECO: D35 Queen's Gambit Declined: Normal Defense
+op4.mqg #6 (play): after d4 d5 c4 c6 Nf3 Nf6 Nc3 dxc4 a4 Bf5 e3 e6 Bxc4 Bb4 O-O Nbd7 Qe2  ECO: D19 Slav Defense: Czech Variation, Dutch Variation
+op4.mind #1 (line): Erigaisi Arjun (2776) vs Carlsen (2869), TePe Sigeman Chess Tournament 2026  ECO: E20 Nimzo-Indian Defense: Romanishin Variation (7 ply)  [44 ply]
+op4.mind #2 (line): Grandelius (2662) vs Carlsen (2840), TePe Sigeman Chess Tournament 2026  ECO: A50 Indian Defense: Normal Variation (3 ply)  [44 ply]
+op4.mind #5 (play): after d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5 Ne7 Ne1 Nd7 Be3 f5 f3  ECO: E98 King's Indian Defense: Orthodox Variation, Classical System, Neo-Classical Line
+op4.mind #6 (play): after d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O Nc6 a3 Bxc3 bxc3 dxc4 Bxc4 Qc7  ECO: E59 Nimzo-Indian Defense: Normal Variation, Bernstein Defense
+op5.repw #0 (line): vs 1...e5: Italian Pianissimo  ECO: C54 Italian Game: Classical Variation, Giuoco Pianissimo (10 ply)  [21 ply]
+op5.repw #1 (line): vs 1...c5: Alapin 2...d5  ECO: B22 Sicilian Defense: Alapin Variation, Barmen Defense, Modern Line (10 ply)  [18 ply]
+op5.repw #2 (line): vs 1...c5: Alapin 2...Nf6  ECO: B22 Sicilian Defense: Alapin Variation, Smith-Morra Declined (8 ply)  [18 ply]
+op5.repw #3 (line): vs 1...e6: French Advance  ECO: C02 French Defense: Advance Variation, Main Line (11 ply)  [14 ply]
+op5.repw #4 (line): vs 1...c6: Caro Advance (Short)  ECO: B12 Caro-Kann Defense: Advance Variation, Short Variation (7 ply)  [18 ply]
+op5.repw #5 (line): vs 1...d5: Scandinavian  ECO: B01 Scandinavian Defense: Main Line, Mieses Variation (8 ply)  [19 ply]
+op5.repw #6 (line): vs 1...d6: 150 Attack  ECO: B07 Pirc Defense: 150 Attack (9 ply)  [18 ply]
+op5.repw #7 (line): vs 1...Nf6: Alekhine Modern  ECO: B05 Alekhine Defense: Modern Variation, Main Line (8 ply)  [12 ply]
+op5.repb #0 (line): vs Italian  ECO: C54 Italian Game: Classical Variation, Giuoco Pianissimo (10 ply)  [22 ply]
+op5.repb #1 (line): vs Ruy Lopez: Berlin  ECO: C67 Ruy Lopez: Berlin Defense, l'Hermet Variation, Berlin Wall Defense (16 ply)  [20 ply]
+op5.repb #2 (line): vs Scotch: Classical  ECO: C45 Scotch Game: Classical Variation (8 ply)  [18 ply]
+op5.repb #3 (line): vs King's Gambit  ECO: C36 King's Gambit Accepted: Abbazia Defense (8 ply)  [17 ply]
+op5.repb #4 (line): vs 1.d4: QGD Tartakower  ECO: D53 Queen's Gambit Declined (8 ply)  [22 ply]
+op5.repb #5 (line): vs London  ECO: D00 Queen's Pawn Game: Accelerated London System, Steinitz Countergambit (4 ply)  [12 ply]
+op5.repb #6 (line): vs 1.c4: Reversed Sicilian  ECO: A29 English Opening: King's English Variation, Four Knights Variation, Fianchetto Line, with Nb6 (12 ply)  [14 ply]
+op5.upd #2 (move): after e4 c6 d4 d5 e5 Bf5 g4  ECO: B12 Caro-Kann Defense: Advance Variation, Bayonet Attack
+op5.upd #3 (move): after e4 e5 Nf3 Nc6 Bb5 Nd4  ECO: C61 Ruy Lopez: Bird Variation
+op5.upd #4 (move): after d4 d5 c4 e6 Nc3 c6 e4  ECO: D31 Semi-Slav Defense: Marshall Gambit
+op5.prep #2 (move): after e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6  ECO: B54 Sicilian Defense: Modern Variations, Main Line
+op5.prep #3 (move): after d4 d5 c4 e6 Nc3 Nf6 Bg5 Nbd7 cxd5 exd5 Nxd5  ECO: D51 Queen's Gambit Declined: Modern Variation, Knight Defense
+op5.prep #4 (move): after e4 e6 d4 d5 e5  ECO: C02 French Defense: Advance Variation
+op5.prep #5 (move): after d4 Nf6 c4 g6 Nc3 Bg7 e4 d6 Nf3 O-O Be2 e5 O-O Nc6 d5  ECO: E97 King's Indian Defense: Orthodox Variation, Aronin-Taimanov Defense
+op5.prep #6 (move): after e4 e5 Nf3 Nc6 Bb5 a6 Ba4 Nf6 O-O Be7 Re1 b5 Bb3 O-O c3  ECO: C88 Ruy Lopez: Closed
+op5.prep #7 (move): after d4 d5 Bf4 c5 e3 Nc6 c3  ECO: D00 Queen's Pawn Game: Accelerated London System, Steinitz Countergambit
+op5.prep #8 (move): after e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Qe2 Ngf6  ECO: B15 Caro-Kann Defense
+op5.prep #9 (move): after d4 Nf6 c4 e6 Nc3 Bb4 e3 O-O Bd3 d5 Nf3 c5 O-O Nc6 a3  ECO: E56 Nimzo-Indian Defense: Normal Variation, Gligoric System, Bernstein Defense

@@ -128,6 +128,14 @@ p{margin:0}
 .choice.good{outline:3px solid var(--good)}.choice.bad{outline:3px solid var(--bad)}
 .fb{border-radius:var(--r);padding:12px 14px;display:grid;gap:6px}
 .fb.ok{background:var(--good-soft)}.fb.no{background:var(--bad-soft)}
+/* repeat: board wale steps ko baar-baar practice */
+.rpt{display:grid;gap:10px;padding:12px 14px}.rpt .rhead{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.rpt .rbtns{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.rpt .rbtns .btn{min-height:44px}
+.rpt .rspd{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.rpt .rspd .btn{min-height:36px;padding:4px 10px}.rpt .rspd .btn.on{background:var(--good-soft);box-shadow:inset 0 0 0 2px var(--good)}
+.rpt .rlad{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.rpt .rlad .btn{min-height:52px;padding:6px 4px;font-size:14px;line-height:1.2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.rpt .rlad .btn small{font-size:11px;opacity:.8}.rpt .rlad .btn.ok{box-shadow:inset 0 0 0 2px var(--good)}
+.rpt .rstat{font-size:13px}.rptchip{align-self:flex-start}
+@media (max-width:380px){.rpt .rlad{grid-template-columns:1fr}}
 .fb h3{color:var(--good)}.fb.no h3{color:var(--bad)}
 .memo{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .memo b{font-family:var(--f-display);font-size:28px;font-variant-numeric:tabular-nums}
@@ -158,6 +166,7 @@ p{margin:0}
 .note{min-height:48px}
 .moves .mv{white-space:nowrap}.moves .mv.cur{background:var(--hl);color:#1b1b1b;border-radius:4px;padding:0 3px}.moves .mv.fut{opacity:.35}
 .big2{font-size:22px!important}
+.eyerow{display:flex;justify-content:flex-end;margin:-4px 0 -2px}.eyebtn{display:inline-flex;align-items:center;gap:6px}.eyebtn svg{flex:none}
 .foot{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom,0px));padding-top:14px;background:linear-gradient(transparent,var(--bg) 30%);z-index:2}
 .fab{position:fixed;right:16px;bottom:calc(140px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-fg);font-size:24px;box-shadow:0 4px 14px rgba(0,0,0,.25);z-index:4}
 @media(min-width:640px){.fab{right:calc(50% - 300px)}}
@@ -258,6 +267,57 @@ main{padding-bottom:120px}
 body.emb header.top,body.emb nav.tabs{display:none!important}
 body.emb main{padding-block:6px 40px}
 body.emb::before{display:none}
+
+/* ---- yaad (spaced review) ---- */
+.srsbar{display:flex;height:10px;border-radius:6px;overflow:hidden;background:var(--surface2)}.srsbar i{display:block;height:100%}
+.b0{background:#E8A317}.b1{background:#6FA8DC}.b2{background:#2F9D6A}.b3{background:#17603F}
+.srsleg{display:flex;flex-wrap:wrap;gap:4px 12px;color:var(--muted);margin-top:6px}.srsleg i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px}
+.recall .rcue{font-size:17px;line-height:1.55;margin:0}.recall .blank{color:var(--muted);border-bottom:2px dashed var(--line);padding:0 14px}.recall .rans{color:var(--accent)}
+.rrate{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:4px}.rrate .btn{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:58px;width:100%;margin:0;justify-content:center;white-space:normal}.rrate .btn span{font-size:21px;line-height:1}.rrate .btn.on{background:var(--accent);color:var(--accent-fg,#fff)}
+p.again{margin:0 0 6px;font-size:13px;font-weight:700;color:#C26A00}
+.card.think{background:var(--surface2)}
+/* ==== calc gym css ==== */
+/* Calculation Gym (tools/calc/gym.css) */
+.cgtop{gap:6px;flex-wrap:wrap}
+.cgclock{font-variant-numeric:tabular-nums}.cgclock.late{background:var(--bad-soft);color:var(--bad)}
+.cglog{min-height:46px;font-size:15px}.cglog:empty{display:none}.mv.bad{color:var(--bad);text-decoration:line-through}
+.cgbar{gap:8px;flex-wrap:wrap}
+.cgr summary{cursor:pointer;font-weight:700;padding:4px 0}.cgr ol{margin:8px 0 0;padding-left:22px;line-height:1.55}.cgr li{margin:4px 0}
+details.cgr:not(.card){background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.cgmeter{height:10px;background:var(--surface2);border-radius:6px;overflow:hidden}.cgmeter i{display:block;height:100%;background:var(--good)}
+.cglad{display:flex;flex-direction:column;gap:8px}
+.cgrow{display:grid;grid-template-columns:30px 1fr;gap:8px;align-items:center}
+.cgd{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--surface2);font-weight:800}
+.cgpills{display:grid;grid-template-columns:repeat(6,1fr);gap:5px}
+.cgpill{display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 2px;border:1px solid var(--line);border-radius:10px;background:var(--surface);font-weight:800;font-size:15px;color:var(--fg);min-height:48px}
+.cgpill small{font-size:9.5px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.cgpill.pass{background:var(--good-soft);border-color:var(--good)}.cgpill.now{border:2px solid var(--accent);box-shadow:var(--sh)}.cgpill.locked{opacity:.45}
+.cgok{background:var(--good-soft);border-color:var(--good)}.cgalert{background:var(--bad-soft);border-color:var(--bad)}
+.row.wrap{flex-wrap:wrap;gap:6px}
+.cgsech{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.cgsec .cgles .btn{text-decoration:none;white-space:normal;text-align:left;line-height:1.25}
+.cgneed{margin:-2px 0 2px 38px}
+.cgplanl{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.cgpr{display:grid;grid-template-columns:22px 1fr;column-gap:8px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--fg);background:var(--surface)}
+.cgpr span{grid-row:span 2;font-weight:800;align-self:center;text-align:center}.cgpr small{color:var(--muted);font-size:12px}
+.cgpr.pass{background:var(--good-soft);border-color:var(--good)}.cgpr.now{border:2px solid var(--accent)}
+.lvl.cgsecrow{border-style:dashed}.lvl.cgsecrow .lnum{font-size:22px}
+@media (min-width:700px){.cgpill small{font-size:11px}.cgpills{gap:8px}}
+/* ==== /calc gym css ==== */
+/* ==== pro training css ==== */
+/* Pro Training section (tools/train/section.css) */
+.trmode .cgpills{grid-template-columns:repeat(5,1fr)}
+.trpill small{font-size:9.5px}
+.trchips{display:flex;flex-wrap:wrap;gap:6px}.trchips .btn small{color:inherit;opacity:.7;font-weight:600}
+.trlad{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.trr{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;width:100%;padding:9px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--fg);text-align:left;font:inherit}
+.trr b{font-size:14.5px;line-height:1.25}.trr small{font-size:12px;color:var(--muted);line-height:1.3}
+.trn{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--surface2);font-weight:800;font-size:15px}
+.trr.pass{background:var(--good-soft);border-color:var(--good)}.trr.pass .trn{background:var(--good);color:#fff}
+.trr.now{border:2px solid var(--accent)}.trr.locked{opacity:.55}.trlk{color:var(--bad)!important}
+.trmode .row.wrap>.btn.block,.trsec .row.wrap>.btn.block{flex:1 1 220px;white-space:normal;line-height:1.25}
+@media (min-width:700px){.trpill small{font-size:11px}}
+/* ==== /pro training css ==== */
 
 /* ---- Road to 3000 ---- */
 .tbtn{display:none!important}
@@ -595,7 +655,7 @@ body:not(.emb) main{padding-bottom:calc(80px + env(safe-area-inset-bottom,0px))!
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="#/"><i class="b64">64</i><span class="bname">Lichess Play<small>64 Squares</small></span></a><div class="chips"><span class="chip" id="luser"></span></div></div></header>
-<main><div class="wrap" id="app"></div><p class="small muted" style="text-align:center;opacity:.6;margin-top:18px">Version 2026-11-21 12:57 UTC</p></main>
+<main><div class="wrap" id="app"></div><p class="small muted" style="text-align:center;opacity:.6;margin-top:18px">Version 2026-11-27 10:52 UTC</p></main>
 <nav class="tabs"><div class="wrap">
 <button data-go="#/" class="on"><span><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.6 3.5 5.4 3.5 8.5s-1.1 5.9-3.5 8.5c-2.4-2.6-3.5-5.4-3.5-8.5s1.1-5.9 3.5-8.5z"/></svg></span>Lobby</button>
 <button data-go="#/road"><span><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 20h9"/><path d="M9 20c0-3 1.5-5 3-6.5-2.2.4-4 .1-5-1l3.5-6.5c3.5-.5 7 2 7 7.5V20"/><circle cx="12.6" cy="8.6" r=".7" fill="currentColor"/></svg></span>Rated</button>
@@ -706,6 +766,24 @@ function search(st,d,al,be,ply){const ms=legal(st);if(!ms.length)return inCheck(
   ms.sort(mvv);for(const m of ms){const sc=-search(make(st,m),d-1,-be,-al,ply+1);if(sc>=be)return be;if(sc>al)al=sc}return al}
 function engineMove(st,level){const ms=legal(st);if(!ms.length)return null;const depth=[1,2,3][level-1]||2,noise=[140,35,6][level-1]||35;
   let best=null,bs=-Infinity;for(const m of shuffle(ms)){const sc=-search(make(st,m),depth-1,-Infinity,Infinity,1)+Math.random()*noise;if(sc>bs){bs=sc;best=m}}return best}
+/* Stockfish (engine/sf-worker.js, offline) for pro-training drills: endgames, sparring, defence. Fallback: built-in engine. */
+const SFX={p:null,w:null,cb:null,q:Promise.resolve()};
+function sfStart(){if(SFX.p)return SFX.p;SFX.p=new Promise((res,rej)=>{let w,ok=false;try{w=new Worker('engine/sf-worker.js')}catch(e){SFX.p=null;rej(e);return}SFX.w=w;
+  const t=setTimeout(()=>{if(!ok){SFX.p=null;try{w.terminate()}catch(e){}rej(new Error('slow'))}},60000);
+  w.onmessage=e=>{const l=String(e.data);if(l==='uciok'){w.postMessage('setoption name Hash value 16');w.postMessage('isready')}else if(l==='readyok'&&!ok){ok=true;clearTimeout(t);res()}else if(SFX.cb)SFX.cb(l)};
+  w.onerror=e=>{try{e.preventDefault()}catch(x){}clearTimeout(t);SFX.p=null;rej(new Error('engine'))};w.postMessage('uci')});return SFX.p}
+/* o: {ms, depth, mpv, skill}. Resolves {best:uci, lines:[{cp,mate,pv}]} (score = side to move) */
+function sfGo(fen,o){o=o||{};const run=()=>sfStart().then(()=>new Promise(res=>{const lines=[];const w=SFX.w;
+  w.postMessage('setoption name MultiPV value '+(o.mpv||1));w.postMessage('setoption name Skill Level value '+(o.skill==null?20:o.skill));
+  SFX.cb=l=>{if(l.startsWith('info ')&&l.includes(' pv ')&&!/ (lower|upper)bound/.test(l)){const g=k=>{const m=l.match(new RegExp(' '+k+' (-?\\d+)'));return m?+m[1]:null};
+      lines[(g('multipv')||1)-1]={cp:g('mate')!=null?null:g('cp'),mate:g('mate'),pv:l.split(' pv ')[1].trim().split(/\s+/)}}
+    else if(l.startsWith('bestmove')){SFX.cb=null;res({best:l.split(/\s+/)[1],lines:lines.filter(Boolean)})}};
+  w.postMessage('position fen '+fen);w.postMessage(o.depth?'go depth '+o.depth:'go movetime '+(o.ms||300))}));
+  const p=SFX.q.then(run,run);SFX.q=p.catch(()=>{});return p}
+const uciMove=(st,u)=>{const L=legal(st);const sq=x=>'abcdefgh'.indexOf(x[0])+8*(+x[1]-1);const f=sq(u.slice(0,2)),t=sq(u.slice(2,4)),pr=u[4];
+  return L.find(m=>m.f===f&&m.t===t&&(!m.promo||!pr||m.promo.toLowerCase()===pr))||null};
+/* best move for drills: Stockfish if it starts, else the built-in engine (level 3) */
+function sfMove(st,o){return sfGo(fenOf(st),o).then(r=>uciMove(st,r.best)||engineMove(st,3),()=>engineMove(st,3))}
 function boardHTML(o){const persp=o.persp||'w';let h=`<div class="board${o.plain?' plain':''}${o.cls?' '+o.cls:''}" data-board="${o.id||'main'}">`;
   for(let row=0;row<8;row++)for(let col=0;col<8;col++){const r=persp==='w'?7-row:row,f=persp==='w'?col:7-col,s=r*8+f,name=sn(s);
     const c=['sq',light(s)?'l':'d'];if(o.hl&&o.hl.includes(name))c.push('hl');const mk=o.marks&&o.marks[name];if(mk)c.push('m-'+mk);if(o.dots&&o.dots.includes(name))c.push('dot');if(o.from===name)c.push('from');
@@ -721,6 +799,8 @@ const COURSE=[];
 /* placement test: 2 test questions per level (levels 1-7) */
 const PLACEMENT=[];
 if(typeof module!=='undefined')module.exports={COURSE,PLACEMENT};
+/* Openings Ladder (packs/opl.js): har opening beginner se mastery, existing levels ke end mein lessons */
+if(typeof OPL!=='undefined')OPL.merge(COURSE);
 
 const LINES={};
 /* ================= course app ================= */
@@ -742,7 +822,7 @@ const dayNum=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/86
 
 /* ---------- progress (saved on this device) ---------- */
 const KEY='mindseye.course.v1';
-const DEF=()=>({v:1,g:{},done:{},tests:{},xp:0,streak:{last:'',n:0},stat:{},rev:{},day:{d:'',lesson:0,puz:0,rev:0,xp:0},placed:0,solved:{}});
+const DEF=()=>({v:1,g:{},done:{},tests:{},xp:0,streak:{last:'',n:0},stat:{},rev:{},day:{d:'',lesson:0,puz:0,rev:0,xp:0},placed:0,solved:{},srs:{},srsL:{}});
 let PR=(()=>{try{const j=JSON.parse(localStorage.getItem(KEY)||'null');if(j&&j.v===1)return Object.assign(DEF(),j)}catch(e){}return DEF()})();
 function save(){try{localStorage.setItem(KEY,JSON.stringify(PR))}catch(e){}}
 function touchDay(){const t=today();if(PR.day.d!==t)PR.day={d:t,lesson:0,puz:0,rev:0,xp:0};
@@ -752,13 +832,17 @@ function addXP(n){touchDay();PR.xp+=n;PR.day.xp+=n;save();chips()}
 function chips(){$('#xp').textContent=PR.xp+' XP';$('#streak').textContent='🔥 '+(PR.streak.last===today()||isYesterday(PR.streak.last)?PR.streak.n:0)}
 function isYesterday(d){const y=new Date(Date.now()-864e5);return d===y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0')}
 /* result of one graded step: feeds weak-topic stats and the review queue */
-function grade(step,ok){if(!step.id)return;const les=step.les;touchDay();
+function grade(step,ok,q){if(!step.id)return;const les=step.les;touchDay();
   const s=PR.stat[les]||(PR.stat[les]={ok:0,bad:0});ok?s.ok++:s.bad++;
-  const r=PR.rev[step.id];
-  if(!ok)PR.rev[step.id]={due:dayNum()+1,box:0};
-  else if(r){r.box++;if(r.box>3)delete PR.rev[step.id];else r.due=dayNum()+[1,3,7,14][r.box]}
-  if(ok&&step.t==='move')PR.solved[step.id]=1;save()}
+  srsTouch(step,ok,q);
+  if(ok&&step.t==='move'&&STEPS[step.id])PR.solved[step.id]=1;save()}
 
+/* ---------- pro training ladders (tools/train/build.js likhta hai; haath se mat badlo) ----------
+   Har drill lesson apne chapter mein `after` wale lesson ke baad aata hai, aur sirf `needs` wale (pehle sikhaye) lessons ki cheezein use karta hai.
+   tools/train/check-order.js har build par yeh sequence check karta hai. */
+const TRAIN=/*TRAIN-DATA*/[]/*TRAIN-DATA-END*/;
+TRAIN.forEach(T=>{const C=COURSE.find(c=>c.id===T.ch);if(!C||C.lessons.some(l=>l.key===T.les.key))return;let at=C.lessons.findIndex(l=>(l.key||C.id+'.'+l.id)===T.after);
+  at=at<0?C.lessons.length:at+1;while(C.lessons[at]&&C.lessons[at].tr)at++;T.les.tr=1;C.lessons.splice(at,0,T.les)});
 /* ---------- course index ---------- */
 const STEPS={};const ALLLES=[];
 COURSE.forEach((L,li)=>{L.li=li;L.lessons.forEach((les,lj)=>{les.li=li;les.lj=lj;les.key=les.key||L.id+'.'+les.id;ALLLES.push(les);
@@ -766,13 +850,139 @@ COURSE.forEach((L,li)=>{L.li=li;L.lessons.forEach((les,lj)=>{les.li=li;les.lj=lj
   (L.test||[]).forEach((s,k)=>{s.id=L.id+'.T.'+k;s.les=s.of?((L.lessons.find(l=>l.id===s.of)||{}).key||L.id+'.'+s.of):L.id+'.test';s.li=li;STEPS[s.id]=s})});
 for(const id in LINES){const s=STEPS[id];if(s)Object.assign(s,LINES[id])}
 const lesByKey=k=>ALLLES.find(l=>l.key===k);
+/* drill pools: har baar naye sawaal, review queue ke liye STEPS mein bhi */
+TRAIN.forEach(T=>(T.les.pool||[]).forEach((s,k)=>{s.id=T.les.key+'.p'+k;s.les=T.les.key;s.li=T.les.li;STEPS[s.id]=s}));
+function drillQuiz(les){return shuffle(les.pool).slice(0,les.qn||10).map(s=>Object.assign({},s))}
 const graded=s=>['quiz','move','reach','tap'].includes(s.t);
-function levelUnlocked(li){return li===0||li<=PR.placed||PR.tests[COURSE[li-1].id]>=70||COURSE[li].lessons.some(l=>PR.done[l.key])}
-function lessonUnlocked(les){if(!levelUnlocked(les.li))return false;if(les.lj===0||les.li<PR.placed)return true;const prev=COURSE[les.li].lessons[les.lj-1];return!!PR.done[prev.key]||!!PR.done[les.key]}
+/* Settings > "Unlock all stages" (main app, mindseye.chess.v1 .set.unlockAll). EK hi jagah: har taala/gate pehle unlockAll() poochhe.
+   Naya gate banao to: if(unlockAll()) khula. Road/Lichess pages build.js se yahi function paate hain. */
+let UA_V=null,UA_T=0;
+function unlockAll(){if(/[?&]unlock=1(&|$)/.test(location.search))return true;const n=Date.now();if(UA_V===null||n-UA_T>1000){UA_T=n;try{const j=JSON.parse(localStorage.getItem('mindseye.chess.v1')||'null');UA_V=!!(j&&j.set&&j.set.unlockAll)}catch(e){UA_V=false}}return UA_V}
+window.unlockAll=unlockAll;window.addEventListener('storage',e=>{if(!e.key||e.key==='mindseye.chess.v1')UA_V=null});
+function levelUnlocked(li){return unlockAll()||li===0||li<=PR.placed||PR.tests[COURSE[li-1].id]>=70||COURSE[li].lessons.some(l=>PR.done[l.key])}
+function lessonUnlocked(les){if(unlockAll())return true;if(!levelUnlocked(les.li))return false;if(les.lj===0||les.li<PR.placed)return true;const prev=COURSE[les.li].lessons[les.lj-1];return!!PR.done[prev.key]||!!PR.done[les.key]}
 function nextLesson(){for(const L of COURSE){if(L.li<PR.placed)continue;for(const les of L.lessons)if(!PR.done[les.key])return{les};if(!(PR.tests[L.id]>=70))return{test:L}}return null}
 function weakTopics(){return Object.entries(PR.stat).map(([k,s])=>({k,s,n:s.ok+s.bad,acc:s.ok/Math.max(1,s.ok+s.bad)})).filter(x=>x.n>=3&&x.acc<0.7).sort((a,b)=>a.acc-b.acc)}
-function dueReviews(){const d=dayNum();return Object.entries(PR.rev).filter(([id,r])=>r.due<=d&&STEPS[id]).map(([id])=>STEPS[id])}
+function dueReviews(){return srsDue()}
 const lesName=k=>{const l=lesByKey(k);if(l)return l.title;const L=COURSE.find(L=>L.id+'.test'===k);return L?L.title+' test':k};
+
+/* ---------- spaced review: yaad pakka karne ka system ----------
+   PR.srs[id]={box,due,n,lapses,last,s?}. Har graded cheez (sahi bhi) yahan aati hai, lesson ke "yaad" points bhi.
+   Gaps 1,3,7,21,60,120 din. Galat = phir se kal. 120 din wala bhi sahi = pakka (phir saal mein ek baar).
+   Endgame "khel ke dikhao" positions: 7,14,30,60,120,180 din (hafte, phir mahine).
+   Koi bhi naya section (jaise calculation) jud sakta hai: step ko unique id do aur grade(step,ok) bulao.
+   STEPS mein na ho to step ki copy yahin save hoti hai. Ya SRS.register('prefix.',id=>step). */
+const SRS_GAPS=[1,3,7,21,60,120],SRS_PLAY=[7,14,30,60,120,180];
+const SRS_SRC={};const SRS={register(p,fn){SRS_SRC[p]=fn}};
+const srsGaps=s=>s&&s.t==='play'?SRS_PLAY:SRS_GAPS;
+const SRS_KEEP=['t','h','q','md','fen','line','mate','opts','a','why','hint','flip','acc','ok','from','goal','max','lvl','moves','notes','drill','les','pos','arr','hl','txt','depth','sol','n'];
+function srsCopy(s){const o={};SRS_KEEP.forEach(k=>{if(s[k]!==undefined)o[k]=s[k]});return o}
+function srsHash(s){let x=7;for(let i=0;i<s.length;i++)x=(x*31+s.charCodeAt(i))>>>0;return x}
+function srsMastered(r){return r.box>=SRS_GAPS.length}
+/* q: 0 bhool gaya, 1 yaad tha, 2 aasaan (recall cards) */
+function srsTouch(s,ok,q){if(!s||!s.id)return;if(!PR.srs)PR.srs={};const id=s.id,d=dayNum(),G=srsGaps(s);let r=PR.srs[id];
+  if(!r){r=PR.srs[id]={box:0,due:d+(ok?G[0]:1),n:0,lapses:ok?0:1}}
+  else if(!ok){r.box=0;r.due=d+1;r.lapses=(r.lapses||0)+1}
+  else if(r.due<=d){r.box=Math.min(G.length,r.box+(q===2?2:1));r.due=d+(r.box>=G.length?365:G[r.box])}
+  r.n=(r.n||0)+1;r.last=d;
+  if(!STEPS[id.split('#')[0]]&&!/^kp\./.test(id)&&!srsSrc(id))r.s=srsCopy(s)}
+const srsSrc=id=>{for(const p in SRS_SRC)if(id.startsWith(p))return SRS_SRC[p];return null};
+/* lesson ki line se banaya sawaal (lessonQuiz wala "id#k") dobara banao */
+function lineAsk(st,k){try{const mv=st.moves.trim().split(/\s+/).map(x=>x.replace(/^\d+\.(\.\.)?/,'')).filter(Boolean);let p=parseFEN(st.fen||START_FEN);
+  for(let j=0;j<k;j++){const m=findMove(p,mv[j]);if(!m)return null;p=make(p,m)}if(!mv[k])return null;
+  const so=mv.slice(0,k).map((x,j)=>(j%2?'':(j/2+1)+'.')+x).join(' ');
+  return{t:'move',fen:fenOf(p),line:[mv[k]],q:`**${st.h||'Is line'}**: ${so} ke baad agli chaal chalo.`,why:`Sahi chaal: \`${mv[k]}\`. Ye isi lesson ki line ka hissa hai.`,hint:'Lesson mein jo line dekhi thi, use yaad karo.',les:st.les,id:st.id+'#'+k}}catch(e){return null}}
+function kpStep(id){const rest=id.slice(3),j=rest.lastIndexOf('.');const les=lesByKey(rest.slice(0,j));const t=les&&les.yaad&&les.yaad[+rest.slice(j+1)];
+  return t?{t:'recall',id,les:les.key,txt:t}:null}
+/* id se dikhane layak step */
+function srsStep(id){const r=PR.srs&&PR.srs[id];if(STEPS[id])return STEPS[id];
+  if(/^kp\./.test(id))return kpStep(id);const f=srsSrc(id);if(f){try{const s=f(id);if(s)return Object.assign({id},s)}catch(e){}}
+  if(id.includes('#')){const[b,k]=id.split('#');if(STEPS[b]&&STEPS[b].t==='line')return lineAsk(STEPS[b],+k)}
+  return r&&r.s?Object.assign({id},r.s):null}
+function srsDue(){const d=dayNum(),o=[];for(const id in PR.srs||{}){const r=PR.srs[id];if(r.due<=d)o.push([id,r])}
+  return o.sort((a,b)=>a[1].due-b[1].due||a[1].box-b[1].box).map(x=>x[0]).filter(id=>{const s=srsStep(id);return s&&s.t!=='info'})}
+/* lesson poora: uske saare sawaal + yaad points queue mein (jo pehle se nahi) */
+function srsItems(les){const o=[];(les.steps||[]).forEach(s=>{if(s.id&&(['quiz','move','reach','tap','play'].includes(s.t)||(s.t==='line'&&s.drill)))o.push(s.id)});
+  (les.yaad||[]).forEach((t,i)=>o.push('kp.'+les.key+'.'+i));return o}
+function srsEnroll(les,spread){if(!PR.srs)PR.srs={};if(!PR.srsL)PR.srsL={};const d=dayNum();
+  for(const id of srsItems(les))if(!PR.srs[id]){const s=STEPS[id];PR.srs[id]={box:0,due:d+(spread?1+srsHash(id)%14:(s&&s.t==='play'?7:1)),n:0,lapses:0}}
+  PR.srsL[les.key]=1}
+/* purane data ko naye system mein lao: pichhli galtiyan (PR.rev), pehle se kiye lessons (14 din mein phaila ke), calc thread ki galtiyan */
+function srsInit(){if(!PR.srs)PR.srs={};if(!PR.srsL)PR.srsL={};let ch=0;
+  for(const id in PR.rev||{}){if(!PR.srs[id]){const r=PR.rev[id];PR.srs[id]={box:0,due:r.due,n:1,lapses:1};ch=1}}if(PR.rev&&Object.keys(PR.rev).length){PR.rev={};ch=1}
+  for(const les of ALLLES)if(PR.done[les.key]&&!PR.srsL[les.key]){srsEnroll(les,true);ch=1}
+  try{const cm=JSON.parse(localStorage.getItem('calcMiss')||'null');if(Array.isArray(cm)&&cm.length){cm.forEach(x=>{if(x&&x.id&&x.fen&&x.line){const id=String(x.id).startsWith('calc.')?String(x.id):'calc.'+x.id;
+      srsTouch({id,t:'move',fen:x.fen,line:Array.isArray(x.line)?x.line:String(x.line).split(' '),les:'calc',q:x.q||'Calculation: sabse achhi chaal (poori line) dhundo.',why:x.why||'',depth:x.depth},false)}});localStorage.removeItem('calcMiss');ch=1}}catch(e){}
+  if(ch)save()}
+window.reviewAdd=(s,ok)=>{if(s&&s.id){srsTouch(s,!!ok);save()}};
+/* yaad ka meter */
+function srsStats(){const d=dayNum(),o={total:0,due:0,learn:0,grow:0,strong:0,pakka:0,fading:0};
+  for(const id in PR.srs||{}){const r=PR.srs[id];o.total++;if(r.due<=d)o.due++;if(r.due<d-7)o.fading++;
+    if(srsMastered(r))o.pakka++;else if(r.box>=4)o.strong++;else if(r.box>=2)o.grow++;else o.learn++}return o}
+function srsMeterHTML(){const s=srsStats();if(!s.total)return'';const pc=n=>(n/s.total*100).toFixed(1)+'%';
+  return`<div class="srsbar" aria-hidden="true"><i class="b0" style="width:${pc(s.learn)}"></i><i class="b1" style="width:${pc(s.grow)}"></i><i class="b2" style="width:${pc(s.strong)}"></i><i class="b3" style="width:${pc(s.pakka)}"></i></div>
+   <div class="srsleg small"><span><i class="b0"></i>Naya ${s.learn}</span><span><i class="b1"></i>Ban raha ${s.grow}</span><span><i class="b2"></i>Majboot ${s.strong}</span><span><i class="b3"></i>Pakka ${s.pakka}</span></div>
+   ${s.fading?`<p class="small warn" style="margin:4px 0 0">${s.fading} cheezein 7+ din se due hain: yeh dhundhli ho rahi hain. Pehle inhe karo.</p>`:''}`}
+/* board ko a-h ulta (aaina): wahi idea, nayi shakal. Sirf jab castling na ho aur text mein side/file ki baat na ho */
+const mirSq=q=>FILES[7-FILES.indexOf(q[0])]+q[1];
+const MIR_BAD=/kingside|queenside|king side|queen side|[a-h]-file|[a-h] file|castl|O-O|long diagonal|lambi diagonal|\b[a-h][1-8]-[a-h][1-8]\b/i;
+function mirFen(f){const p=f.trim().split(/\s+/);p[0]=p[0].split('/').map(r=>{let x='';for(const c of r)x+=/\d/.test(c)?'.'.repeat(+c):c;return x.split('').reverse().join('').replace(/\.+/g,m=>m.length)}).join('/');
+  if(p[2])p[2]='-';if(p[3]&&p[3]!=='-')p[3]=mirSq(p[3]);return p.join(' ')}
+const mirTxt=t=>t==null?t:String(t).replace(/(^|[^a-wyz])([a-h])([1-8])/g,(m,a,f,r)=>a+mirSq(f+r)).replace(/(^|[^a-zA-Z])([a-h])x/g,(m,a,f)=>a+FILES[7-FILES.indexOf(f)]+'x');
+function mirLine(fen,line){let a=parseFEN(fen),b=parseFEN(mirFen(fen));const o=[];
+  for(const x of line){const m=findMove(a,x);if(!m)return null;const L=legal(b);const n=L.find(y=>sn(y.f)===mirSq(sn(m.f))&&sn(y.t)===mirSq(sn(m.t))&&(y.promo||'')===(m.promo||''));if(!n)return null;o.push(san(b,n,L));a=make(a,m);b=make(b,n)}return o}
+function mirrorStep(s){if(!s.fen||!['move','play','reach'].includes(s.t))return null;const cas=(s.fen.split(/\s+/)[2]||'-');if(cas!=='-')return null;
+  if([s.q,s.why,s.hint].some(t=>t&&MIR_BAD.test(t)))return null;
+  try{const o=Object.assign({},s,{fen:mirFen(s.fen),q:mirTxt(s.q),why:mirTxt(s.why),hint:mirTxt(s.hint),hl:s.hl&&s.hl.map(mirSq),arr:s.arr&&s.arr.map(a=>[mirSq(a[0]),mirSq(a[1]),a[2]]),_mir:1});
+    if(s.from)o.from=mirSq(s.from);
+    if(s.t==='move'){o.line=mirLine(s.fen,s.line||[]);if(!o.line)return null;const st0=parseFEN(s.fen);
+      const m1=a=>{const r=mirLine(s.fen,[a]);return r?r[0]:null};if(s.ok)o.ok=s.ok.map(m1).filter(Boolean);
+      if(s.acc)o.acc=s.acc.map((arr,k)=>{let p=st0;for(let j=0;j<k;j++)p=make(p,findMove(p,s.line[j]));const pf=fenOf(p);return(arr||[]).map(x=>{const r=mirLine(pf,[x]);return r?r[0]:null}).filter(Boolean)})}
+    return o}catch(e){return null}}
+/* review ke liye step: kabhi aaina wala version, quiz mein pehle socho phir options */
+function srsVariant(s){const r=PR.srs[s.id]||{box:0};let o=Object.assign({},s);
+  if(r.box>=1&&Math.random()<.5){const m=mirrorStep(s);if(m)o=m}
+  if(o.t==='quiz'&&r.box>=1)o._think=1;if(o.t==='line'&&o.drill)o._drillNow=1;return o}
+/* aaj ka review set: purane due pehle, max 2 endgame play (lambe hote hain), mix (ek hi lesson ke lagatar nahi) */
+function srsPick(n){const ids=srsDue();const out=[];let plays=0;
+  for(const id of ids){const s=srsStep(id);if(!s)continue;if(s.t==='play'){if(plays>=2)continue;plays++}out.push(s);if(out.length>=n)break}
+  const by={};out.forEach(s=>(by[s.les]=by[s.les]||[]).push(s));const keys=shuffle(Object.keys(by));const mix=[];
+  while(mix.length<out.length)for(const k of keys)if(by[k].length)mix.push(by[k].shift());
+  return mix.map(srsVariant)}
+/* level test / mixed exam ke liye purane sawaal: kamzor aur due wale pehle */
+function oldSteps(lesKeys,n,extra){const ks=new Set(lesKeys);const d=dayNum();
+  const pool=Object.values(STEPS).filter(s=>ks.has(s.les)&&!s.free&&((s.t==='quiz'&&s.opts)||(s.t==='move'&&s.fen&&s.line&&s.line.length)||(s.t==='reach'&&s.fen))).concat(extra||[]);
+  const seen=new Set();const sc=s=>{const r=(PR.srs||{})[s.id];return(r?(r.lapses||0)*2+(r.due<=d?1:0)+(r.box<2?1:0):1)+Math.random()*2};
+  return pool.map(s=>[sc(s),s]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]).filter(s=>!seen.has(s.id)&&seen.add(s.id)).slice(0,n)}
+
+/* ---------- visualization: board chhupa ke socho ---------- */
+const VIZ_P={K:'King',Q:'Queen',R:'Rook',B:'Bishop',N:'Knight',P:'Pawn'};
+function knightDist(a,b){const q=[[a,0]],seen=new Set([a]);while(q.length){const[x,d]=q.shift();if(x===b)return d;for(const t of emptyAtt(x,'N'))if(!seen.has(t)){seen.add(t);q.push([t,d+1])}}return-1}
+function kingDist(a,b){return Math.max(Math.abs((a&7)-(b&7)),Math.abs((a>>3)-(b>>3)))}
+function numOpts(ans,lo,hi){const s=new Set([ans]);let k=0;while(s.size<4&&k++<40){const v=ans+pick([-2,-1,1,2,3]);if(v>=lo&&v<=hi)s.add(v)}const o=shuffle([...s]);return{opts:o.map(String),a:o.indexOf(ans)}}
+function posText(st){const w=[],b=[];const ord='KQRBNP';for(const U of ord)for(let i=0;i<64;i++){const p=st.b[i];if(p&&p.toUpperCase()===U)(isW(p)?w:b).push((U==='P'?'':U)+sn(i))}
+  return['**White:** '+w.join(', '),'**Black:** '+b.join(', ')]}
+let VIZ_LINES=null;
+function vizLines(){if(VIZ_LINES)return VIZ_LINES;VIZ_LINES=Object.values(STEPS).filter(s=>s.t==='line'&&s.moves&&!s.fen).map(s=>s.moves.trim().split(/\s+/).map(x=>x.replace(/^\d+\.(\.\.)?/,'')).filter(Boolean)).filter(m=>m.length>=4);return VIZ_LINES}
+function vizStep(lv){const kinds=lv<=1?['color','color','knight','king','bishop']:lv===2?['knight','bishop','line','line','color']:['line','line','blind','blind','knight'];
+  for(let tr=0;tr<20;tr++){const k=pick(kinds);
+  if(k==='color'){const s=rnd(64);return{t:'quiz',q:`Board dekhe bina: \`${sn(s)}\` kis rang ka square hai?`,opts:['Light','Dark'],a:light(s)?0:1,why:`File number + rank: even = dark, odd = light. \`${sn(s)}\` = ${FILES.indexOf(sn(s)[0])+1}+${sn(s)[1]} = ${FILES.indexOf(sn(s)[0])+1+(+sn(s)[1])}, isliye **${light(s)?'light':'dark'}**.`}}
+  if(k==='knight'){const a=rnd(64),b=rnd(64);if(a===b)continue;const d=knightDist(a,b);const o=numOpts(d,1,6);return{t:'quiz',q:`Khaali board, dimaag mein: knight \`${sn(a)}\` se \`${sn(b)}\` kam se kam kitni chaal mein?`,...o,why:`**${d}** chaal. Knight har chaal mein rang badalta hai: rang same ho to chaalein even, alag ho to odd.`}}
+  if(k==='king'){const a=rnd(64),b=rnd(64);if(a===b)continue;const d=kingDist(a,b);const o=numOpts(d,1,7);return{t:'quiz',q:`King \`${sn(a)}\` se \`${sn(b)}\` kitni chaal mein (khaali board)?`,...o,why:`King tirchha bhi chalta hai: chaalein = file ka fark aur rank ka fark, dono mein jo bada ho. Yahan **${d}**.`}}
+  if(k==='bishop'){const a=rnd(64);const t=emptyAtt(a,'B');const yes=Math.random()<.5;const b=yes?pick(t):pick(ALL.filter(x=>x!==a&&!t.includes(x)));
+    return{t:'quiz',q:`Khaali board: bishop \`${sn(a)}\` kya **ek chaal** mein \`${sn(b)}\` pahunch sakta hai?`,opts:['Haan','Nahi'],a:yes?0:1,why:yes?`Haan, dono ek hi diagonal par hain.`:(light(a)!==light(b)?`Nahi: dono alag rang ke squares hain, bishop kabhi nahi pahunchega.`:`Nahi: rang same hai par ek diagonal par nahi. Do chaal lagengi.`)}}
+  if(k==='line'){const L=vizLines();if(!L.length)continue;const mv=pick(L);const n=Math.min(mv.length,lv>=3?6+rnd(5):3+rnd(4));let st=parseFEN(START_FEN);let ok=true;
+    for(let j=0;j<n;j++){const m=findMove(st,mv[j]);if(!m){ok=false;break}st=make(st,m)}if(!ok)continue;
+    const occ=ALL.filter(i=>st.b[i]&&st.b[i].toUpperCase()!=='P'&&st.b[i]!==parseFEN(START_FEN).b[i]);if(!occ.length)continue;const s=pick(occ);
+    const nm=x=>x?(isW(x)?'White ':'Black ')+VIZ_P[x.toUpperCase()]:'Khaali';const ans=nm(st.b[s]);
+    const o=new Set([ans]);for(const c of shuffle(['White Knight','Black Knight','White Bishop','Black Bishop','White Queen','Black Queen','Khaali','White Pawn','Black Pawn']))if(o.size<4)o.add(c);const opts=shuffle([...o]);
+    const so=mv.slice(0,n).map((x,j)=>(j%2?'':(j/2+1)+'.')+x).join(' ');
+    return{t:'quiz',q:`Board chhupa hai. Shuru ki position se yeh chaalein dimaag mein chalo:\n\n**${so}**\n\nAb \`${sn(s)}\` par kya hai?`,opts,a:opts.indexOf(ans),why:`\`${sn(s)}\` par **${ans}**. Aankh band karke line chalana = calculation ki neev.`}}
+  if(k==='blind'){const pool=Object.values(STEPS).filter(s=>s.t==='move'&&s.fen&&s.line&&s.line.length===1&&!s.free);if(!pool.length)continue;const s=pick(pool);const st=parseFEN(s.fen);
+    const L=legal(st);const good=findMove(st,s.line[0]);if(!good||L.length<4)continue;const gs=san(st,good,L);
+    const others=shuffle(L.filter(m=>!(m.f===good.f&&m.t===good.t&&(m.promo||'')===(good.promo||''))&&!(s.ok||[]).some(a=>sameSan(a,san(st,m,L)))&&!mates(make(st,m)))).slice(0,3).map(m=>san(st,m,L));const opts=shuffle([gs,...others]);
+    return{t:'quiz',pos:posText(st),q:`Board nahi dikhega. Upar pieces ki list padho, position dimaag mein banao. **${st.w?'White':'Black'} ki chaal:** sabse achhi chaal kaunsi?`,opts,a:opts.indexOf(gs),why:`Sahi: \`${gs}\`. ${s.why||''}`}}}
+  return{t:'quiz',q:'`e4` kis rang ka square hai?',opts:['Light','Dark'],a:0,why:'5+4=9, odd = light.'}}
 
 /* ---------- board ---------- */
 function xy(n,p){const f=FILES.indexOf(n[0]),r=+n[1]-1;return p==='b'?[7-f+.5,r+.5]:[f+.5,7-r+.5]}
@@ -902,23 +1112,66 @@ function setCtx(c){TUT.ctx=c;if(TUT.open)drawTutor()}
 
 /* ---------- step player ---------- */
 // renderStep(step, ctx) -> element. ctx.done(ok) when finished; ctx.test = single attempt
-function renderStep(s,ctx){const el=h('div','stack step');
+/* ---------- Repeat (shared): board par jo sikhaya, use baar-baar dobara karo ----------
+   renderStep har step ko ek wrapped ctx deta hai:
+   ctx.done(ok) sirf PEHLI baar score/progress mein jaata hai. Uske baad sab "practice" hai: score, XP, spaced review par koi asar nahi.
+   ctx.grade(...) / ctx.xp(n): grade()/addXP() jaise, par done ke baad (ya practice round mein) kuch nahi karte.
+   Board steps (play, guess, reach, tap, ya koi bhi step jisme s.repeat:true) ko done ke baad apne aap "🔁 Repeat" milta hai.
+   line aur move ka apna Repeat panel hai (replay + speed, practice ladder). s.repeat:false = repeat band. Test/quiz mein repeat nahi dikhta. */
+const RPT_GEN={play:'🔁 Phir se khelo',guess:'🔁 Game dobara khelo',reach:'🔁 Dobara karo',tap:'🔁 Dobara karo'},RPT_OWN={line:1,move:1};
+const RPT_SPD=[['🐢 Dheere',1800],['Normal',1000],['⚡ Tez',500]];
+function rptSpd(v){try{if(v!=null)localStorage.setItem('c64.rptspd',v);const v0=localStorage.getItem('c64.rptspd'),x=v0==null?1:+v0;return x>=0&&x<3?x:1}catch(e){return 1}}
+const rptMs=()=>RPT_SPD[rptSpd()][1];
+function rptMem(key,upd){let a={};try{a=JSON.parse(localStorage.getItem('c64.rpt')||'{}')||{}}catch(e){}if(!key)return{};const r=a[key]||{n:0,ok:{}};
+  if(upd){upd(r);a[key]=r;try{localStorage.setItem('c64.rpt',JSON.stringify(a))}catch(e){}}return r}
+function rptKey(s){if(s.id)return s.id;let x=0;for(const c of(s.t+'|'+(s.fen||'')+'|'+(s.moves||(s.line||[]).join(' '))))x=(x*31+c.charCodeAt(0))|0;return'h'+(x>>>0).toString(36)}
+function rptSpeedRow(){const r=h('div','rspd');r.appendChild(h('small','muted','Speed:'));const bs=RPT_SPD.map(([t],k)=>{const b=h('button','btn small'+(rptSpd()===k?' on':''),t);b.type='button';b.onclick=()=>{rptSpd(k);bs.forEach((x,j)=>x.classList.toggle('on',j===k))};r.appendChild(b);return b});return r}
+/* panel: el ke andar ek hi .rpt card; dobara bulao to wahi update hota hai */
+function rptPanel(el,o){let c=el.querySelector(':scope > .rpt');if(!c){c=h('div','card rpt');el.appendChild(c)}c.innerHTML='';
+  c.appendChild(h('div','rhead',`<b>🔁 Repeat karo</b><small class="muted">${o.sub||'Jitni baar chaho. Score par koi asar nahi.'}</small>`));
+  if(o.buttons&&o.buttons.length){const bx=h('div','rbtns');o.buttons.forEach(([t,fn,pri])=>{const b=h('button','btn'+(pri?' primary':''),t);b.type='button';b.onclick=fn;bx.appendChild(b)});c.appendChild(bx)}
+  if(o.ladder)c.appendChild(o.ladder);if(o.speed)c.appendChild(rptSpeedRow());if(o.stat)c.appendChild(h('p','rstat muted',o.stat));return c}
+function renderStep(s,ctx){const el=h('div','stack step');const outer=ctx,rep=ctx.rep||0;let fired=rep>0;
+  ctx=Object.assign({},ctx,{rep,over:()=>fired,grade:(...a)=>{if(!fired)grade(...a)},xp:n=>{if(!fired)addXP(n)},
+    done:ok=>{const first=!fired;fired=true;if(first&&!rep&&outer.done)outer.done(ok);rptGen()}});
+  function rptGen(){if(outer.test||s.repeat===false||RPT_OWN[s.t]||!(RPT_GEN[s.t]||s.repeat))return;
+    rptPanel(el,{sub:rep?`Practice round ${rep} · score par asar nahi`:'Jitni baar chaho. Score par koi asar nahi.',buttons:[[RPT_GEN[s.t]||'🔁 Dobara karo',()=>{const n2=renderStep(s,Object.assign({},outer,{rep:rep+1}));el.replaceWith(n2);n2.scrollIntoView({behavior:'smooth',block:'start'})},true]]})}
   const base={where:ctx.where||'Lesson',lesson:ctx.lessonTitle,text:s.md||s.q,fen:s.fen,why:s.why,hint:s.hint};setCtx(base);
   if(s.h)el.appendChild(h('h2','',inl(s.h)));
-  ({info:stInfo,quiz:stQuiz,move:stMove,reach:stReach,tap:stTap,line:stLine,play:stPlay})[s.t](s,el,ctx,base);
+  if(rep)el.appendChild(h('span','chip rptchip',`🔁 Practice round ${rep} · score par asar nahi`));
+  ({info:stInfo,quiz:stQuiz,move:stMove,reach:stReach,tap:stTap,line:stLine,play:stPlay,recall:stRecall,pzset:stPz,guess:stGuess,myrev:stMyRev})[s.t](s,el,ctx,base);
   return el}
-function fb(el,ok,title,body){let f=el.querySelector('.fb');if(!f){f=h('div','fb');el.appendChild(f)}f.className='fb '+(ok?'ok':'no');f.innerHTML=`<h3>${title}</h3>${body?md(body):''}`;return f}
-function stInfo(s,el,ctx){if(s.fen||s.pieces){const bh=h('div');el.appendChild(bh);Board(bh,{st:s.fen?parseFEN(s.fen):null,pieces:s.pieces,hl:s.hl,arr:s.arr,persp:s.flip?'b':'w',marks:s.marks})}
+function fb(el,ok,title,body){let f=el.querySelector('.fb');if(!f){f=h('div','fb');const rp=el.querySelector(':scope > .rpt');rp?el.insertBefore(f,rp):el.appendChild(f)}f.className='fb '+(ok?'ok':'no');f.innerHTML=`<h3>${title}</h3>${body?md(body):''}`;return f}
+/* theory slide ka board: 👁 button se chhupao / wapas dikhao */
+const EYE_ON='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>',
+  EYE_OFF='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.8 10.8 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.5 6.6C3.7 8.4 2 12 2 12s3.6 7 10 7c1.9 0 3.5-.6 4.9-1.4"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+function eyeBoard(el,bh){const row=h('div','eyerow');const b=h('button','btn small eyebtn');row.appendChild(b);el.insertBefore(row,bh);
+  const set=open=>{bh.hidden=!open;b.innerHTML=(open?EYE_ON:EYE_OFF)+`<span>${open?'Board chhupao':'Board dikhao'}</span>`;b.setAttribute('aria-expanded',open?'true':'false')};
+  b.onclick=()=>set(bh.hidden);set(true)}
+function stInfo(s,el,ctx){if(s.fen||s.pieces){const bh=h('div');el.appendChild(bh);eyeBoard(el,bh);Board(bh,{st:s.fen?parseFEN(s.fen):null,pieces:s.pieces,hl:s.hl,arr:s.arr,persp:s.flip?'b':'w',marks:s.marks})}
   el.appendChild(h('div','tut',md(s.md)));ctx.done(null)}
 function stQuiz(s,el,ctx,base){if(s.fen){const bh=h('div');el.appendChild(bh);Board(bh,{st:parseFEN(s.fen),hl:s.hl,arr:s.arr,persp:s.flip?'b':'w'})}
   if(s.pos)el.appendChild(h('div','pos',s.pos.map(l=>`<div>${inl(l)}</div>`).join('')));
-  el.appendChild(h('p','prompt',inl(s.q)));const ch=h('div','choices'+(s.opts.some(o=>o.length>18)?' one':''));el.appendChild(ch);let first=true,fin=false;
+  el.appendChild(h('p','prompt',s.q.includes('\n')?md(s.q):inl(s.q)));const ch=h('div','choices'+(s.opts.some(o=>o.length>18)?' one':''));el.appendChild(ch);let first=true,fin=false;
+  if(s._think){ch.hidden=true;const tb=h('div','card think stack');tb.innerHTML=`<p class="small" style="margin:0">🧠 Pehle <b>bina options</b> ke jawab socho (ya bolo). Phir options kholo.</p>`;const ob=h('button','btn primary block','Soch liya, options dikhao ›');tb.appendChild(ob);el.insertBefore(tb,ch);ob.onclick=()=>{tb.remove();ch.hidden=false}}
   const ord=s.opts.map((_,i)=>i);for(let k=ord.length-1;k>0;k--){const j=Math.floor(Math.random()*(k+1));[ord[k],ord[j]]=[ord[j],ord[k]]}
   const btnOf=[];ord.forEach(i=>{const o=s.opts[i];const b=h('button','choice',inl(o));ch.appendChild(b);btnOf[i]=b;b.onclick=()=>{if(fin)return;
     if(i===s.a){b.classList.add('good');fin=true;fb(el,true,first?'Sahi! ✓':'Ab sahi ✓',s.why);if(first)addXP(10);grade(s,first);ctx.done(first)}
     else{b.classList.add('bad');setCtx(Object.assign({},base,{tried:o,answer:s.opts[s.a]}));
       if(ctx.test){fin=true;btnOf[s.a].classList.add('good');fb(el,false,'Galat',`Sahi jawab: **${s.opts[s.a]}**\n\n${s.why||''}`);grade(s,false);ctx.done(false)}
       else{first=false;fb(el,false,'Nahi, dobara socho',s.hint||'')}}}})}
+/* yaad point ka recall card: pehle khud socho, phir dikhao, phir khud ko rate karo */
+function kpCue(t){const i=t.indexOf(': ');if(i>3&&i<70)return[t.slice(0,i+1),t.slice(i+2)];const e=t.indexOf(' = ');if(e>2&&e<60)return[t.slice(0,e)+' =',t.slice(e+3)];
+  const w=t.split(' ');let k=Math.max(2,Math.ceil(w.length*.35));const odd=x=>((x.match(/\*\*/g)||[]).length%2)||((x.match(/`/g)||[]).length%2);while(k<w.length-1&&odd(w.slice(0,k).join(' ')))k++;return[w.slice(0,k).join(' '),w.slice(k).join(' ')]}
+function stRecall(s,el,ctx){const[a,b]=kpCue(s.txt);const L=lesByKey(s.les);
+  el.appendChild(h('p','eyebrow','🧠 Yaad karo'+(L&&ctx.where!=='Spaced review'?' · '+esc(L.title):'')));
+  el.appendChild(h('p','prompt','Is point ko poora karo. <b>Pehle khud socho ya bol ke batao</b>, phir dikhao.'));
+  const card=h('div','card recall');card.innerHTML=`<p class="rcue">${inl(a)} <span class="blank">…?</span></p>`;el.appendChild(card);
+  const sb=h('button','btn primary block','Jawab dikhao');el.appendChild(sb);
+  sb.onclick=()=>{sb.remove();card.innerHTML=`<p class="rcue">${inl(a)} <b class="rans">${inl(b)}</b></p>`;
+    const row=h('div','rrate');row.innerHTML='<p class="small muted" style="grid-column:1/-1;margin:0">Kitna yaad tha? Imaandari se:</p>';
+    [['😕','Bhool gaya',0],['🙂','Yaad tha',1],['😎','Aasaan',2]].forEach(([e,t,q])=>{const bt=h('button','btn',`<span>${e}</span>${t}`);bt.onclick=()=>{row.querySelectorAll('button').forEach(x=>x.disabled=true);bt.classList.add('on');
+      grade(s,q>0,q);fb(el,q>0,q===0?'Koi baat nahi: kal phir aayega':q===2?'Badhiya! Agla gap lamba':'Shabaash ✓',q===0&&L?'Lesson notes mein ek baar padh lo.':'');ctx.done(q>0)};row.appendChild(bt)});el.appendChild(row)}}
 /* puzzle: find the move(s) */
 function stMove(s,el,ctx,base){const st0=parseFEN(s.fen);let st=st0;const side=st0.w?'w':'b';
   const line=s.line||[];const nUser=Math.ceil(line.length/2);let ply=0,first=true,fin=false,tried=[];
@@ -931,13 +1184,18 @@ function stMove(s,el,ctx,base){const st0=parseFEN(s.fen);let st=st0;const side=s
   if(!ctx.test){bar.append(hintB,showB,resetB)}
   hintB.onclick=()=>{const f=line[ply]?findMove(st,line[ply]):null;if(f){B.marks={[sn(f.f)]:'ring'};B.draw()}fb(el,true,'Hint',s.hint||'Jo piece ring mein hai, usse chalo.');first=false};
   showB.onclick=()=>{first=false;autoplay()};
-  resetB.onclick=()=>{st=st0;ply=0;fin=false;B.last=null;B.clear();B.lock=false;B.set({st});const f=el.querySelector('.fb');if(f)f.remove()};
-  function autoplay(){B.lock=true;const go=()=>{if(ply>=line.length){finish(false,true);return}const m=findMove(st,line[ply]);B.last=[sn(m.f),sn(m.t)];st=make(st,m);ply++;B.set({st});setTimeout(go,650)};go()}
+  let G=0;resetB.onclick=()=>{G++;st=st0;ply=0;fin=false;B.last=null;B.clear();B.lock=false;B.set({st});const f=el.querySelector('.fb');if(f)f.remove()};
+  function autoplay(ms,then){B.lock=true;const g=G;const go=()=>{if(g!==G)return;if(ply>=line.length){then?then():finish(false,true);return}const m=findMove(st,line[ply]);if(!m){then&&then();return}B.last=[sn(m.f),sn(m.t)];st=make(st,m);ply++;B.set({st});setTimeout(go,ms||650)};go()}
   function finish(ok,shown){fin=true;B.lock=true;
-    if(shown){fb(el,true,'Jawab: '+line.filter((_,i)=>i%2===0).join(', '),s.why);grade(s,false);ctx.done(false);return}
-    fb(el,true,(first?'Shabaash! ✓ ':'Ho gaya ✓ ')+(s.mate?'Checkmate!':''),s.why);if(first)addXP(15);grade(s,first);ctx.done(first)}
+    if(shown){fb(el,true,'Jawab: '+line.filter((_,i)=>i%2===0).join(', '),s.why);ctx.grade(s,false);ctx.done(false);panel();return}
+    fb(el,true,(first?'Shabaash! ✓ ':'Ho gaya ✓ ')+(s.mate?'Checkmate!':''),s.why);if(first)ctx.xp(15);ctx.grade(s,first);ctx.done(first);panel()}
+  /* Repeat: hal dobara dekho (speed ke saath) ya khud dobara karo. Pehli koshish hi score mein ginti hai. */
+  function panel(){if(ctx.test||s.repeat===false||!line.length)return;
+    rptPanel(el,{sub:'Hal yaad karo. Score par koi asar nahi.',speed:true,buttons:[
+      ['▶ Hal dobara dekho',()=>{resetB.onclick();B.lock=true;setTimeout(()=>autoplay(rptMs(),()=>{fin=true;B.lock=true}),rptMs()/2)}],
+      ['🔁 Khud dobara karo',()=>{resetB.onclick();first=true;tried=[];el.scrollIntoView({behavior:'smooth',block:'start'})},true]]})}
   function wrong(m,msg){tried.push(sanOf(st,m));setCtx(Object.assign({},base,{fen:fenOf(st),tried:tried.join(', '),answer:line.join(' ')}));
-    if(ctx.test){B.lock=true;fin=true;fb(el,false,'Galat',`Tumne **${tried[tried.length-1]}** khela. Sahi: **${line.filter((_,i)=>i%2===0).join(', ')}**\n\n${s.why||''}`);grade(s,false);ctx.done(false);return}
+    if(ctx.test){B.lock=true;fin=true;fb(el,false,'Galat',`Tumne **${tried[tried.length-1]}** khela. Sahi: **${line.filter((_,i)=>i%2===0).join(', ')}**\n\n${s.why||''}`);ctx.grade(s,false);ctx.done(false);return}
     first=false;fb(el,false,msg||'Yeh chaal nahi. Dobara try karo.',s.hint?('Hint: '+s.hint):'');B.clear();B.draw()}
   function onMove(m){if(fin)return;const mySan=sanOf(st,m),exp=line[ply];const remaining=nUser-Math.floor(ply/2);
     let ok=exp&&sameSan(mySan,exp),dyn=false;
@@ -952,6 +1210,105 @@ function stMove(s,el,ctx,base){const st0=parseFEN(s.fen);let st=st0;const side=s
       const rs=sanOf(st,r);B.lock=true;setTimeout(()=>{B.last=[sn(r.f),sn(r.t)];st=make(st,r);ply++;B.lock=false;B.set({st});fb(el,true,'Achha! Ab mate do',`Opponent ne **${rs}** khela.`)},500);return}
     B.lock=true;setTimeout(()=>{const r=findMove(st,line[ply]);B.last=[sn(r.f),sn(r.t)];st=make(st,r);ply++;B.lock=false;B.set({st});
       fb(el,true,'Sahi! Aage badho',`Opponent: **${line[ply-1]}**. Ab tumhari chaal.`)},550)}}
+/* ---------- puzzle sets aur puzzle rush (packs/road ke Lichess puzzles, sirf sikhaye hue themes) ----------
+   s: {t:'pzset', mode:'set'|'rush', lo, hi, th:[koi ek theme zaroor], al:[sirf yeh themes allowed], n, need, secs, inc, lives, q} */
+const TPZ={idx:null,bank:{},got:{}},TPZ_GEN=['middle','opening','long','endgame','sac','short','veryLong','advantage','crushing','equality','master','masterVsMaster','superGM','oneMove'];
+const TNAME2={fork:'Fork',pin:'Pin',skewer:'Skewer',disc:'Discovered attack',mate1:'Mate in 1',mate2:'Mate in 2',mate3:'Lamba mate',backrank:'Back-rank',hanging:'Free piece',defence:'Defence',quiet:'Quiet move',zwischen:'Zwischenzug',deflect:'Deflection',attract:'Decoy',remdef:'Defender hatao',trapped:'Trapped piece',kingatk:'King attack',matepat:'Mate pattern',pawnend:'Pawn endgame',rookend:'Rook endgame',promotion:'Promotion',pawnadv:'Pawn push',sac:'Sacrifice',xray:'X-ray',clearance:'Clearance',interfere:'Interference',dblchk:'Double check'};
+async function tpzLoad(lo,hi,want,okF){if(!TPZ.idx)TPZ.idx=await (await fetch('packs/road/index.json')).json();const out=[],seen=new Set();
+  const bands=shuffle(Object.keys(TPZ.idx.bands).map(Number).filter(b=>b+100>lo&&b<hi&&TPZ.idx.bands[b]>0));
+  for(let round=0;round<4&&out.length<want;round++)for(const b of bands){const k=(round+rnd(TPZ.idx.bands[b]))%TPZ.idx.bands[b],key=b+'_'+k;
+    if(!TPZ.got[key]){TPZ.got[key]=1;try{const a=await (await fetch(`packs/road/b${b}_${k}.json`)).json();(TPZ.bank[b]=TPZ.bank[b]||[]).push(...a)}catch(e){TPZ.got[key]=0}}
+    for(const p of shuffle(TPZ.bank[b]||[]))if(!seen.has(p[0])&&p[3]>=lo&&p[3]<hi&&okF(p)){seen.add(p[0]);out.push(p);if(out.length>=want)break}if(out.length>=want)break}
+  return shuffle(out)}
+function tpzStep(p,rush,les){const th=p[4].split(',').filter(Boolean);const mate=th.find(x=>/^mate\d/.test(x));const line=p[2].split(' ');
+  return{t:'move',fen:p[1],line:rush?line.slice(0,1):line,mate:mate&&(!rush||mate==='mate1')?1:0,id:'pz.'+p[0],les,q:'',why:`Lichess puzzle ${p[0]} · rating ${p[3]} · ${th.map(x=>TNAME2[x]||x).join(', ')}`+(rush&&line.length>1?`\n\nPoori line: \`${line.join(' ')}\``:''),hint:'Pehle checks, captures aur threats.'}}
+function stPz(s,el,ctx){const T=!!ctx.test,rush=s.mode==='rush';el.appendChild(h('p','prompt',inl(s.q)));
+  const info=h('div','row');el.appendChild(info);const box=h('div');el.appendChild(box);const ctrl=h('div','stack');el.appendChild(ctrl);
+  let list=[],i=0,ok=0,bad=0,left=s.secs||0,timer=null,fin=false;const al=new Set((s.al||[]).concat(TPZ_GEN));
+  const okF=p=>{const t=p[4].split(',').filter(Boolean);return(!s.th||t.some(x=>s.th.includes(x)))&&t.every(x=>al.has(x))};
+  const fmt=x=>Math.floor(x/60)+':'+String(Math.max(0,x)%60).padStart(2,'0');
+  const chips=()=>{info.innerHTML=`<span class="chip">✓ ${ok} / ${s.need}</span>`+(rush?`<span class="chip">⏱ ${fmt(left)}</span>`:`<span class="chip">Puzzle ${Math.min(i,s.n)}/${s.n}</span>`)+(s.lives?`<span class="chip">❤ ${Math.max(0,s.lives-bad)}</span>`:'')+(T?'<span class="chip">Test</span>':'')};
+  function done(){if(fin)return;fin=true;clearInterval(timer);const pass=ok>=s.need;box.innerHTML='';
+    fb(el,pass,pass?`Pass! ${ok} sahi ✓`:`${ok} sahi, ${s.need} chahiye`,pass?'Bahut badhiya. Yeh speed aur accuracy game mein kaam aayegi.':(T?'Galat puzzles review mein chale gaye.':'**↺ Naya set** dabao aur dobara try karo. Har baar naye puzzles aate hain.'));
+    grade(s,pass);if(pass){addXP(20);ctx.done(true)}else if(T)ctx.done(false);else{const rb=h('button','btn primary block','↺ Naya set');ctrl.innerHTML='';ctrl.appendChild(rb);rb.onclick=()=>{const f=el.querySelector('.fb');if(f)f.remove();begin()}}}
+  function next(){if(fin)return;if(!el.isConnected){clearInterval(timer);return}
+    if((!rush&&i>=s.n)||(rush&&left<=0)||(s.lives&&bad>=s.lives)||i>=list.length||(!rush&&ok+(s.n-i)<s.need))return done();
+    const st=tpzStep(list[i++],rush,s.les);chips();box.innerHTML='';ctrl.innerHTML='';
+    box.appendChild(renderStep(st,{test:true,where:'Drill',lessonTitle:ctx.lessonTitle,done:r=>{r?ok++:bad++;chips();
+      if(rush){if(s.inc&&r)left+=s.inc;setTimeout(next,r?300:1100)}else{const nb=h('button','btn block',i>=s.n?'Result ›':'Agla puzzle ›');ctrl.innerHTML='';ctrl.appendChild(nb);nb.onclick=next}}}))}
+  function begin(){fin=false;i=0;ok=0;bad=0;left=s.secs||0;box.innerHTML='<p class="muted">Puzzles aa rahe hain…</p>';ctrl.innerHTML='';
+    tpzLoad(s.lo,s.hi,rush?80:s.n+5,okF).then(L=>{list=L;if(!list.length){box.innerHTML='<p class="warn">Puzzles load nahi hue (internet?). Thodi der baad try karo.</p>';return}
+      if(rush){box.innerHTML='';const go=h('button','btn primary block',`▶ Shuru karo (${fmt(left)})`);ctrl.appendChild(go);chips();go.onclick=()=>{ctrl.innerHTML='';timer=setInterval(()=>{if(!el.isConnected){clearInterval(timer);return}left--;chips();if(left<=0)done()},1000);next()}}
+      else next()},()=>{box.innerHTML='<p class="warn">Puzzles load nahi hue (internet?).</p>'})}
+  chips();begin()}
+/* ---------- guess the move: s={t:'guess',fen?,moves,me:'w'|'b',from,to,mode:'exact'|'sf',sc:{ply:{san:pts}},need:%,game} ----------
+   exact: game wali chaal = 1 point. sf: game wali chaal 10, Stockfish (pehle se nikala) ke hisaab se achhi chaal 8/4 points. */
+function stGuess(s,el,ctx){const T=!!ctx.test;const mv=s.moves.split(' ');const meW=s.me!=='b';
+  const top=h('div','row');el.appendChild(top);el.appendChild(h('p','prompt',inl(s.q||`Tum **${meW?'White':'Black'}** ho. Har chaal par socho: master/engine ne kya khela hoga?`)));
+  const bh=h('div');el.appendChild(bh);const msg=h('div','tut');el.appendChild(msg);const log=h('p','muted small');el.appendChild(log);const ctrl=h('div','stack');el.appendChild(ctrl);
+  let st,ply,got,max,fin;const B=Board(bh,{st:parseFEN(s.fen||START_FEN),side:meW?'w':'b',persp:meW?'w':'b',onMove});
+  const mine=k=>{let x=parseFEN(s.fen||START_FEN).w;return(k%2===0)===(x===meW)};
+  const gm=h('p','small muted',esc(s.game||'Guess the move'));el.insertBefore(gm,top);
+  const chips=()=>{top.innerHTML=`<span class="chip">Points ${got}/${max}</span><span class="chip">Chahiye ${s.need}%</span>`};
+  function adv(){/* play forward until it is my turn or the end */
+    while(ply<s.to&&ply<mv.length&&!mine(ply)){const m=findMove(st,mv[ply]);if(!m)break;B.last=[sn(m.f),sn(m.t)];st=make(st,m);ply++}
+    B.set({st});log.innerHTML='Game: '+mv.slice(0,ply).map((x,k)=>(k%2===0?(Math.floor(k/2)+1)+'. ':'')+esc(x)).join(' ');
+    if(ply>=s.to||ply>=mv.length)return finish();B.lock=false;chips()}
+  function finish(){fin=true;B.lock=true;const pct=max?Math.round(got/max*100):0;const ok=pct>=s.need;chips();
+    fb(el,ok,ok?`${pct}%: pass ✓`:`${pct}%: ${s.need}% chahiye`,ok?'Badhiya! Tum master ki tarah soch rahe ho.':(T?'Agli baar har chaal par plan aur forcing chaalein dono socho.':'**↺ Dobara** dabao. Har chaal se pehle socho: plan kya hai, kaunsi chaal sabse forcing hai?'));
+    ctx.grade(s,ok);if(ok){ctx.xp(20);ctx.done(true)}else if(T)ctx.done(false);else{const rb=h('button','btn primary block','↺ Dobara');ctrl.innerHTML='';ctrl.appendChild(rb);rb.onclick=()=>{const f=el.querySelector('.fb');if(f)f.remove();ctrl.innerHTML='';begin()}}}
+  function onMove(m){if(fin||B.lock)return;const my=sanOf(st,m),real=mv[ply];let pts,full;
+    if(s.mode==='sf'){const t=(s.sc&&s.sc[ply])||{};full=10;pts=sameSan(my,real)?10:(Object.entries(t).find(([k])=>sameSan(k,my))||[0,0])[1]}else{full=1;pts=sameSan(my,real)?1:0}
+    got+=pts;max+=full;B.lock=true;
+    msg.innerHTML=md(sameSan(my,real)?`✓ **${my}**: bilkul game wali chaal! (+${pts})`:`Tumne **${my}** socha${pts?` (achhi chaal, +${pts})`:''}. Game mein: **${real}**.`);
+    const r=findMove(st,real);B.last=[sn(r.f),sn(r.t)];st=make(st,r);ply++;B.set({st});setTimeout(adv,sameSan(my,real)?350:900)}
+  function begin(){st=parseFEN(s.fen||START_FEN);ply=0;got=0;max=0;fin=false;msg.innerHTML='';
+    while(ply<s.from){const m=findMove(st,mv[ply]);if(!m)break;st=make(st,m);ply++}adv()}
+  begin()}
+/* ---------- apne games ka review: galti -> card (spaced review queue mein) ----------
+   s={t:'myrev',lvl:1|2|3|4}. 1: sirf blunders. 2: mistakes bhi + CCT tag. 3: pehle khud galtiyan chuno, phir engine + category. 4 (GM): inaccuracies bhi, 5 cards tak. */
+function pgnMoves(t){return t.replace(/\[[^\]]*\]/g,'').replace(/\{[^}]*\}/g,'').replace(/\([^)]*\)/g,'').replace(/\$\d+/g,'').replace(/\d+\.(\.\.)?/g,' ').replace(/(1-0|0-1|1\/2-1\/2|\*)\s*$/,'').trim().split(/\s+/).filter(Boolean)}
+function stMyRev(s,el,ctx){const lv=s.lvl||1;const box=h('div','stack');el.appendChild(box);PR.mrev=PR.mrev||{};PR.mtag=PR.mtag||{};
+  const TAGS=lv>=3?['Tactic miss hua','Blunder (piece/mate latka)','Time ki kami','Galat plan','Endgame technique']:['Check miss hua','Capture miss hua','Threat (dhamki) miss hui','Mera piece latak gaya'];
+  let road={};try{road=JSON.parse(localStorage.getItem('mindseye.road.games')||'{}')||{}}catch(e){}
+  const games=Object.values(road).filter(g=>g&&g.moves&&g.res!=='live').sort((a,b)=>(a.res==='loss'?0:1)-(b.res==='loss'?0:1)||b.at-a.at).slice(0,8);
+  function pick(){box.innerHTML='';box.appendChild(h('div','tut',md(`**Apna game chuno.** Haare hue game sabse zyada sikhate hain. Engine ${lv===1?'**blunders**':lv>=4?'**blunders, mistakes aur inaccuracies**':'**blunders aur mistakes**'} dhundega, aur har galti ek **card** banegi jo review mein dobara aayegi.`)));
+    if(games.length){box.appendChild(h('b','','Tumhare Lichess games (Road se):'));games.forEach(g=>{const b=h('button','btn block',`${g.res==='loss'?'❌':g.res==='win'?'✅':'½'} vs ${esc(g.opp)} · ${g.color==='w'?'White':'Black'}${PR.mrev[g.id]?' · reviewed':''}`);b.onclick=()=>start(g.moves.split(' '),g.color,g.id,g.fen);box.appendChild(b)})}
+    box.appendChild(h('b','','Ya PGN paste karo (Lichess/Chess.com se "Copy PGN"):'));const ta=h('textarea','');ta.rows=5;ta.style.width='100%';ta.placeholder='1. e4 e5 2. Nf3 ...';box.appendChild(ta);
+    const row=h('div','row');const bw=h('button','btn primary','Main White tha'),bb=h('button','btn primary','Main Black tha');row.append(bw,bb);box.appendChild(row);const err=h('p','warn');box.appendChild(err);
+    const go=c=>{const mv=pgnMoves(ta.value);let st=parseFEN(START_FEN),ok=0;for(const x of mv){const m=findMove(st,x);if(!m)break;st=make(st,m);ok++}
+      if(ok<10){err.textContent=ok?`Sirf ${ok} chaalein padhi gayi. Poora PGN paste karo.`:'PGN samajh nahi aaya. Lichess par game kholo → Share → PGN copy.';return}
+      let hsh=0;for(const ch of mv.join(' '))hsh=(hsh*31+ch.charCodeAt(0))|0;start(mv.slice(0,ok),c,'p'+(hsh>>>0).toString(36))};bw.onclick=()=>go('w');bb.onclick=()=>go('b')}
+  async function start(mv,color,gid,fen0){let marked=new Set();
+    if(lv>=3){await new Promise(res=>{box.innerHTML='';box.appendChild(h('div','tut',md('**Pehle khud** (analysis ka rule): apni woh chaalein tap karo jo tumhe lagti hain galat thi (3 tak). Phir engine se milayenge.')));
+      const wrap=h('div','row');wrap.style.flexWrap='wrap';let st=parseFEN(fen0||START_FEN);mv.forEach((x,k)=>{const mine=(st.w?'w':'b')===color;const n=Math.floor(k/2)+1;
+        if(mine){const b=h('button','btn small',`${n}${color==='w'?'.':'…'} ${esc(x)}`);b.onclick=()=>{if(marked.has(k)){marked.delete(k);b.classList.remove('primary')}else if(marked.size<3){marked.add(k);b.classList.add('primary')}};wrap.appendChild(b)}
+        const m=findMove(st,x);if(m)st=make(st,m)});box.appendChild(wrap);const d=h('button','btn primary block','Ab engine se check karo ›');d.onclick=res;box.appendChild(d)})}
+    box.innerHTML='<p class="muted">Engine game dekh raha hai… <b id="mrp">0%</b> (phone par 20-40 second)</p>';
+    let st=parseFEN(fen0||START_FEN);const pos=[st],ms=[];for(const x of mv){const m=findMove(st,x);if(!m)break;ms.push(m);st=make(st,m);pos.push(st)}
+    const wp=l=>!l?50:l.mate!=null?(l.mate>0?100:0):50+50*(2/(1+Math.exp(-0.00368208*Math.max(-1500,Math.min(1500,l.cp||0))))-1);const ev=[];
+    try{for(let i=0;i<pos.length;i++){const p=pos[i];if(!legal(p).length){ev.push({wp:inCheck(p)?0:50,lines:[]});continue}const r=await sfGo(fenOf(p),{depth:lv>=4?12:10,mpv:2});ev.push({wp:wp(r.lines[0]),lines:r.lines});const e=$('#mrp');if(e)e.textContent=Math.round((i+1)/pos.length*100)+'%'}}
+    catch(e){box.innerHTML='<p class="warn">Engine shuru nahi hua. Page reload karke dobara try karo.</p>';return}
+    const th=lv===1?30:lv>=4?10:20,cards=[];
+    for(let i=0;i<ms.length;i++){const p=pos[i];if((p.w?'w':'b')!==color||!ev[i].lines.length)continue;const best=ev[i].lines[0];const bm=uciMove(p,best.pv[0]);if(!bm)continue;
+      const drop=Math.max(0,ev[i].wp-(100-ev[i+1].wp));if(drop<th||sameSan(sanOf(p,bm),sanOf(p,ms[i])))continue;
+      const alt=ev[i].lines[1]&&wp(ev[i].lines[1])>=ev[i].wp-5?uciMove(p,ev[i].lines[1].pv[0]):null;
+      cards.push({i,drop,card:{t:'move',id:'mg.'+gid+'.'+i,les:s.les,fen:fenOf(p),line:[sanOf(p,bm)],ok:alt?[sanOf(p,alt)]:undefined,q:`**Apne game se** (chaal ${Math.floor(i/2)+1}): yahan tumne \`${sanOf(p,ms[i])}\` khela tha. Behtar chaal dhundo.`,
+        why:`Engine ki chaal: \`${sanOf(p,bm)}\`${alt?` (ya \`${sanOf(p,alt)}\`)`:''}. Tumhari chaal se jeet ka chance **${Math.round(drop)}%** gira.`,hint:'Pehle checks, captures aur threats. Phir dekho kya latak raha hai.'}})}
+    cards.sort((a,b)=>b.drop-a.drop);const C=cards.slice(0,lv>=4?5:3).sort((a,b)=>a.i-b.i);PR.mrev[gid]=1;save();
+    let msg=`Engine ne **${cards.length}** galti${cards.length===1?'':'yan'} dhundi${cards.length>C.length?` (sabse badi ${C.length} cards bani)`:''}.`;
+    if(lv>=3){const hit=C.filter(c=>marked.has(c.i)).length;msg+=` Tumne khud **${marked.size}** chuni thi, unmein se **${hit}** sach mein galat thi.${C.length-hit>0?` **${C.length-hit}** galti tumhe pata hi nahi chali: yahi sabse zyada sikhati hain.`:''}`}
+    if(!C.length){box.innerHTML='';box.appendChild(h('div','tut',md(msg+'\n\nKoi badi galti nahi! Bahut badhiya. (Agla game bhi review karo.)')));finish();return}
+    C.forEach(c=>{try{srsTouch(c.card,false)}catch(e){}});save();let k=0;
+    const next=()=>{if(k>=C.length)return summary();const c=C[k++];box.innerHTML='';box.appendChild(h('p','eyebrow',`Galti card ${k}/${C.length}`));
+      const view=Object.assign({},c.card);delete view.id;/* review queue mein card already hai; yahan practice */
+      box.appendChild(renderStep(view,{where:'Game review',lessonTitle:ctx.lessonTitle,done:()=>{if(lv>=2){const t=h('div','stack');t.appendChild(h('b','','Yeh galti kis wajah se hui?'));TAGS.forEach(x=>{const b=h('button','btn block',x);b.onclick=()=>{PR.mtag[x]=(PR.mtag[x]||0)+1;save();next()};t.appendChild(b)});box.appendChild(t)}
+        else{const b=h('button','btn primary block',k>=C.length?'Review poora ›':'Agla card ›');b.onclick=next;box.appendChild(b)}}}))};
+    box.innerHTML='';box.appendChild(h('div','tut',md(msg+'\n\nAb har galti ka card khud solve karo. Yeh cards review queue mein bhi chale gaye: kuch din baad dobara aayenge.')));const g=h('button','btn primary block','Cards shuru ›');g.onclick=next;box.appendChild(g);
+    function summary(){box.innerHTML='';const top=Object.entries(PR.mtag).sort((a,b)=>b[1]-a[1]).slice(0,3);
+      box.appendChild(h('div','tut',md(`**Review poora!** ${C.length} card${C.length>1?'s':''} review queue mein.`+(top.length&&lv>=2?`\n\nAb tak tumhari sabse zyada galtiyan: ${top.map(([t,n])=>`**${t}** (${n})`).join(', ')}. Isi par zyada practice karo.`:''))));finish()}}
+  function finish(){addXP(20);ctx.done(true)}
+  pick()}
 function fenOf(st){let o='';for(let r=7;r>=0;r--){let e=0;for(let f=0;f<8;f++){const p=st.b[r*8+f];if(!p)e++;else{if(e){o+=e;e=0}o+=p}}if(e)o+=e;if(r)o+='/'}
   const c=(st.c.K?'K':'')+(st.c.Q?'Q':'')+(st.c.k?'k':'')+(st.c.q?'q':'');return o+' '+(st.w?'w':'b')+' '+(c||'-')+' '+(st.ep>=0?sn(st.ep):'-')+' '+st.hm+' '+st.fm}
 /* tap every square a piece can reach */
@@ -961,8 +1318,8 @@ function stReach(s,el,ctx){const st=parseFEN(s.fen);const ans=legal(st).filter(m
   const row=h('div','row');const cnt=h('span','muted','0 chune');const go=h('button','btn primary','Check karo');row.append(go,cnt);el.appendChild(row);
   go.onclick=()=>{if(fin)return;const miss=ans.filter(q=>!pick.has(q)),bad=[...pick].filter(q=>!ans.includes(q));B.marks={};
     ans.forEach(q=>B.marks[q]=pick.has(q)?'good':'miss');bad.forEach(q=>B.marks[q]='bad');B.draw();
-    if(!miss.length&&!bad.length){fin=true;fb(el,true,(first?'Perfect! ✓ ':'Sahi ✓ ')+ans.length+' squares',s.why);if(first)addXP(10);grade(s,first);ctx.done(first)}
-    else if(ctx.test){fin=true;fb(el,false,'Poora sahi nahi',`${miss.length} square chhoot gaye (hare ring), ${bad.length} galat (laal). ${s.why||''}`);grade(s,false);ctx.done(false)}
+    if(!miss.length&&!bad.length){fin=true;fb(el,true,(first?'Perfect! ✓ ':'Sahi ✓ ')+ans.length+' squares',s.why);if(first)ctx.xp(10);ctx.grade(s,first);ctx.done(first)}
+    else if(ctx.test){fin=true;fb(el,false,'Poora sahi nahi',`${miss.length} square chhoot gaye (hare ring), ${bad.length} galat (laal). ${s.why||''}`);ctx.grade(s,false);ctx.done(false)}
     else{first=false;fb(el,false,'Lagbhag!',`${miss.length?miss.length+' square chhoot gaye (hare ring wale). ':''}${bad.length?bad.length+' galat (laal). ':''}Galat wale hata ke dobara Check karo.`);
       bad.forEach(q=>pick.delete(q));miss.forEach(q=>pick.add(q));setTimeout(()=>{B.marks={};pick.forEach(q=>B.marks[q]='pick');B.draw()},1400)}}}
 /* tap the named square (random drill or fixed) */
@@ -971,61 +1328,428 @@ function stTap(s,el,ctx){const n=s.rand||1;let i=0,ok=0,first=true;const targets
   const B=Board(bh,{st:s.fen?parseFEN(s.fen):null,coords:s.coords!==false,persp:s.flip?'b':'w',onTap:q=>{if(i>=targets.length)return;const t=targets[i];
     if(q===t){B.marks={[q]:'good'};ok++;i++}else{B.marks={[q]:'bad',[t]:'miss'};first=false;i++}B.draw();setTimeout(next,600)}});
   function next(){if(i>=targets.length){const good=ok>=Math.ceil(targets.length*0.8);fb(el,good,good?`Shabaash! ${ok}/${targets.length} ✓`:`${ok}/${targets.length}. Thodi aur practice!`,s.why);
-      if(good)addXP(5+ok);grade(s,good);ctx.done(good);return}
+      if(good)ctx.xp(5+ok);ctx.grade(s,good);ctx.done(good);return}
     B.marks={};B.draw();p.innerHTML=(s.q||'Square tap karo:')+` <span class="n big2">${targets[i]}</span>`;sc.textContent=`${i+1}/${targets.length}`}
   next()}
 /* walk through a line of moves with notes; optional recall drill */
 function stLine(s,el,ctx){const st0=parseFEN(s.fen||START_FEN);const moves=s.moves.split(' ');const sts=[st0],mv=[];
   for(const x of moves){const st=sts[sts.length-1];const m=findMove(st,x);if(!m){el.appendChild(h('p','warn','Line error: '+x));break}mv.push(m);sts.push(make(st,m))}
-  let i=0;const bh=h('div');el.appendChild(bh);const B=Board(bh,{st:st0,persp:s.flip?'b':'w'});
+  if(mv.length<moves.length)moves.length=mv.length;
+  let i=0,G=0,tm=null,side=s.drill||(s.flip?'b':'w');const RK=rptKey(s);const bh=h('div');el.appendChild(bh);eyeBoard(el,bh);const B=Board(bh,{st:st0,persp:s.flip?'b':'w'});
   const ml=h('div','moves');el.appendChild(ml);const note=h('div','tut note');el.appendChild(note);
   const nav=h('div','row nav');const pb=h('button','btn','‹ Peeche'),nb=h('button','btn primary','Agli chaal ›');nav.append(pb,nb);el.appendChild(nav);
   const fm0=st0.fm||1,wfirst=st0.w;
   function lbl(k){const idx=k+(wfirst?0:1);return Math.floor(idx/2)+fm0+(idx%2?'…':'.')}
+  const mlist=(n,cur)=>moves.slice(0,n).map((x,k)=>`<span class="mv${k===cur?' cur':''}">${(k===0||(k+(wfirst?0:1))%2===0)?`<span class="mn">${lbl(k)}</span> `:''}${esc(x)}</span>`).join(' ');
+  const clrFb=()=>{const f=el.querySelector(':scope > .fb');if(f)f.remove()};
+  function stop(){G++;if(tm){clearTimeout(tm);tm=null}B.o.arr=null;B.marks={};B.o.side=null;B.lock=false;B.clear()}
   function draw(){B.last=i?[sn(mv[i-1].f),sn(mv[i-1].t)]:null;B.set({st:sts[i]});
     ml.innerHTML=moves.map((x,k)=>`<span class="mv${k===i-1?' cur':''}${k>=i?' fut':''}">${(k===0||(k+(wfirst?0:1))%2===0)?`<span class="mn">${lbl(k)}</span> `:''}${esc(x)}</span>`).join(' ');
     note.innerHTML=md(i===0?(s.md||'Chalo is line ko chaal-dar-chaal dekhte hain.'):(s.notes&&s.notes[i])||'');
-    pb.disabled=i===0;nb.textContent=i>=moves.length?(s.drill?'Ab khud khelo ›':'Ho gaya ✓'):'Agli chaal ›';
+    pb.disabled=i===0;nb.textContent=i>=moves.length?(s.drill&&!ctx.over()?'Ab khud khelo ›':ctx.over()?'↺ Shuru se':'Ho gaya ✓'):'Agli chaal ›';
     setCtx({where:'Opening/line walkthrough',lesson:ctx.lessonTitle,text:(s.h||'')+' '+s.moves,fen:fenOf(sts[i])})}
-  pb.onclick=()=>{if(i>0){i--;draw()}};
-  nb.onclick=()=>{if(i<moves.length){i++;draw();if(i>=moves.length&&!s.drill)ctx.done(null)}else if(s.drill)drill()};
-  function drill(){nav.remove();note.innerHTML=md(`Ab yaad se khelo! Tum **${s.drill==='w'?'White':'Black'}** ho. Opponent apne aap khelega.`);let k=0,mist=0;
+  pb.onclick=()=>{stop();if(i>0){i--;draw()}};
+  nb.onclick=()=>{stop();if(i<moves.length){i++;draw();if(i>=moves.length&&!s.drill&&!ctx.over()){ctx.done(null);panel()}}else if(s.drill&&!ctx.over())drill();else{i=0;draw()}};
+  /* original drill (lesson ka hissa, score mein ginta hai) */
+  function drill(){nav.style.display='none';note.innerHTML=md(`Ab yaad se khelo! Tum **${s.drill==='w'?'White':'Black'}** ho. Opponent apne aap khelega.`);let k=0,mist=0;const g=++G;
     const me=s.drill==='w';B.o.persp=me?'w':'b';
-    const step=()=>{ml.innerHTML=moves.slice(0,k).map(esc).join(' ');B.set({st:sts[k]});
-      if(k>=moves.length){fb(el,mist<=1,mist?`Line poori! ${mist} galti`:'Perfect! Poori line yaad hai ✓','');if(mist<=1)addXP(15);ctx.done(mist<=1);return}
-      if(sts[k].w===me){B.o.side=me?'w':'b';B.lock=false}else{B.lock=true;setTimeout(()=>{B.last=[sn(mv[k].f),sn(mv[k].t)];k++;step()},500)}};
-    B.o.onMove=m=>{if(sameSan(sanOf(sts[k],m),moves[k])){B.last=[sn(m.f),sn(m.t)];k++;const f=el.querySelector('.fb');if(f)f.remove();step()}
+    const step=()=>{if(g!==G)return;ml.innerHTML=moves.slice(0,k).map(esc).join(' ');B.set({st:sts[k]});
+      if(k>=moves.length){fb(el,mist<=1,mist?`Line poori! ${mist} galti`:'Perfect! Poori line yaad hai ✓','');if(mist<=1)ctx.xp(15);if(s.id)ctx.grade(s,mist<=1);ctx.done(mist<=1);panel();return}
+      if(sts[k].w===me){B.o.side=me?'w':'b';B.lock=false}else{B.lock=true;tm=setTimeout(()=>{if(g!==G)return;B.last=[sn(mv[k].f),sn(mv[k].t)];k++;step()},500)}};
+    B.o.onMove=m=>{if(g!==G)return;if(sameSan(sanOf(sts[k],m),moves[k])){B.last=[sn(m.f),sn(m.t)];k++;clrFb();step()}
       else{mist++;const e=findMove(sts[k],moves[k]);B.marks={[sn(e.f)]:'ring'};B.draw();B.marks={};fb(el,false,'Nahi, yeh line ki chaal nahi','Ring wala piece chalo. Sahi chaal: **'+moves[k]+'**')}};
     step()}
-  draw()}
+  /* ---- Repeat: line dobara dekho (speed ke saath) + practice ladder: hints ke saath -> bina hints -> yaad se ---- */
+  function watch(){stop();clrFb();nav.style.display='';B.o.persp=s.flip?'b':'w';i=0;draw();const g=G;
+    const tick=()=>{if(g!==G)return;if(i>=moves.length){tm=null;panel();return}i++;draw();tm=setTimeout(tick,rptMs())};tm=setTimeout(tick,rptMs());panel(true);el.scrollIntoView({behavior:'smooth',block:'start'})}
+  const LV=[null,['Hints ke saath','teer agli chaal dikhata hai'],['Bina hints','galti par hi madad'],['Yaad se','dono taraf ki chaalein, list chhupi']];
+  function practice(lv){stop();clrFb();nav.style.display='none';const g=G,me=side==='w';let k=0,mist=0,tries=0;B.o.persp=side;i=moves.length;
+    note.innerHTML=md(lv===1?`**Practice 1 · hints ke saath.** Tum **${me?'White':'Black'}** ho. Hara teer agli chaal dikhata hai: dekho, samjho, phir chalo.`
+      :lv===2?`**Practice 2 · bina hints.** Tum **${me?'White':'Black'}** ho. Opponent apne aap khelega. Galti par hi ring dikhegi.`
+      :`**Practice 3 · yaad se.** Ab **dono taraf** ki saari chaalein tum chalo. Move list chhupi hai. (Mushkil chahiye? Upar se board bhi chhupa do.)`);
+    const step=()=>{if(g!==G)return;tries=0;B.o.arr=null;B.marks={};
+      ml.innerHTML=lv===3?(k?`<span class="muted">${k}/${moves.length} chaalein ho gayi</span>`:'<span class="muted">Pehli chaal se shuru karo…</span>'):mlist(k,k-1);B.set({st:sts[k]});
+      if(k>=moves.length){done(lv,mist);return}
+      if(lv===3||sts[k].w===me){B.o.side=sts[k].w?'w':'b';B.lock=false;if(lv===1){B.o.arr=[[sn(mv[k].f),sn(mv[k].t)]];B.draw()}}
+      else{B.o.side=null;B.lock=true;tm=setTimeout(()=>{if(g!==G)return;B.last=[sn(mv[k].f),sn(mv[k].t)];k++;step()},Math.min(900,rptMs()))}};
+    B.o.onMove=m=>{if(g!==G)return;if(sameSan(sanOf(sts[k],m),moves[k])){B.last=[sn(m.f),sn(m.t)];k++;clrFb();step();return}
+      mist++;tries++;const e=mv[k];B.clear();
+      if(lv===3&&tries<2){B.draw();fb(el,false,'Nahi, dobara socho','Line mein agli chaal kya thi? Ek baar aur try karo.');return}
+      B.marks={[sn(e.f)]:'ring'};B.draw();B.marks={};fb(el,false,'Nahi, yeh line ki chaal nahi','Ring wala piece chalo. Sahi chaal: **'+moves[k]+'**')};
+    step();panel(true);el.scrollIntoView({behavior:'smooth',block:'start'})}
+  function done(lv,mist){const ok=mist===0;B.lock=true;B.o.side=null;ml.innerHTML=mlist(moves.length,-1);
+    const r=rptMem(RK,r=>{r.n++;if(ok)r.ok[lv]=(r.ok[lv]||0)+1});
+    fb(el,ok,ok?`Perfect! ${LV[lv][0]} ✓`:`Line poori: ${mist} galti`,ok?(lv<3?`Ab **${LV[lv+1][0]}** try karo.`:'Shabaash! Line yaad ho gayi. Kal phir ek baar repeat karna.'):'Koi baat nahi. Isi level ko ek baar aur repeat karo.');panel()}
+  function panel(running){if(ctx.test||s.repeat===false||!mv.length)return;const r=rptMem(RK);
+    const lad=h('div','stack');lad.style.gap='6px';const sr=h('div','rspd');sr.appendChild(h('small','muted','Tum kis taraf se:'));
+    ['w','b'].forEach(c=>{const b=h('button','btn small'+(side===c?' on':''),c==='w'?'♔ White':'♚ Black');b.type='button';b.onclick=()=>{side=c;panel(running)};sr.appendChild(b)});
+    const nextLv=[1,2,3].find(k=>!(r.ok||{})[k])||3;const g=h('div','rlad');
+    [1,2,3].forEach(k=>{const b=h('button','btn'+(k===nextLv?' primary':'')+((r.ok||{})[k]?' ok':''),`<span>${(r.ok||{})[k]?'✓ ':''}${k} · ${LV[k][0]}</span><small>${LV[k][1]}</small>`);b.type='button';b.onclick=()=>practice(k);g.appendChild(b)});
+    lad.append(sr,g);
+    rptPanel(el,{sub:'Opening/line ko itni baar karo ki yaad ho jaye. Score par koi asar nahi.',
+      buttons:[[running?'⏹ Roko':'▶ Line dobara dekho',()=>{if(running){stop();nav.style.display='';i=0;draw();panel()}else watch()},!r.n&&!running]],
+      ladder:lad,speed:true,stat:r.n?`Repeat: ${r.n} baar · Perfect: ${[1,2,3].map(k=>`${LV[k][0]} ${(r.ok||{})[k]||0}`).join(', ')}`:''})}
+  draw();if(s._drillNow&&s.drill){i=moves.length;draw();drill()}}
 /* play a position against the built-in engine to reach a goal */
-function stPlay(s,el,ctx){const st0=parseFEN(s.fen);const me=st0.w;let st=st0,n=0,fin=false,hist=[];
+function stPlay(s,el,ctx){const st0=parseFEN(s.fen);const me=st0.w;let st=st0,n=0,fin=false,hist=[];const T=!!ctx.test;
+  /* s.sf = Stockfish opponent (ms per move); s.skill = Stockfish skill 0-20 (sparring). Bina s.sf: built-in engine s.lvl. */
+  const opp=x=>s.sf?sfMove(x,{ms:s.sf,skill:s.skill}):Promise.resolve(engineMove(x,s.lvl||3));
   el.appendChild(h('p','prompt',inl(s.q)));const info=h('div','row');el.appendChild(info);const bh=h('div');el.appendChild(bh);
   const B=Board(bh,{st,side:me?'w':'b',persp:me?'w':'b',onMove});const msg=h('p','muted');el.appendChild(msg);
-  const bar=h('div','row');const rb=h('button','btn small','↺ Shuru se'),hb=h('button','btn small','💡 Coach hint'),ub=h('button','btn small','↶ Wapas');bar.append(rb,ub,hb);el.appendChild(bar);
-  const goalTxt={mate:'Checkmate karo',promote:'Pawn ko queen banao',draw:'Draw bachao (haaro mat)'}[s.goal];
-  function status(t){info.innerHTML=`<span class="chip">${goalTxt}</span><span class="chip">Chaal ${n}/${s.max}</span>`;msg.innerHTML=t?inl(t):''}
-  rb.onclick=()=>{st=st0;n=0;fin=false;hist=[];B.last=null;B.lock=false;B.marks={};B.set({st});status('');const f=el.querySelector('.fb');if(f)f.remove()};
+  const bar=h('div','row');const rb=h('button','btn small','↺ Shuru se'),hb=h('button','btn small','💡 Coach hint'),ub=h('button','btn small','↶ Wapas');if(T)bar.append(rb);else bar.append(rb,ub,hb);el.appendChild(bar);
+  const goalTxt={mate:'Checkmate karo',promote:'Pawn ko queen banao',draw:'Draw bachao (haaro mat)',dev:'Develop + castle',eval:'Engine number '+(s.need>=0?'+':'')+s.need+' ya behtar'}[s.goal];
+  function status(t){info.innerHTML=`<span class="chip">${goalTxt}</span><span class="chip">Chaal ${n}/${s.max}</span>${T?'<span class="chip">Test: ek koshish</span>':''}`;msg.innerHTML=t?inl(t):''}
+  rb.onclick=()=>{if(T&&fin)return;st=st0;n=0;fin=false;hist=[];B.last=null;B.lock=false;B.marks={};B.set({st});status('');const f=el.querySelector('.fb');if(f)f.remove()};
   ub.onclick=()=>{if(!hist.length||B.lock)return;const p=hist.pop();st=p.st;n=p.n;fin=false;B.lock=false;B.last=null;B.marks={};B.set({st});status('Ek chaal wapas li.');const f=el.querySelector('.fb');if(f)f.remove()};
-  hb.onclick=()=>{if(fin||B.lock)return;const m=engineMove(st,3);if(m){B.marks={[sn(m.f)]:'ring',[sn(m.t)]:'ring'};B.draw();B.marks={};status('Coach: ring wale piece ko ring wale square par le jao (ek idea).')}};
-  function end(ok,t){fin=true;B.lock=true;fb(el,ok,ok?'Mission poora! ✓':'Is baar nahi',t+(ok?'':'\n\n**↺ Shuru se** dabake dobara try karo.'));if(ok){addXP(20);grade(s,true);ctx.done(true)}else grade(s,false)}
+  hb.onclick=()=>{if(fin||B.lock)return;B.lock=true;status('Coach soch raha hai…');(s.sf?sfMove(st,{ms:400}):Promise.resolve(engineMove(st,3))).then(m=>{B.lock=false;if(m&&!fin){B.marks={[sn(m.f)]:'ring',[sn(m.t)]:'ring'};B.draw();B.marks={};status('Coach: ring wale piece ko ring wale square par le jao (ek idea).')}})};
+  function end(ok,t){fin=true;B.lock=true;fb(el,ok,ok?'Mission poora! ✓':'Is baar nahi',t+(ok||T?(s.why&&!ok?'\n\n'+s.why:''):'\n\n**↺ Shuru se** dabake dobara try karo.'));if(ok){ctx.xp(20);ctx.grade(s,true);ctx.done(true)}else{ctx.grade(s,false);if(T)ctx.done(false)}}
   function myMat(b){return b.filter(p=>p&&isW(p)===me&&p.toUpperCase()!=='K').length}
   function check(after){// after: who just moved is me? returns true if game ended
     const L=legal(st);
-    if(!L.length){if(inCheck(st)){if(st.w!==me)end(true,'Checkmate! Tumne jeet liya.');else end(false,'Tum checkmate ho gaye.')}
+    if(!L.length){if(inCheck(st)){if(st.w!==me)end(s.goal!=='draw'||true,'Checkmate! Tumne jeet liya.');else end(false,'Tum checkmate ho gaye.')}
       else end(s.goal==='draw','Stalemate! '+(s.goal==='draw'?'Draw bach gaya.':'Draw ho gaya. Opponent ke king ko kam se kam ek chaal chhodo.'));return true}
     if(s.goal==='promote'){const pr=after&&st.b.some((p,i)=>p===(me?'Q':'q')&&((i>>3)===(me?7:0)));if(pr){const qi=st.b.findIndex((p,i)=>p===(me?'Q':'q')&&((i>>3)===(me?7:0)));
       if(!attacked(st.b,qi,!me)||attacked(st.b,qi,me)){end(true,'Pawn queen ban gaya aur safe hai!');return true}}
       if(!st.b.some(p=>p===(me?'P':'p'))&&!st.b.some(p=>p===(me?'Q':'q'))){end(false,'Pawn chala gaya. Ab jeet nahi sakte.');return true}}
     if(s.goal==='mate'&&myMat(st.b)===0){end(false,'Tumhara piece chala gaya. Ab mate nahi ho sakta.');return true}
     if(s.goal==='draw'&&!after&&st.b.some((p,i)=>p===(me?'q':'Q'))){end(false,'Opponent ka pawn queen ban gaya.');return true}
+    if(s.goal==='draw'&&!st.b.some(p=>p&&!isW(p)!==me&&'PRQ'.includes(p.toUpperCase()))){end(true,'Opponent ke paas jeetne ka material nahi bacha. Draw pakka!');return true}
+    if(s.goal==='dev'&&after){const P=me?'NBNB':'nbnb',home=me?[1,6,2,5]:[57,62,58,61];const out=home.filter((q,k)=>st.b[q]!==P[k]).length;const k=kingSq(st.b,me),kr=k>>3,kf=k&7;
+      const cast=kr===(me?0:7)&&(kf>=6||kf<=2);const pts=c=>st.b.reduce((a,p)=>a+(p&&isW(p)===c?({P:1,N:3,B:3,R:5,Q:9}[p.toUpperCase()]||0):0),0);
+      if(pts(me)<pts(!me)){end(false,'Material kho diya. Development ke saath pieces bhi bachao.');return true}
+      status(`Bahar: ${out}/4 chhote pieces${cast?' · castled ✓':''}`);if(out>=4&&cast){end(true,`${n} chaal mein saare chhote pieces bahar aur king castle! Opening principles pakke.`);return true}}
+    if(s.goal==='eval'&&n>=s.max&&!after){fin=true;B.lock=true;status('Engine position check kar raha hai…');
+      sfGo(fenOf(st),{depth:14}).then(r=>{const l=r.lines[0]||{};let e=l.mate!=null?(l.mate>0?99:-99):(l.cp||0)/100;if(st.w!==me)e=-e;fin=false;
+        end(e>=s.need,`${s.max} chaal ho gayi. Stockfish: **${e>=99?'mate':e<=-99?'mate (opponent)':(e>0?'+':'')+e.toFixed(1)}** tumhari taraf se (chahiye ${s.need>=0?'+':''}${s.need}).`)},()=>{fin=false;end(false,'Engine nahi chala, dobara try karo.')});return true}
     if(n>=s.max&&!after){if(s.goal==='draw')end(true,`${s.max} chaalein bach gaye. Yeh draw hai!`);else end(false,`${s.max} chaalein ho gayi. Thoda tez plan chahiye.`);return true}
     return false}
   function onMove(m){if(fin)return;hist.push({st,n});B.last=[sn(m.f),sn(m.t)];st=make(st,m);n++;B.set({st});status('');if(check(true))return;
-    B.lock=true;status('Opponent soch raha hai…');setTimeout(()=>{const r=engineMove(st,s.lvl||3);const rs=sanOf(st,r);B.last=[sn(r.f),sn(r.t)];st=make(st,r);B.lock=false;B.set({st});status('Opponent: `'+rs+'`');check(false)},350)}
-  // fix status text after reply (san must be computed before the move)
-  status('')}
+    B.lock=true;status('Opponent soch raha hai…');const s0=st,t0=Date.now();opp(s0).then(r=>{if(st!==s0||fin||!r)return;setTimeout(()=>{if(st!==s0||fin)return;const rs=sanOf(st,r);B.last=[sn(r.f),sn(r.t)];st=make(st,r);B.lock=false;B.set({st});status('Opponent: `'+rs+'`');check(false)},Math.max(0,350-(Date.now()-t0)))})}
+  if(s.sf)sfStart().catch(()=>{});status('')}
 
+/* ---------- review / exam / visualization screens (Main Course aur Road dono) ---------- */
+function srsSession(app,o){const set=srsPick(o.n||15);
+  if(!set.length){app.innerHTML=`<div class="stack center"><div class="big">✅</div><h2>Aaj koi review baaki nahi</h2><p class="muted">Jo seekha hai woh sahi din par yahan wapas aayega (1, 3, 7, 21, 60, 120 din).</p><div class="card stack" style="text-align:left"><h3>🧠 Yaad ka meter</h3>${srsMeterHTML()||'<p class="small muted">Abhi kuch nahi. Pehla lesson karo.</p>'}</div><button class="btn block" data-go="${o.viz}">👁 Board-hidden drill</button><button class="btn primary block" data-go="${o.back}">${o.backTxt}</button></div>`;return}
+  player(app,set,{back:o.back,title:s=>lesName(s.les),head:s=>'Review · '+(s.les==='calc'?'Calculation':lesName(s.les))+(s._mir?' · 🪞 aaina version':''),where:'Spaced review',finish:res=>{const ok=res.filter(Boolean).length;if(o.onDone)o.onDone(set.length);const left=srsDue().length;
+    app.innerHTML=`<div class="stack center"><div class="big">🔁</div><h1>Review poora</h1><p>${ok}/${set.length} sahi. Sahi wale ab lambe gap ke baad aayenge, galat wale kal.</p><div class="card stack" style="text-align:left"><h3>🧠 Yaad ka meter</h3>${srsMeterHTML()}</div>${left?`<button class="btn primary block" data-re="1" data-go="${o.self}">Aur review (${left} due) ›</button>`:''}<button class="btn ${left?'':'primary '}block" data-go="${o.back}">${o.backTxt}</button></div>`}})}
+function examSession(app,o){const set=oldSteps(o.keys,o.n||25,o.extra).map(s=>Object.assign({},s));
+  if(set.length<5){app.innerHTML=`<div class="stack center"><div class="big">🧩</div><h2>Mixed exam ke liye abhi kam sawaal hain</h2><p>Pehle aur lessons poore karo.</p><button class="btn primary block" data-go="${o.back}">Wapas</button></div>`;return}
+  app.innerHTML=`<div class="stack center"><div class="big">🧩</div><h1>${esc(o.title)}</h1><div class="card tut">${md(`**${set.length} sawaal**, sab purane lessons se mila-jula (${o.range}). Kamzor aur bhoole hue sawaal zyada aate hain. Har sawaal ek hi koshish. **70%** = pass. Galat sawaal kal se review mein.`)}</div>${o.best!=null?`<p class="muted">Best: ${o.best}%</p>`:''}<button class="btn primary block" id="exgo">Exam shuru ›</button><button class="btn block" data-go="${o.back}">Baad mein</button></div>`;
+  $('#exgo').onclick=()=>{app.innerHTML='';window.scrollTo(0,0);player(app,set,{test:true,back:o.back,title:s=>lesName(s.les),head:s=>o.title+' · '+lesName(s.les),where:'Mixed exam',finish:res=>{const ok=res.filter(Boolean).length,pct=Math.round(ok/set.length*100);o.store(pct);
+    const by={};set.forEach((s,k)=>{const n=lesName(s.les);(by[n]=by[n]||[0,0]);by[n][1]++;if(res[k])by[n][0]++});const weak=Object.entries(by).filter(([n,[a,b]])=>a<b).sort((x,y)=>x[1][0]/x[1][1]-y[1][0]/y[1][1]).slice(0,8);
+    app.innerHTML=`<div class="stack center"><div class="big">${pct>=70?'🏅':'📘'}</div><h1>${pct}%</h1><p>${pct>=70?'Mixed exam pass! Purani cheezein yaad hain.':'Abhi 70% nahi. Neeche wale topics dobara dekho. Galat sawaal kal review mein aayenge.'}</p>${weak.length?`<div class="card stack" style="text-align:left"><h3>Dhyan do</h3><ul>${weak.map(([n,[a,b]])=>`<li>${esc(n)}: ${a}/${b}</li>`).join('')}</ul></div>`:''}<button class="btn primary block" data-go="${o.back}">Wapas</button></div>`}})}}
+const VIZ_LV=['Basic','Medium','Mushkil'];
+function vizSession(app,o){const lv=PR.vizLv||1;
+  app.innerHTML=`<div class="stack"><button class="btn small backbtn" data-go="${o.back}">‹ Wapas</button><h1>👁 Board-hidden drill</h1><p class="muted">Board ke bina socho. Basic: squares ke rang, knight aur king ka raasta. Medium: opening line dimaag mein chalao. Mushkil: lambi line, aur pieces ki list padh ke best chaal. Jitna chaho utna, kabhi khatam nahi hota.</p>
+   <div class="seg" id="vzl">${VIZ_LV.map((t,k)=>`<button data-l="${k+1}" class="${lv===k+1?'on':''}">${t}</button>`).join('')}</div>
+   <div class="card small">${PR.viz&&PR.viz.n?`Ab tak: ${PR.viz.ok}/${PR.viz.n} sahi (${Math.round(PR.viz.ok/PR.viz.n*100)}%)`:'Pehli baar? Basic se shuru karo.'}</div><button class="btn primary block" id="vzgo">10 sawaal shuru ›</button></div>`;
+  app.querySelector('#vzl').onclick=e=>{const b=e.target.closest('[data-l]');if(b){PR.vizLv=+b.dataset.l;save();vizSession(app,o)}};
+  app.querySelector('#vzgo').onclick=()=>{const L=PR.vizLv||1;const set=Array.from({length:10},()=>vizStep(L));app.innerHTML='';window.scrollTo(0,0);
+    player(app,set,{test:true,again:true,back:o.back,title:()=>'Visualization',head:()=>'👁 Board-hidden · '+VIZ_LV[L-1],where:'Visualization drill',finish:res=>{const ok=res.filter(Boolean).length;PR.viz=PR.viz||{n:0,ok:0};PR.viz.n+=set.length;PR.viz.ok+=ok;touchDay();save();if(o.onDone)o.onDone(set.length);
+      app.innerHTML=`<div class="stack center"><div class="big">👁</div><h1>${ok}/${set.length}</h1><p>${ok>=9&&L<3?'Bahut badhiya! Agla level try karo.':ok>=7?'Achha! Roz 10 karo, dimaag ka board saaf hota jayega.':'Dheere dheere. Har sawaal mein pehle square ka naam dimaag mein dekho.'}</p><button class="btn primary block" data-re="1" data-go="${o.self}">Aur 10 ›</button><button class="btn block" data-go="${o.back}">Wapas</button></div>`}})}}
+
+/* ==== calc gym js ==== */
+/* ---------- Calculation Gym: 1 se 8 chaal tak, chhote-chhote steps, rule-based ----------
+   Source: tools/calc/gym.js  (node tools/calc/inject.js isko course.html mein daalta hai; Road build.js wahan se leta hai).
+   Puzzles: packs/calc (Lichess open puzzle database, CC0), tools/calc/build.js se bane.
+   Har depth (apni chaalein) ke 6 steps: Asaan → Medium → Andhe → Mushkil → Poori line → GM.
+   Step pass: kam se kam cgMinN(step) puzzles, aakhri 10 mein 8 saaf sahi (GM step: 9) bina hint/jhaank, aur sahi waalon ka median time target ke andar.
+   Logical sequence: depth tabhi khulti hai jab uska rules lesson ho gaya, aur puzzle mein sirf woh themes aate hain jinka lesson ho chuka.
+   Course gate: har level ka test tabhi jab Gym ladder us level tak pahunch gayi (CG_GATE). */
+const CG_SEC=[0,15,30,50,75,100,140,180,240];
+const CG_STAGE=[
+ {k:'A',name:'Asaan',mode:'see',coach:1,lo:'min',hi:'q0',sub:'Board dikhega, coach saath'},
+ {k:'B',name:'Medium',mode:'see',lo:'q0',hi:'q1',sub:'Board dikhega'},
+ {k:'C',name:'Andhe',mode:'blind',lo:'min',hi:'q1',sub:'Dekho, yaad karo, phir board chhup jaata hai'},
+ {k:'D',name:'Mushkil',mode:'see',lo:'q1',hi:'q2',sub:'Board dikhega, zyada mushkil'},
+ {k:'E',name:'Poori line',mode:'line',lo:'q0',hi:'q2',sub:'Board nahi hilta: poori line dimaag mein'},
+ {k:'F',name:'GM',mode:'line',lo:'q2',hi:'max',sub:'Sabse mushkil, poori line dimaag mein'}];
+const CG_MODE={see:'Board dekh ke',cand:'Pehle candidates',blind:'Board chhupa ke',line:'Poori line dimaag mein'};
+const CG_LES={1:'l2b.cg1',2:'l3b.cg2',3:'l3b.cg3',4:'l3b.cg3',5:'l3b.cg3',6:'l7.cg4',7:'l7.cg4',8:'l7.cg4'};
+/* depth ke liye zaroori lesson (pehle rules, phir practice) */
+const CG_NEED={1:'l2b.cg1',2:'l3b.cg2',3:'l3b.cg3',4:'l3b.cg3',5:'l3b.cg3',6:'l7.cg4',7:'l7.cg4',8:'l7.cg4'};
+/* puzzle theme -> jis lesson mein sikhaya gaya. Lesson na hua ho to aisa puzzle nahi aata. */
+const CG_TH={fork:'l3.fork',pin:'l3.pin',skewer:'l3.skewer',disc:'l3.disc',dblchk:'l3.disc',remdef:'l3.remove',deflect:'l3b.deflect',attract:'l3b.deflect',sac:'l3b.deflect',
+  interfere:'l3b.more',clearance:'l3b.more',xray:'l3b.more',zwischen:'l3b.more',smother:'lm.smother',matepat:'lm.mates',
+  pawnadv:'l6.pawns',pawnend:'l5.kp',zugzwang:'l5.square',rookend:'l5b.rook',queenend:'l5b.minor',minorend:'l5b.minor',quiet:'l6b.prophy',defence:'l6b.prophy',trapped:'l2b.safety'};
+/* course level test ke liye Gym ka zaroori step (kitne steps pass) */
+const CG_GATE={l2b:2,l3:5,l3b:8,lm:11,l6:14,l6b:17,l4:20,l4b:23,l5:26,l5b:29,l7:32,l7b:47};
+const cgMinN=step=>15+step.d*5;
+function cgKnown(k){if(!k||unlockAll()||PR.done[k])return true;if(typeof cgRoadKnown==='function'&&cgRoadKnown(k))return true;const l=lesByKey(k);return!!(l&&l.li<PR.placed)}
+const cgThemeOk=p=>!p[4].split(',').some(t=>CG_TH[t]&&!cgKnown(CG_TH[t]));
+const CG_STEPS=[];[1,2,3,4,5,6,7,8].forEach(d=>CG_STAGE.forEach(s=>{if(d===1&&s.k==='E')return;CG_STEPS.push({i:CG_STEPS.length,id:d+s.k,d,st:s,mode:d===1&&s.mode==='line'?'blind':s.mode})}));
+const CG_ROUTINE=['**Dhamki:** opponent ki pichli chaal kya karna chahti hai? Mere kaunse piece par khatra hai?','**Target:** kaunse pieces bina protection hain? King kitna khula hai? Kaun do kaam kar raha hai?','**Candidates:** 2-3 chaalein chuno. Pehle checks, phir captures, phir threats.','**Line:** ek candidate ko end tak socho. Har chaal par opponent ka sabse forcing jawab lo.','**Ruko:** line tab roko jab koi check, capture ya threat na bache. Phir material gino.','**Blunder check:** chalne se pehle dekho ki opponent ke paas koi check, capture ya threat to nahi bacha.'];
+const CG_SKIP=['Pehle forcing chaalein dekho. Quiet chaal tabhi socho jab forcing se kuch na mile.','Jo chaal bina check ya mate ke apna piece latka de, use chhod do.','Opponent ke jawab mein pehle uske checks aur captures dekho, phir 1 best defence. Baaki jawab chhod do.','Har line ek hi baar socho aur end mein uska nateeja yaad rakho (+3, barabar, mate). Dobara mat socho.','Ek candidate saaf jeet de raha ho to baaki chhod do. Simple jeet sundar jeet se behtar hai.','Jahan position shaant ho jaaye, wahin ruko. Usse aage sochna time ki barbaadi hai.'];
+let CGI=null;const CGB={};
+const CGSK='mindseye.calc.seen';let CGSEEN=new Set();try{(localStorage.getItem(CGSK)||'').split(',').forEach(x=>x&&CGSEEN.add(x))}catch(e){}
+function cgSeen(id){CGSEEN.delete(id);CGSEEN.add(id);let a=[...CGSEEN];if(a.length>20000){a=a.slice(-20000);CGSEEN=new Set(a)}try{localStorage.setItem(CGSK,a.join(','))}catch(e){}}
+function cgS(){if(!PR.cg)PR.cg={f:0,s:{},day:{d:'',n:0,ok:0}};if(PR.cg.day.d!==today())PR.cg.day={d:today(),n:0,ok:0};return PR.cg}
+function cgStat(step){const hh=(cgS().s[step.id]||{h:[]}).h,L=hh.slice(-10),good=L.filter(x=>x[0]&&x[2]);const ts=good.map(x=>x[1]).sort((a,b)=>a-b);
+  return{n:hh.length,last:L.length,ok:good.length,med:ts.length?ts[Math.floor(ts.length/2)]:0,acc:L.length?good.length/L.length:0}}
+const cgTarget=step=>Math.round(CG_SEC[step.d]*(step.mode==='see'?1:1.5));
+const cgNeedOk=step=>step.st.k==='F'?9:8;
+function cgPassed(step){const s=cgStat(step);return s.n>=cgMinN(step)&&s.last>=10&&s.ok>=cgNeedOk(step)&&s.med<=cgTarget(step)}
+const cgLesOk=step=>cgKnown(CG_NEED[step.d]);
+const cgOpen=i=>unlockAll()||i<=cgS().f&&cgLesOk(CG_STEPS[i]);
+async function cgIdx(){if(!CGI)CGI=await(await fetch('packs/calc/index.json')).json();return CGI}
+async function cgChunk(d,k){const key=d+'_'+k;if(!CGB[key])CGB[key]=await(await fetch(`packs/calc/t${d}_${k}.json`)).json();return CGB[key]}
+function cgRange(step){const T=CGI.tiers[step.d];const v=k=>k==='min'?0:k==='max'?4000:T.q[+k[1]];return[v(step.st.lo),v(step.st.hi)]}
+async function cgPick(step){await cgIdx();const[a,b]=cgRange(step);
+  const ch=CGI.tiers[step.d].chunks.map((c,k)=>[c,k]).filter(([c])=>c[1]>=a&&c[0]<=b).map(x=>x[1]);
+  for(const k of shuffle(ch)){const arr=(await cgChunk(step.d,k)).filter(p=>p[3]>=a&&p[3]<=b&&!CGSEEN.has(p[0])&&cgThemeOk(p));if(arr.length)return arr[rnd(arr.length)]}
+  // sab dekh liye: sabse purane dekhe hue wapas (tab tak bhool chuke hote ho)
+  for(const id of CGSEEN)for(const k of ch){const p=(await cgChunk(step.d,k)).find(p=>p[0]===id&&p[3]>=a&&p[3]<=b&&cgThemeOk(p));if(p)return p}
+  return null}
+/* notation: 'san' (Nxd5), 'words' (Knight takes Pawn), 'both'. User apni pasand chunta hai (Gym home par). */
+const cgNot=()=>(PR.g&&PR.g.cgNot)||'both';
+const CG_PN={K:'King',Q:'Queen',R:'Rook',B:'Bishop',N:'Knight',P:'Pawn'};
+function cgWords(st,san){const m=findMove(st,san);if(!m)return san;const pc=(st.b[m.f]||'P').toUpperCase();let w;
+  if(pc==='K'&&Math.abs((m.f&7)-(m.t&7))===2)w=(m.t&7)>4?'Castles kingside':'Castles queenside';
+  else{const cap=st.b[m.t]||(pc==='P'&&(m.f&7)!==(m.t&7)?'p':null);w=CG_PN[pc]+(cap?' takes '+CG_PN[cap.toUpperCase()]+' on '+sn(m.t):' to '+sn(m.t));if(m.promo)w+=', becomes '+CG_PN[m.promo.toUpperCase()]}
+  const n=make(st,m);if(inCheck(n))w+=legal(n).length?', check':', checkmate';return w}
+function cgShow(st,san){const k=cgNot();return k==='san'?san:k==='words'?cgWords(st,san):san+' ('+cgWords(st,san)+')'}
+function cgSeq(st0,sans){let st=st0;return sans.map(x=>{const t=cgShow(st,x);const m=findMove(st,x);if(m)st=make(st,m);return t})}
+/* galti ka rule-based kaaran: kaunsa rule toda */
+function cgWhy(st,m,exp){const e=findMove(st,exp);if(!e)return'';const ms=sanOf(st,m),es=exp;
+  const chk=s=>/[+#]/.test(s),cap=s=>/x/.test(s);const n=make(st,m),to=m.t,pc=n.b[to];
+  const val={P:1,N:3,B:3,R:5,Q:9,K:0}[(pc||'P').toUpperCase()];
+  if(pc&&val>=3&&!chk(ms)&&attacked(n.b,to,!st.w)&&!attacked(n.b,to,st.w))return'**Skip rule 2:** is chaal se tumhara '+({N:'knight',B:'bishop',R:'rook',Q:'queen'}[pc.toUpperCase()])+' latak gaya. Aisi chaal pehle hi chhod do.';
+  if(chk(es)&&!chk(ms))return'**Rule 3 (Candidates):** sabse pehle **checks** dekho. Sahi chaal ek check thi.';
+  if(cap(es)&&!chk(ms)&&!cap(ms))return'**Rule 3 (Candidates):** checks ke baad **captures** dekho. Sahi chaal ek capture thi.';
+  if(!chk(es)&&!cap(es)&&(chk(ms)||cap(ms)))return'**Quiet chaal:** yahan check ya capture kaam nahi karta. Jab forcing se kuch na mile, ek **threat** (quiet chaal) dhundo.';
+  return'**Rule 4 (Line):** tumhari chaal ke baad opponent ke paas achha jawab hai. Har candidate ko opponent ke sabse forcing jawab tak socho.'}
+/* ek puzzle chalao. done(ok, sec, clean, info) */
+function cgPlay(el,p,step,mode,coach,done){const st0=parseFEN(p[1]),line=p[2].split(' '),me=st0.w,persp=me?'w':'b',nMe=Math.ceil(line.length/2);
+  let st=st0,ply=0,fin=false,t0=Date.now(),clean=true,phase=mode==='blind'||mode==='cand'?'pre':'go',cands=[],sel=null,entered=[],hints=0;
+  const top=h('div','row cgtop');top.innerHTML=`<span class="sidetag ${persp}">${me?'White':'Black'} ki chaal</span><span class="chip">${nMe} chaal${nMe>1?'ein':''}</span><span class="chip">${CG_MODE[mode]}</span><span class="chip cgclock">0s / ${cgTarget(step)}s</span>`;el.appendChild(top);
+  const pr=h('div','prompt');el.appendChild(pr);const bh=h('div','cgb');el.appendChild(bh);
+  const log=h('div','moves cglog');el.appendChild(log);const bar=h('div','row cgbar');el.appendChild(bar);
+  const rt=h('details','cgr');rt.open=!!coach;rt.innerHTML='<summary>🧭 Sochne ka routine (6 steps)</summary><ol>'+CG_ROUTINE.map(x=>'<li>'+inl(x)+'</li>').join('')+'</ol>';el.appendChild(rt);
+  const B=Board(bh,{st:st0,persp,onTap:tap});
+  const clock=top.querySelector('.cgclock');const iv=setInterval(()=>{if(!document.body.contains(el)||fin){clearInterval(iv);return}const s=Math.round((Date.now()-t0)/1000);clock.textContent=s+'s / '+cgTarget(step)+'s';clock.classList.toggle('late',s>cgTarget(step))},500);
+  const say=t=>{pr.innerHTML=md(t)};
+  const lineState=()=>{let s=st0;for(const x of entered)s=make(s,findMove(s,x));return s};
+  const cur=()=>mode==='line'?lineState():st;
+  const showP=()=>!(mode==='blind'&&phase==='go');
+  function draw(){B.set({st:mode==='line'?st0:showP()?st:null,arr:phase==='pre'&&mode==='cand'?cands.map(c=>[c.f,c.t,'b']):[]})}
+  function moveNo(k){const idx=k+(st0.w?0:1);return Math.floor(idx/2)+(st0.fm||1)+(idx%2?'…':'.')}
+  function renderLog(arr,mark){const sh=cgSeq(st0,arr);log.innerHTML=sh.map((x,k)=>`<span class="mv${mark===k?' bad':''}">${(k===0||(k+(st0.w?0:1))%2===0)?`<span class="mn">${moveNo(k)}</span> `:''}${esc(x)}</span>`).join(' ')}
+  function tap(n){if(fin||B.lock)return;if(mode==='blind'&&phase==='pre')return;const c=cur();
+    if(sel){const ms=legal(c).filter(m=>sn(m.f)===sel&&sn(m.t)===n);
+      if(ms.length){sel=null;B.marks={};B.dots=[];if(ms.length>1&&ms[0].promo)promoPick(B.el,c.w,q=>act(ms.find(m=>m.promo===q)));else act(ms[0]);return}}
+    const pc=c.b[si(n)];
+    if(pc&&isW(pc)===c.w&&sel!==n){sel=n;B.marks={[n]:'sel'};B.dots=mode==='see'||mode==='cand'?legal(c).filter(m=>sn(m.f)===n).map(m=>sn(m.t)):[]}
+    else{if(sel&&!showP()||sel&&mode==='line')say('Yeh chaal legal nahi. Dimaag mein position dobara dekho: piece kahan hai, raasta khula hai?');sel=null;B.marks={};B.dots=[]}
+    draw()}
+  function act(m){
+    if(phase==='pre'&&mode==='cand'){const s=sanOf(st,m);if(cands.some(c=>c.s===s))cands=cands.filter(c=>c.s!==s);else if(cands.length<3)cands.push({s,f:sn(m.f),t:sn(m.t)});candPrompt();draw();return}
+    if(mode==='line'){const c=lineState();entered.push(sanOf(c,m));linePrompt();if(entered.length>=line.length||mates(make(c,m)))checkLine();return}
+    const mySan=sanOf(st,m),exp=line[ply];let ok=sameSan(mySan,exp);if(!ok&&ply===line.length-1&&mates(make(st,m)))ok=true;
+    if(!ok)return fail(cgWhy(st,m,exp),cgShow(st,mySan),ply);
+    B.last=[sn(m.f),sn(m.t)];st=make(st,m);ply++;draw();renderLog(line.slice(0,ply));
+    if(ply>=line.length||mates(st))return win();
+    B.lock=true;setTimeout(()=>{const r=findMove(st,line[ply]);const rs=cgShow(st,line[ply]);B.last=[sn(r.f),sn(r.t)];st=make(st,r);ply++;B.lock=false;draw();renderLog(line.slice(0,ply));
+      say(`Opponent ne **${rs}** khela.${showP()?'':' (Board chhupa hai: dimaag mein yeh chaal lagao.)'} Ab tumhari chaal: ${Math.ceil((line.length-ply)/2)} baaki.`)},450)}
+  function candPrompt(){say(`**Step 3 · Candidates:** 1-3 chaalein chuno (neela teer). Pehle **checks**, phir **captures**, phir **threats**. Chuni hui: ${cands.length?cands.map(c=>'**'+cgShow(st,c.s)+'**').join(', '):'koi nahi'}.`);gb.disabled=!cands.length}
+  function linePrompt(){renderLog(entered);say(`Poori line daalo: apni chaal, phir opponent ka **best jawab**, phir apni... Board nahi hilega, sab dimaag mein. **${entered.length}/${line.length}** (apni aur opponent ki chaalein milake). Agli: **${entered.length%2?'opponent ka jawab':'tumhari chaal'}**.`)}
+  function checkLine(){let i=0;for(;i<entered.length;i++){if(sameSan(entered[i],line[i]))continue;if(i%2===0&&i===line.length-1){const s=lineState();if(mates(s))continue}break}
+    if(i>=line.length||(i===entered.length&&mates(lineState())))return win();
+    if(i>=entered.length)return fail('**Rule 5 (Ruko):** line adhoori reh gayi. Position abhi shaant nahi thi, aage aur forcing chaalein thi.',null,i);
+    let s=st0;for(let k=0;k<i;k++)s=make(s,findMove(s,entered[k]));const shE=cgShow(s,entered[i]),shL=cgShow(s,line[i]);
+    if(i%2===0)return fail(cgWhy(s,findMove(s,entered[i]),line[i]),shE,i);
+    return fail(`**Opponent ka jawab:** tumne socha opponent **${shE}** khelega, par uska best jawab **${shL}** tha. Opponent ke liye bhi pehle checks, captures, phir best defence socho.`,entered[i],i)}
+  function secs(){return Math.round((Date.now()-t0)/100)/10}
+  function win(){fin=true;B.lock=true;const s=secs();st=mode==='line'?lineState():st;B.set({st,arr:[]});renderLog(line);
+    const candHit=mode==='cand'?cands.some(c=>sameSan(c.s,line[0])):null;const fast=s<=cgTarget(step);
+    fb(el,true,`Sahi! ✓ ${s}s ${fast?'⚡':''}`,(fast?'Target time ke andar.':`Sahi hai, par target ${cgTarget(step)}s hai. Agli baar routine se tez socho.`)+(candHit===false?'\n\nSahi chaal tumhari candidate list mein nahi thi. Candidates mein pehle checks aur captures daalo.':'')+(clean?'':'\n\nHint ya jhaank use hua, isliye yeh step ke score mein nahi gina.'));
+    done(true,s,clean,{candHit})}
+  function fail(msg,tried,at){fin=true;B.lock=true;const s=secs();if(mode==='line')renderLog(entered,at);phase='done';draw();
+    fb(el,false,tried?`Galat: ${tried}`:'Line poori nahi',`Sahi line: **${cgSeq(st0,line).join(' · ')}**\n\n${msg||''}`);
+    const rb=h('button','btn small','▶ Sahi line board par dekho');el.appendChild(rb);
+    rb.onclick=()=>{rb.disabled=true;let s2=st0,k=0;B.last=null;B.set({st:s2,arr:[]});const go=()=>{if(k>=line.length)return;const m=findMove(s2,line[k]);B.last=[sn(m.f),sn(m.t)];s2=make(s2,m);k++;B.set({st:s2});renderLog(line.slice(0,k));setTimeout(go,900)};setTimeout(go,600)};
+    done(false,s,clean,{})}
+  // buttons per mode
+  const gb=h('button','btn primary','Calculate karo ›'),hb=h('button','btn small','👁 Bas 2 second jhaanko'),ub=h('button','btn small','↶ Hatao'),cb=h('button','btn primary','Line check karo'),hint=h('button','btn small','💡 Hint');
+  if(mode==='cand'){bar.append(gb);gb.onclick=()=>{phase='go';gb.remove();draw();say(`Ab chalo. Apni candidate list se shuru karo aur har chaal par opponent ka sabse forcing jawab socho.`)};candPrompt()}
+  else if(mode==='blind'){const rd=h('button','btn primary','Yaad ho gaya, board chhupao ›');bar.append(rd);
+    say(`Position dhyan se dekho. **Poori line dimaag mein socho** (${nMe} chaal${nMe>1?'ein':''}). Ready ho to board chhupao. Phir khali board par chaalein chalo.`);
+    rd.onclick=()=>{phase='go';rd.remove();bar.append(hb);draw();say('Board chhup gaya. Khali board par apni pehli chaal chalo: pehle piece ka square, phir jahan jaana hai.')};
+    hb.onclick=()=>{if(fin)return;clean=false;phase='peek';draw();setTimeout(()=>{if(!fin){phase='go';draw()}},2000)}}
+  else if(mode==='line'){bar.append(ub,cb);ub.onclick=()=>{if(fin)return;entered.pop();linePrompt()};cb.onclick=()=>{if(!fin&&entered.length)checkLine()};linePrompt()}
+  else say(coach?`**Routine se socho** (neeche list hai). ${nMe>1?`Poori line (${nMe} chaalein) socho, phir pehli chaal chalo.`:'Ek chaal mein jeet hai.'}`:`Sabse achhi line dhundo (${nMe} chaal${nMe>1?'ein':''}).`);
+  if(coach&&mode!=='line'){bar.append(hint);hint.onclick=()=>{if(fin)return;clean=false;hints++;const f=findMove(cur(),line[ply]);if(!f)return;
+    const name={P:'pawn',N:'knight',B:'bishop',R:'rook',Q:'queen',K:'king'}[(cur().b[f.f]||'P').toUpperCase()];
+    if(!showP())say(`Hint: tumhara **${name}** chalega${hints>1?`, square **${sn(f.t)}** par`:''}.`);else{B.marks=hints>1?{[sn(f.f)]:'ring',[sn(f.t)]:'ring'}:{[sn(f.f)]:'ring'};B.draw();B.marks={}}}}
+  draw()}
+
+function cgLesHref(k){if(typeof NEWLES!=='undefined')return'#/les/'+k;const l=lesByKey(k);return l?`#/lesson/${l.li}/${l.lj}`:'#/'}
+function cgStepName(s){return`Depth ${s.d} · ${s.st.name}`}
+/* ---------- Gym = course ka ek section: course list mein apni jagah, aur har level ke saath uske Gym steps ----------
+   Main Course: CG_GATE (level id -> steps); Road to 3000: CG_RGATE (level n -> steps). Range = [pichla gate, is level ka gate). */
+const CG_DN=['','1 chaal','2 chaal','3 chaal','4 chaal','5 chaal','6 chaal','7 chaal','8+ chaal'];
+function cgPill(s){const S=cgS(),op=cgOpen(s.i),pass=s.i<S.f,now=s.i===S.f;
+  return`<button class="cgpill${pass?' pass':''}${now?' now':''}${op?'':' locked'}" ${op?`data-go="#/calc/run/${s.i}"`:'disabled'} title="${esc(cgStepName(s))}">${pass?'✓':op?s.st.k:'🔒'}<small>${esc(s.st.name)}</small></button>`}
+function cgLesTitle(k){const l=(typeof NEWLES!=='undefined'&&NEWLES[k])||lesByKey(k);return l?l.title:k}
+/* Gym ka sabse pehla zaroori lesson (Depth 1): course list mein Gym section isi ke level ke baad aata hai */
+const cgFirstLes=()=>CG_NEED[1];
+function cgSecHTML(a,b,o){o=o||{};a=Math.max(0,a);b=Math.min(CG_STEPS.length,b);if(b<=a)return'';const S=cgS(),steps=CG_STEPS.slice(a,b),ds=[...new Set(steps.map(s=>s.d))];
+  const pass=steps.filter(s=>s.i<S.f).length,les=[...new Set(ds.map(d=>CG_NEED[d]))],all=pass>=steps.length;
+  let h=`<div class="card stack cgsec${all?' cgok':''}"><div class="cgsech"><b>🧠 Calculation Gym · step ${a+1}${b>a+1?'-'+b:''}</b><small class="muted">${pass}/${steps.length} pass</small></div>
+   <p class="small muted">${o.sub||`Is level ka test in Gym steps ke baad khulta hai. Depth ${ds.join(', ')}: ${ds.map(d=>CG_DN[d]).join(', ')} ki calculation.`}</p><div class="cglad">`;
+  ds.forEach(d=>{h+=`<div class="cgrow"><b class="cgd">${d}</b><div class="cgpills">${steps.filter(s=>s.d===d).map(cgPill).join('')}</div></div>`});
+  h+=`</div><div class="row wrap cgles">${les.map(k=>`<a class="btn small" href="${cgLesHref(k)}">${PR.done[k]?'✓':'📘'} ${esc(cgLesTitle(k))}</a>`).join('')}</div>
+   <button class="btn${all?'':' primary'} block" data-go="${!all&&S.f>=a&&S.f<b&&cgOpen(S.f)?'#/calc/run/'+S.f:'#/calc'}">${all?'✓ Ho gaya · Gym kholo':S.f>=a&&S.f<b&&cgOpen(S.f)?`Step ${S.f+1} karo: ${esc(cgStepName(CG_STEPS[S.f]))} ›`:'🧠 Gym kholo ›'}</button></div>`;return h}
+/* Gym home par: course ke kis level ke saath kaunse steps (Road mein Road ke levels, warna Main Course ke) */
+function cgPlanHTML(){const S=cgS(),rows=[];
+  if(typeof ROAD_LEVELS!=='undefined'&&typeof CG_RGATE!=='undefined'){let p=0;ROAD_LEVELS.forEach(L=>{const g=CG_RGATE[L.n]||0;if(g>p){rows.push([`Level ${L.n}: ${L.name}`,p,g,'#/level/'+L.n]);p=g}})}
+  else{let p=0;COURSE.forEach((L,li)=>{const g=CG_GATE[L.id];if(g&&g>p){rows.push([`Level ${li+1}: ${L.title}`,p,g,'#/level/'+li]);p=g}})}
+  if(!rows.length)return'';
+  return`<details class="card cgr cgplan"><summary><b>📍 Course mein Gym kahan aata hai</b></summary><p class="small muted">Gym course ka section hai: har level ke saath uske kuch steps. Level test tabhi khulta hai jab woh steps pass ho jaayein. Level page par bhi yahi steps dikhte hain.</p>
+   <div class="cgplanl">${rows.map(([t,a,b,href])=>`<a class="cgpr${S.f>=b?' pass':S.f>=a?' now':''}" href="${href}"><span>${S.f>=b?'✓':S.f>=a?'▶':'·'}</span><b>${esc(t)}</b><small>step ${a+1}-${b} · ${esc(cgStepName(CG_STEPS[b-1]))} tak</small></a>`).join('')}</div></details>`}
+/* Main Course level id -> [from,to] steps */
+function cgLevelRange(id){const ids=COURSE.map(L=>L.id).filter(x=>CG_GATE[x]);const k=ids.indexOf(id);return k<0?null:[k?CG_GATE[ids[k-1]]:0,CG_GATE[id]]}
+function cgHome(){const app=$('#app');const S=cgS(),F=Math.min(S.f,CG_STEPS.length-1),cur=CG_STEPS[F],cs=cgStat(cur),done=S.f>=CG_STEPS.length;
+  const road=typeof ROAD_LEVELS!=='undefined';
+  let o=`<div class="stack">${road?'<button class="btn small backbtn" data-go="#/">‹ Today\'s Work</button>':'<button class="back" data-go="#/">‹ Course</button>'}<span class="eyebrow">Calculation Gym · course ka section</span><h1>🧠 1 chaal se 8 chaal tak</h1>
+   <p class="muted">${CG_STEPS.length} chhote steps, lagbhag 1,800+ puzzles. Har step: kam se kam 20-55 puzzles, aakhri 10 mein 8 bina hint ke sahi (GM step par 9), aur target time ke andar. Tab agla step khulta hai. Course ke har level ka test bhi Gym ke step se juda hai. Jitni practice lage utni karo: puzzles khatam nahi hote.</p>
+   <div class="card stack cgnow">${done?'<b>🏆 Saare steps poore! Ab GM steps roz karte raho.</b>':`<span class="eyebrow">Tumhara step ${F+1}/${CG_STEPS.length}</span><h2>${esc(cgStepName(cur))}</h2><p class="muted">${esc(cur.st.sub)} · ${CG_MODE[cur.mode]} · target ${cgTarget(cur)}s</p>
+     <div class="cgmeter"><i style="width:${Math.min(100,Math.min(cs.n/cgMinN(cur),cs.ok/cgNeedOk(cur))*100)}%"></i></div><p class="small muted">Puzzles ${Math.min(cs.n,cgMinN(cur))}/${cgMinN(cur)} · aakhri ${cs.last}: ${cs.ok} saaf sahi${cs.med?` · median ${cs.med}s`:''} · pass: ${cgNeedOk(cur)}/10 aur ≤${cgTarget(cur)}s</p>`}
+     ${!done&&!cgLesOk(cur)?`<div class="card cgalert">🔒 Pehle yeh lesson karo: <a href="${cgLesHref(CG_NEED[cur.d])}">${esc((lesByKey(CG_NEED[cur.d])||{}).title||'rules lesson')}</a>. Pehle rules, phir practice.</div>`:`<button class="btn primary block" data-go="#/calc/run/${F}">${cs.n?'Practice jaari rakho ›':'Shuru karo ›'}</button>`}
+     <p class="small muted">Aaj: ${S.day.n} puzzles, ${S.day.ok} sahi.</p></div>
+   <div class="card stack"><b>Chaalein kaise dikhein?</b><div class="row wrap">${[['san','Nxd5'],['words','Knight takes Pawn'],['both','Dono']].map(([k,t])=>`<button class="btn small${cgNot()===k?' primary':''}" data-cgnot="${k}">${t}</button>`).join('')}</div><small class="muted">Jo aaraam se padh sako, wahi chuno. Board par chaal chalna dono mein same hai.</small></div>
+   <details class="card cgr" open><summary><b>🧭 Har puzzle ka routine (6 steps)</b></summary><ol>${CG_ROUTINE.map(x=>'<li>'+inl(x)+'</li>').join('')}</ol></details>
+   <details class="card cgr"><summary><b>✂️ Kya chhodna hai (skip rules)</b></summary><ol>${CG_SKIP.map(x=>'<li>'+inl(x)+'</li>').join('')}</ol></details>
+   <h2>Ladder</h2><div class="cglad">`;
+  for(let d=1;d<=8;d++){o+=`<div class="cgrow"><b class="cgd">${d}</b><div class="cgpills">`;
+    o+=CG_STEPS.filter(x=>x.d===d).map(cgPill).join('');
+    o+='</div></div>';if(!unlockAll()&&!cgKnown(CG_NEED[d])&&(d===1||cgKnown(CG_NEED[d-1])))o+=`<p class="small muted cgneed">🔒 Depth ${d} se pehle lesson: <a href="${cgLesHref(CG_NEED[d])}">${esc(cgLesTitle(CG_NEED[d]))}</a></p>`}
+  o+=`</div><p class="small muted">A Asaan · B Medium · C Andhe (board chhupa) · D Mushkil · E Poori line dimaag mein · F GM. Depth = kitni apni chaalein.</p>`;
+  o+=cgPlanHTML();
+  const nd=cur&&!done?CG_STEPS.find(x=>x.d===cur.d+1&&cgLesOk(x)):null;
+  if(nd)o+=`<div class="card stack"><b>Pehle se aata hai?</b><p class="small muted">Depth ${nd.d} ka jump test: 5 puzzles. 4 bina hint ke sahi, target time ke andar, to seedha Depth ${nd.d} khul jaayega.</p><button class="btn block" data-go="#/calc/jump/${nd.i}">Jump test do ›</button></div>`;
+  o+=`<div class="card stack"><b>📘 Rules ke lessons</b><div class="row wrap">${[['l2b.cg1','1: Routine aur 1 chaal'],['l3b.cg2','2: Skip rules aur 2 chaal'],['l3b.cg3','3: 3-5 chaal ka tree'],['l7.cg4','4: Legendary 6-8 chaal']].map(([k,t])=>`<a class="btn small" style="text-decoration:none" href="${cgLesHref(k)}">${t}</a>`).join('')}</div>
+    <p class="small muted">Board dimaag mein nahi tikta? Pehle <a href="index.html">Trainer</a> ki blindfold drills karo, phir "Andhe" steps.</p></div>
+   <p class="small muted">Puzzles: Lichess open puzzle database (CC0).</p></div>`;
+  app.innerHTML=o;app.querySelectorAll('[data-cgnot]').forEach(b=>b.onclick=()=>{PR.g.cgNot=b.dataset.cgnot;save();cgHome()});setCtx({where:'Calculation Gym'})}
+
+function cgRun(i,opt){opt=opt||{};const step=CG_STEPS[i],app=$('#app');if(!step||(!cgOpen(i)&&!opt.test))return go('#/calc');
+  if(!cgLesOk(step))return go('#/calc');const S=cgS();let n=0,okN=0,retry=[],lastOk=[];const test=!!opt.test,TN=5;
+  const top=h('div','qhead');top.innerHTML=`<button class="x" aria-label="Back">‹</button><div class="prog"><i></i></div><span class="count"></span>`;top.querySelector('.x').onclick=()=>go('#/calc');app.appendChild(top);
+  const head=h('p','eyebrow');app.appendChild(head);const stage=h('div','stack');app.appendChild(stage);
+  const foot=h('div','foot');const nb=h('button','btn primary block','Agla puzzle ›');foot.appendChild(nb);app.appendChild(foot);nb.onclick=()=>next();
+  function bar(){const s=cgStat(step);if(test){top.querySelector('.count').textContent=`${n}/${TN}`;top.querySelector('.prog i').style.width=n/TN*100+'%'}
+    else{top.querySelector('.count').textContent=`${s.ok}/8`;top.querySelector('.prog i').style.width=Math.min(100,s.ok/8*100)+'%'}
+    head.textContent=(test?'Jump test · ':'')+cgStepName(step)+(step.st.k==='E'?'':' · '+CG_MODE[step.mode])}
+  async function next(){if(test&&n>=TN)return testEnd();stage.innerHTML='<p class="muted">Puzzle aa raha hai…</p>';nb.disabled=true;bar();
+    let p=null,again=false;const r=retry.findIndex(x=>x.at<=n);if(r>=0&&!test){p=retry.splice(r,1)[0].p;again=true}
+    if(!p){try{p=await cgPick(step)}catch(e){}}
+    if(!p){stage.innerHTML='<div class="card"><p>Puzzle nahi mila. Internet check karo. Agar internet theek hai to course ke agle lessons karo: naye themes khulte hi naye puzzles aayenge.</p></div>';return}
+    const st=cgStat(step);const coach=!test&&(step.st.coach||(st.last>=5&&st.acc<0.6));
+    const mode=coach&&step.mode==='see'&&step.d>1?'cand':step.mode;
+    stage.innerHTML='';if(again)stage.appendChild(h('div','card cgalert','🔁 Yeh puzzle pehle galat hua tha. Ab routine se dobara socho.'));
+    if(coach&&!step.st.coach)stage.appendChild(h('p','small muted','Coach mode on: aakhri puzzles mushkil lage, isliye routine aur hint saath hain.'));
+    const box=h('div','stack step');stage.appendChild(box);
+    cgPlay(box,p,step,mode,coach,(ok,sec,clean,info)=>{cgSeen(p[0]);n++;const good=ok&&clean;if(good)okN++;
+      const S2=cgS();S2.day.n++;if(ok)S2.day.ok++;
+      if(!again){const rec=S2.s[step.id]||(S2.s[step.id]={h:[]});rec.h.push([good?1:0,sec,clean?1:0]);if(rec.h.length>30)rec.h.splice(0,rec.h.length-30)}
+      if(!ok&&!test)retry.push({p,at:n+3});
+      touchDay();if(good)addXP(5+step.d*2);
+      const mate=/#$/.test(p[2]);
+      grade({t:'move',id:'calc.'+p[0],les:CG_LES[step.d],fen:p[1],line:p[2].split(' '),mate:mate?1:0,q:`Calculation: ${Math.ceil(p[2].split(' ').length/2)} chaal ki line. Pehle poori line socho, phir chalo.`,why:`Lichess puzzle [${p[0]}] · rating ${p[3]}`,hint:'Routine: dhamki, target, candidates (checks, captures, threats), line.'},good);
+      if(typeof onCalcDone==='function')onCalcDone(good);
+      let msg='';if(!test&&step.i===S2.f&&cgPassed(step)){S2.f++;const nx=CG_STEPS[S2.f];msg=nx?`🎉 **Step pass!** Agla step khul gaya: **${cgStepName(nx)}**.`:'🏆 **Poori ladder poori!** GM level ki calculation.'}
+      save();bar();
+      if(msg){const c=h('div','card cgok');c.innerHTML=md(msg);box.appendChild(c);if(CG_STEPS[S2.f]){const b=h('button','btn primary block','Agla step shuru karo ›');b.onclick=()=>go('#/calc/run/'+S2.f);box.appendChild(b)}}
+      nb.disabled=false;nb.textContent=test&&n>=TN?'Nateeja dekho ›':'Agla puzzle ›';
+      if(!test&&!msg){const s=cgStat(step);if(s.last>=10&&s.ok>=cgNeedOk(step)&&s.med>cgTarget(step))box.appendChild(h('p','small muted',`Accuracy pakki hai (${s.ok}/10). Ab sirf speed: sahi waalon ka median ${s.med}s, target ${cgTarget(step)}s.`));
+        else if(s.last>=10&&s.ok>=cgNeedOk(step)&&s.n<cgMinN(step))box.appendChild(h('p','small muted',`Accuracy achhi hai. Step pakka karne ke liye ${cgMinN(step)-s.n} puzzles aur.`));
+        else if(s.last>=10&&s.acc<0.5&&step.i>0)box.appendChild(h('div','card',`Yeh step abhi mushkil lag raha hai (${s.ok}/10). Koi baat nahi: <a href="#/calc/run/${step.i-1}">pichla step</a> thoda aur karo, ya routine ko dhyan se follow karo. Practice se hi hoga.`))}});
+    window.scrollTo(0,0)}
+  function testEnd(){const pass=okN>=4;const S2=cgS();if(pass&&S2.f<step.i){S2.f=step.i;save()}
+    app.innerHTML=`<div class="stack center"><div class="big">${pass?'🚀':'💪'}</div><h1>${okN}/${TN}</h1><p>${pass?`Depth ${step.d} khul gaya. Ab wahan se practice karo.`:'Abhi apne step par practice karo. Jab ready lage, test phir do.'}</p><button class="btn primary block" data-go="#/calc">Gym par wapas</button></div>`}
+  next()}
+
+/* course level test ka gate: Gym ladder kahan tak pahunchi */
+function cgGateMsg(levelId){const need=CG_GATE[levelId];if(!need||unlockAll()||cgS().f>=need||PR.tests[levelId]>=70)return'';const LL=COURSE.find(x=>x.id===levelId);if(LL&&LL.li<PR.placed)return'';const st=CG_STEPS[Math.min(need,CG_STEPS.length)-1];
+  return`🧠 **Calculation Gym pehle:** is level ka test dene se pehle Gym mein **${cgStepName(st)}** tak pass karo (abhi step ${cgS().f}/${need}). Pro banne ke liye practice course ka hissa hai.`}
+/* ==== /calc gym js ==== */
+/* ==== pro training js ==== */
+/* Pro Training = course ka ek section (Main Course aur Road to 3000 dono mein, yeh code core ka hissa hai).
+   7 modes, har mode ek ladder. Drills khud TRAIN mein hain aur course mein apne `after` lesson ke turant baad aate hain;
+   yahan sirf unhe ek jagah dikhaate aur kholte hain (link asli lesson par, koi copy nahi). Taala wahi jo us lesson ka. */
+const TR_MODES=[
+ {id:'ev',ic:'📊',t:'Position eval',sub:'Material gino, phir 5 elements, phir engine jaisa number aur compensation'},
+ {id:'eg',ic:'♔',t:'Endgame vs engine',sub:'Basic mates, king + pawn, Lucena/Philidor/Vancura, B+N mate'},
+ {id:'df',ic:'🛡',t:'Defence',sub:'Check se bacho, piece bachao, phir only-move defence 2800 tak'},
+ {id:'rs',ic:'⏱',t:'Time pressure',sub:'Clock ke saath: mate-in-1 rush se increment aur GM rush tak'},
+ {id:'sp',ic:'🤺',t:'Sparring',sub:'Engine ke against khelo: develop aur castle se full engine tak'},
+ {id:'gm',ic:'🎯',t:'Guess the move',sub:'Traps, openings, phir asli master games (2000 se 2800)'},
+ {id:'mr',ic:'🔍',t:'Apne games ka review',sub:'Apne game ki galtiyan: blunders se GM level review tak'}];
+const trRoad=()=>typeof ROAD_LEVELS!=='undefined';
+const trMode=k=>TR_MODES.find(M=>k.slice(3,5)===M.id);
+const trKeys=m=>TRAIN.map(T=>T.les.key).filter(k=>!m||k.slice(3,5)===m).sort((a,b)=>a.slice(3,5)===b.slice(3,5)?+a.slice(5)-+b.slice(5):0);
+const trDone=k=>!!PR.done[k];
+const trT=k=>TRAIN.find(T=>T.les.key===k);
+function trTitle(k){const l=lesByKey(k);return l?l.title.replace(/^🏋\s*/,'').replace(/^Drill:\s*/,'').replace(/^./,c=>c.toUpperCase()):k}
+/* khula hai? Main Course: lessonUnlocked (Unlock all bhi wahi dekhta hai). Road: Unlock all, ho chuka, pichhla level, ya aaj ka agla lesson. */
+function trOpen(k){if(trDone(k))return true;
+  if(trRoad()){if(OPENALL())return true;const L=ROAD_LEVELS.find(L=>L.lessons.includes(k));if(!L)return false;if(L.n<SP.lvl)return true;return L.n===SP.lvl&&nextLes()===k&&canLesson().ok}
+  const l=lesByKey(k);return!!l&&lessonUnlocked(l)}
+/* drill course mein kahan: "Level 3" (Road ke levels Road mein) */
+function trWhere(k){if(trRoad()){const L=ROAD_LEVELS.find(L=>L.lessons.includes(k));return L?'Level '+L.n:''}const l=lesByKey(k);return l?'Level '+(l.li+1):''}
+/* band drill: kaunsa zaroori lesson abhi baaki hai */
+function trNeed(k){const T=trT(k);if(!T)return null;const n=T.needs.find(x=>!PR.done[x]);return n||T.after}
+function trLockMsg(k){const n=trNeed(k);return n&&!PR.done[n]?`Pehle: ${esc(cgLesTitle(n).replace(/^🏋\s*/,''))}`:`${esc(trWhere(k))} mein, pichhle lesson ke baad khulega`}
+const trHref=k=>cgLesHref(k);
+function trGo(k){location.replace(trOpen(k)&&lesByKey(k)?trHref(k):'#/train')}
+function trNextBtn(ks,label){const nx=ks.find(k=>!trDone(k));if(!nx)return`<button class="btn block" data-go="#/train">🏆 Sab poore · Pro Training kholo</button>`;
+  const op=trOpen(nx);if(op)return`<button class="btn primary block" data-go="${trHref(nx)}">▶ ${label||'Agla drill'}: ${esc(trTitle(nx))} ›</button>`;
+  const n=trNeed(nx);return`<button class="btn block" data-go="${!PR.done[n]&&lesByKey(n)?cgLesHref(n):'#/train'}">🔒 ${trLockMsg(nx)} ›</button>`}
+function trPill(k,i){const d=trDone(k),op=trOpen(k),M=trMode(k);
+  return`<button class="cgpill trpill${d?' pass':''}${!d&&op?' now':''}${op?'':' locked'}" ${op?`data-go="${trHref(k)}"`:'disabled'} title="${esc(trTitle(k))}">${d?'✓':op?(i+1):'🔒'}<small>${esc(trWhere(k))}</small></button>`}
+function trMeter(n,N){return`<div class="cgmeter"><i style="width:${N?n/N*100:0}%"></i></div>`}
+/* ek mode ka card: compact (section home) ya poori ladder (#/train/<mode>) */
+function trModeCard(M,full){const ks=trKeys(M.id),n=ks.filter(trDone).length,all=n>=ks.length;
+  let h=`<div class="card stack trmode${all?' cgok':''}" id="tr-${M.id}"><div class="cgsech"><b>${M.ic} ${esc(M.t)}</b><small class="muted">${all?'🏅 ':''}${n}/${ks.length} drills</small></div>
+   <p class="small muted">${esc(M.sub)}</p>${trMeter(n,ks.length)}`;
+  if(full){h+=`<ol class="trlad">${ks.map((k,i)=>{const d=trDone(k),op=trOpen(k),l=lesByKey(k)||{};
+     return`<li><button class="trr${d?' pass':!d&&op?' now':''}${op?'':' locked'}" ${op?`data-go="${trHref(k)}"`:'disabled'}><span class="trn">${d?'✓':op?i+1:'🔒'}</span><span class="stack" style="gap:1px;text-align:left;min-width:0"><b>${esc(trTitle(k))}</b><small>${esc(trWhere(k))} · ${esc(l.sub||'')}</small>${!op?`<small class="trlk">${trLockMsg(k)}</small>`:''}</span></button></li>`}).join('')}</ol>`}
+  else h+=`<div class="cgpills">${ks.map(trPill).join('')}</div>`;
+  h+=`<div class="row wrap">${trNextBtn(ks)}${full?'':`<button class="btn small" data-go="#/train/${M.id}">Poori ladder ›</button>`}</div></div>`;return h}
+function trHome(m){const app=$('#app'),road=trRoad(),ks=trKeys(),n=ks.filter(trDone).length,M=TR_MODES.find(x=>x.id===m);
+  let o=`<div class="stack">${M?'<button class="back" data-go="#/train">‹ Pro Training</button>':road?'<button class="btn small backbtn" data-go="#/">‹ Today\'s Work</button>':'<button class="back" data-go="#/">‹ Course</button>'}
+   <span class="eyebrow">Pro Training · course ka section</span><h1>${M?M.ic+' '+esc(M.t):'🏋 7 training modes'}</h1>
+   <p class="muted">${M?esc(M.sub)+'. Har drill course mein apne zaroori lesson ke turant baad aata hai, aur wahi se khulta hai.':`${ks.length} drills, beginner se GM tak. Har drill course mein apne zaroori lessons ke baad aata hai (wahi taala, wahi progress). Yahan se kisi bhi mode ka agla drill seedha kholo.`}</p>
+   <div class="card stack"><div class="cgsech"><b>Kul progress</b><small class="muted">${n}/${ks.length} drills</small></div>${trMeter(n,ks.length)}
+   <div class="trchips">${TR_MODES.map(X=>{const a=trKeys(X.id);return`<button class="btn small${X.id===m?' primary':''}" data-go="#/train/${X.id}">${X.ic} ${esc(X.t)} <small>${a.filter(trDone).length}/${a.length}</small></button>`}).join('')}</div></div>`;
+  if(M)o+=trModeCard(M,true);else o+=TR_MODES.map(X=>trModeCard(X,false)).join('');
+  o+=trPlanHTML();
+  o+=`<p class="small muted">Har drill: pehle practice (hint, undo), phir test (naye sawaal, 80% par pass). Drill poora = lesson poora, aur level test ke liye bhi ginta hai.</p></div>`;
+  app.innerHTML=o;if(typeof setCtx==='function')setCtx({where:'Pro Training'+(M?': '+M.t:'')})}
+/* kis level mein kaunse drills (Road mein Road ke levels) */
+function trPlanHTML(){const rows=[];
+  if(trRoad())ROAD_LEVELS.forEach(L=>{const ks=L.lessons.filter(k=>k.startsWith('tr.'));if(ks.length)rows.push([`Level ${L.n}: ${L.name}`,ks,'#/level/'+L.n])});
+  else COURSE.forEach((L,li)=>{const ks=L.lessons.filter(l=>l.tr).map(l=>l.key);if(ks.length)rows.push([`Level ${li+1}: ${L.title}`,ks,'#/level/'+li])});
+  if(!rows.length)return'';
+  return`<details class="card cgr cgplan"><summary><b>📍 Course mein drills kahan aate hain</b></summary><p class="small muted">Pro Training course ka section hai: har level ke lessons ke beech uske drills. Level page par bhi yahi drills test se pehle dikhte hain.</p>
+   <div class="cgplanl">${rows.map(([t,ks,href])=>{const d=ks.filter(trDone).length;return`<a class="cgpr${d>=ks.length?' pass':d?' now':''}" href="${href}"><span>${d>=ks.length?'✓':d?'▶':'·'}</span><b>${esc(t)}</b><small>${ks.map(k=>trMode(k).ic+' '+esc(trTitle(k))).join(' · ')}</small></a>`}).join('')}</div></details>`}
+/* level page par, test se pehle: is level ke drills */
+function trLevelHTML(ks){if(!ks.length)return'';const n=ks.filter(trDone).length,all=n>=ks.length;
+  return`<h2 class="cgh">🏋 Pro Training (is level ka hissa)</h2><div class="card stack trsec${all?' cgok':''}"><div class="cgsech"><b>${ks.length} drill${ks.length>1?'s':''} is level mein</b><small class="muted">${n}/${ks.length} poore</small></div>
+   <p class="small muted">Yeh drills is level ke lessons ke beech aate hain, aur level test se pehle poore karne hain.</p>
+   <div class="stack" style="gap:6px">${ks.map(k=>{const d=trDone(k),op=trOpen(k),M=trMode(k);return`<button class="trr${d?' pass':!d&&op?' now':''}${op?'':' locked'}" ${op?`data-go="${trHref(k)}"`:'disabled'}><span class="trn">${d?'✓':op?M.ic:'🔒'}</span><span class="stack" style="gap:1px;text-align:left;min-width:0"><b>${esc(trTitle(k))}</b><small>${M.ic} ${esc(M.t)}${!op?' · '+trLockMsg(k):''}</small></span></button>`}).join('')}</div>
+   <div class="row wrap">${trNextBtn(ks,'Drill karo')}<button class="btn small" data-go="#/train">🏋 Saare 7 modes ›</button></div></div>`}
+/* course list / Road home ka section card */
+function trFirstLi(){const ls=COURSE.flatMap(L=>L.lessons).filter(l=>l.tr);return ls.length?Math.min(...ls.map(l=>l.li)):-1}
+function trSectionRow(){const ks=trKeys(),N=ks.length,n=ks.filter(trDone).length,lk=!unlockAll()&&!ks.some(trOpen);
+  return`<button class="lvl cgsecrow trsecrow${lk?' locked':''}" data-go="#/train"><span class="lnum">🏋</span><span class="stack" style="gap:2px;text-align:left"><span class="eyebrow">Section · har level ke saath</span><b>Pro Training: 7 modes</b><small>${TR_MODES.map(M=>M.ic).join(' ')} ${N} drills: eval, endgame, defence, clock, sparring, guess the move, apne games.${lk?' Pehle: '+esc(cgLesTitle(trNeed(ks[0])||'')):''}</small>
+   <span class="prog sm"><i style="width:${N?n/N*100:0}%"></i></span></span><span class="lst">${lk?'🔒':n>=N?'🏅':n+'/'+N}</span></button>`}
+function trRoadSection(){const ks=trKeys(),N=ks.length,n=ks.filter(trDone).length;
+  return`<h2>Pro Training</h2><div class="card stack trroad"><div class="cgsech"><b>🏋 7 modes · ${N} drills</b><small class="muted">${n>=N?'🏅 poora':n+'/'+N+' poore'}</small></div>${trMeter(n,N)}
+   <p class="small muted">Road ka section: har level mein uske drills lessons ke beech aate hain. Yahan se kisi bhi mode ka agla drill kholo.</p>
+   <div class="trchips">${TR_MODES.map(M=>{const a=trKeys(M.id);return`<button class="btn small" data-go="#/train/${M.id}">${M.ic} ${esc(M.t)} <small>${a.filter(trDone).length}/${a.length}</small></button>`}).join('')}</div>
+   <button class="btn primary block" data-go="#/train">🏋 Pro Training kholo ›</button></div>`}
+/* ==== /pro training js ==== */
 
 /* ---------- App (index.html) jaisa board ----------
    Ye functions course.html ke boardHTML/Board/promoPick ki jagah lete hain (baad me declare hue, isliye yahi chalte hain).
